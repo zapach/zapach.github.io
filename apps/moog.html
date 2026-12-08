@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOOG SYSTEM 55-E — Keith Emerson Custom Modular Workstation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --walnut-dark: #23120b;
+      --walnut-mid: #4a2716;
+      --walnut-light: #6b3b23;
+      --panel-bg: #181a1d;
+      --panel-surface: #202327;
+      --panel-border: #383c42;
+      --silk-white: #e8e6df;
+      --silk-amber: #f59e0b;
+      --gold-jack: #eab308;
+      --silver-jack: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #0d0e10;
+      font-family: 'Inter', sans-serif;
+      color: var(--silk-white);
+    }
+
+    /* Rich Walnut Wood Grain Cabinet */
+    .walnut-cabinet {
+      background: 
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.14) 0px, rgba(0,0,0,0.14) 2px, transparent 2px, transparent 9px),
+        linear-gradient(180deg, var(--walnut-light) 0%, var(--walnut-mid) 35%, var(--walnut-dark) 100%);
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.85), 0 10px 30px rgba(0,0,0,0.9);
+      border: 2px solid #1a0d07;
+    }
+
+    /* Brushed Black Anodized Aluminum Module Panel */
+    .moog-module {
+      background: 
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px),
+        linear-gradient(180deg, #23262b 0%, #17191c 100%);
+      border: 1px solid #353940;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(0,0,0,0.75);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Rack Mounting Screws */
+    .screw {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #cbd5e1, #475569);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.9);
+      position: relative;
+    }
+    .screw::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 1px;
+      width: 5px;
+      height: 1px;
+      background: #1e293b;
+      transform: rotate(35deg);
+    }
+
+    /* Silkscreened Typography */
+    .silk-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      font-size: 9px;
+      color: #f1f5f9;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.9);
+    }
+
+    .silk-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 7.5px;
+      color: #cbd5e1;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .mono-readout {
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    /* Classic Moog Skirted Rotary Knob */
+    .knob-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: ns-resize;
+    }
+
+    .moog-knob {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #3f444c 0%, #141619 72%, #090a0c 100%);
+      border: 1.5px solid #94a3b8;
+      box-shadow: 0 3px 5px rgba(0,0,0,0.85), inset 0 1px 2px rgba(255,255,255,0.25);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .moog-knob.sm {
+      width: 22px;
+      height: 22px;
+    }
+
+    .moog-knob-cap {
+      width: 68%;
+      height: 68%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #f8fafc, #cbd5e1);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.8);
+      position: relative;
+    }
+
+    .moog-knob-pointer {
+      position: absolute;
+      top: -3px;
+      left: 50%;
+      width: 2px;
+      height: 55%;
+      background: #0f172a;
+      transform: translateX(-50%);
+      border-radius: 1px;
+    }
+
+    /* 1/4-inch Phone Patch Jacks */
+    .jack-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      cursor: pointer;
+    }
+
+    .patch-jack {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #050505 42%, #334155 48%, #0f172a 100%);
+      box-shadow: 0 2px 3px rgba(0,0,0,0.9), inset 0 1px 2px rgba(255,255,255,0.2);
+      position: relative;
+      transition: transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .patch-jack.output {
+      border: 2.5px solid var(--gold-jack);
+    }
+
+    .patch-jack.input {
+      border: 2.5px solid #cbd5e1;
+    }
+
+    .patch-jack:hover {
+      transform: scale(1.16);
+      box-shadow: 0 0 8px rgba(250, 204, 21, 0.85);
+    }
+
+    .patch-jack.compatible-target {
+      animation: pulseJack 0.8s infinite alternate;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    @keyframes pulseJack {
+      from { transform: scale(1.05); }
+      to { transform: scale(1.25); }
+    }
+
+    /* Vintage Rocker / Toggle Switch */
+    .moog-switch {
+      padding: 2px 5px;
+      font-size: 7.5px;
+      font-weight: 700;
+      border-radius: 3px;
+      background: #111317;
+      border: 1px solid #475569;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .moog-switch.active {
+      background: #d97706;
+      border-color: #fbbf24;
+      color: #fff;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+    }
+    .moog-switch.red.active {
+      background: #dc2626;
+      border-color: #f87171;
+      box-shadow: 0 0 6px rgba(239, 68, 68, 0.7);
+    }
+
+    /* Indicator LED */
+    .led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3f1d1d;
+      border: 1px solid #1f2937;
+      transition: all 0.08s;
+    }
+    .led.on {
+      background: #ef4444;
+      box-shadow: 0 0 7px #ef4444, 0 0 12px #f87171;
+    }
+    .led.amber.on {
+      background: #f59e0b;
+      box-shadow: 0 0 7px #f59e0b, 0 0 12px #fbbf24;
+    }
+
+    /* SVG Cable Overlay Layer */
+    #cable-svg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 35;
+      transition: opacity 0.25s ease;
+    }
+    #cable-svg.tucked {
+      opacity: 0.22;
+    }
+
+    /* Piano Keyboard Styling */
+    .key-white {
+      background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 15%, #e2e8f0 92%, #94a3b8 100%);
+      border: 1px solid #334155;
+      border-bottom-left-radius: 4px;
+      border-bottom-right-radius: 4px;
+      box-shadow: inset 0 -4px 6px rgba(0,0,0,0.12), 0 3px 4px rgba(0,0,0,0.6);
+      position: relative;
+      z-index: 1;
+      transition: transform 0.04s, background 0.04s;
+    }
+    .key-white.pressed {
+      background: linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 85%, #94a3b8 100%);
+      transform: translateY(2px);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
+    }
+
+    .key-black {
+      background: linear-gradient(180deg, #334155 0%, #0f172a 18%, #020617 88%, #1e293b 100%);
+      border: 1px solid #000;
+      border-bottom-left-radius: 3px;
+      border-bottom-right-radius: 3px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.85), inset 0 -2px 2px rgba(255,255,255,0.18);
+      position: absolute;
+      top: 0;
+      height: 62%;
+      z-index: 2;
+      transition: transform 0.04s;
+    }
+    .key-black.pressed {
+      background: linear-gradient(180deg, #1e293b 0%, #020617 95%);
+      transform: translateY(2px);
+    }
+
+    /* Emerson Ribbon Controller */
+    .ribbon-strip {
+      background: linear-gradient(90deg, #1e293b 0%, #334155 50%, #1e293b 100%);
+      border: 1.5px solid #94a3b8;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.9);
+      position: relative;
+      cursor: ew-resize;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between p-1.5 sm:p-2 select-none">
+
+  <!-- SVG Patch Cable Overlay -->
+  <svg id="cable-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+  <!-- Main Walnut Cabinet Frame -->
+  <div class="walnut-cabinet w-full h-full rounded-lg p-1.5 sm:p-2 flex flex-col justify-between gap-1.5 overflow-hidden relative">
+
+    <!-- TOP HEADER BAR: Emerson Badge, Presets, Cable Controls, Audio Status -->
+    <header class="bg-[#121417] border border-[#333840] rounded px-3 py-1 flex items-center justify-between gap-2 shrink-0 shadow-md z-40">
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500 shadow-[0_0_8px_#f59e0b]" id="power-led"></span>
+          <span class="font-extrabold tracking-widest text-xs sm:text-sm text-amber-400">MOOG</span>
+          <span class="text-[10px] sm:text-xs font-bold tracking-wider text-slate-300 hidden md:inline">SYSTEM 55-E // EMERSON CUSTOM</span>
+        </div>
+        <span class="text-[10px] bg-amber-500/15 text-amber-300 border border-amber-500/40 px-2 py-0.5 rounded mono-readout hidden lg:inline">
+          DRAG GOLD OUT → SILVER IN TO PATCH
+        </span>
+      </div>
+
+      <!-- Preset Selector & Quick Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <label for="preset-select" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 hidden sm:inline">Patch:</label>
+        <select id="preset-select" class="bg-[#1e2229] text-amber-300 border border-slate-600 rounded px-2 py-0.5 text-xs font-semibold focus:outline-none focus:border-amber-400 cursor-pointer">
+          <option value="lucky_man">1. Lucky Man Lead (3-VCO Fat Lead)</option>
+          <option value="tarkus_bass">2. Tarkus Bass Growl (Sub + Filter Env)</option>
+          <option value="karn_evil">3. Karn Evil 9 Sequencer (960 Auto-Pulse)</option>
+          <option value="hoedown_brass">4. Hoedown Brass (Detuned Saw + Swell)</option>
+          <option value="init_clear">5. Init / Clear All Cables</option>
+        </select>
+
+        <button id="btn-tuck-cables" class="moog-switch px-2 py-1 text-[10px] tracking-wider" title="Make patch cables translucent to view panel knobs">
+          TUCK CABLES
+        </button>
+
+        <button id="btn-audio-init" class="bg-amber-600 hover:bg-amber-500 text-white font-bold text-[10px] px-2.5 py-1 rounded shadow transition cursor-pointer">
+          AUDIO: READY
+        </button>
+      </div>
+    </header>
+
+    <!-- MODULAR RACK SECTION (2 Rows of Classic Moog Modules) -->
+    <main id="modular-rack" class="flex-1 grid grid-rows-2 gap-1.5 min-h-0 overflow-hidden">
+
+      <!-- ROW 1: 3x 921 VCOs + Modulation / LFO / Noise / Sample & Hold + 960 8-Step Sequencer -->
+      <div class="grid grid-cols-12 gap-1.5 min-h-0">
+
+        <!-- VCO 1 (921-B) -->
+        <section class="moog-module col-span-2 rounded p-1.5">
+          <div class="flex items-center justify-between border-b border-slate-700/80 pb-0.5">
+            <span class="screw"></span>
+            <span class="silk-title text-amber-400">921-B VCO 1</span>
+            <span class="screw"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-1 my-auto">
+            <div class="knob-wrap" data-param="vco1_freq" data-min="-24" data-max="24" data-val="0">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Freq</span>
+            </div>
+            <div class="knob-wrap" data-param="vco1_fine" data-min="-100" data-max="100" data-val="0">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Fine</span>
+            </div>
+            <div class="knob-wrap" data-param="vco1_pw" data-min="0.1" data-max="0.9" data-val="0.5">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Pulse W</span>
+            </div>
+            <div class="flex flex-col items-center justify-center gap-0.5">
+              <span class="silk-label">Range</span>
+              <select data-select="vco1_oct" class="bg-slate-900 text-amber-300 border border-slate-600 rounded text-[9px] px-1 py-0.5 font-bold">
+                <option value="0.5">32'</option>
+                <option value="1" selected>16'</option>
+                <option value="2">8'</option>
+                <option value="4">4'</option>
+              </select>
+            </div>
+          </div>
+          <!-- Wave Selector -->
+          <div class="flex justify-center gap-0.5" data-wave-group="vco1_wave">
+            <button class="moog-switch" data-val="sine">SIN</button>
+            <button class="moog-switch" data-val="triangle">TRI</button>
+            <button class="moog-switch active" data-val="sawtooth">SAW</button>
+            <button class="moog-switch" data-val="square">PLS</button>
+          </div>
+          <!-- Jacks -->
+          <div class="flex justify-around pt-1 border-t border-slate-800">
+            <div class="jack-unit"><div class="patch-jack input" data-jack="vco1_fm_in" data-type="input" data-label="VCO1 FM IN"></div><span class="silk-label">FM In</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="vco1_out" data-type="output" data-label="VCO1 OUT"></div><span class="silk-label text-amber-300">Out</span></div>
+          </div>
+        </section>
+
+        <!-- VCO 2 (921-B) -->
+        <section class="moog-module col-span-2 rounded p-1.5">
+          <div class="flex items-center justify-between border-b border-slate-700/80 pb-0.5">
+            <span class="screw"></span>
+            <span class="silk-title text-amber-400">921-B VCO 2</span>
+            <span class="screw"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-1 my-auto">
+            <div class="knob-wrap" data-param="vco2_freq" data-min="-24" data-max="24" data-val="0">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Freq</span>
+            </div>
+            <div class="knob-wrap" data-param="vco2_fine" data-min="-100" data-max="100" data-val="14">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Detune</span>
+            </div>
+            <div class="knob-wrap" data-param="vco2_pw" data-min="0.1" data-max="0.9" data-val="0.5">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Pulse W</span>
+            </div>
+            <div class="flex flex-col items-center justify-center gap-0.5">
+              <span class="silk-label">Range</span>
+              <select data-select="vco2_oct" class="bg-slate-900 text-amber-300 border border-slate-600 rounded text-[9px] px-1 py-0.5 font-bold">
+                <option value="0.5">32'</option>
+                <option value="1">16'</option>
+                <option value="2" selected>8'</option>
+                <option value="4">4'</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-center gap-0.5" data-wave-group="vco2_wave">
+            <button class="moog-switch" data-val="sine">SIN</button>
+            <button class="moog-switch" data-val="triangle">TRI</button>
+            <button class="moog-switch active" data-val="sawtooth">SAW</button>
+            <button class="moog-switch" data-val="square">PLS</button>
+          </div>
+          <div class="flex justify-around pt-1 border-t border-slate-800">
+            <div class="jack-unit"><div class="patch-jack input" data-jack="vco2_fm_in" data-type="input" data-label="VCO2 FM IN"></div><span class="silk-label">FM In</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="vco2_out" data-type="output" data-label="VCO2 OUT"></div><span class="silk-label text-amber-300">Out</span></div>
+          </div>
+        </section>
+
+        <!-- VCO 3 (921-B Sub / Mod Oscillator) -->
+        <section class="moog-module col-span-2 rounded p-1.5">
+          <div class="flex items-center justify-between border-b border-slate-700/80 pb-0.5">
+            <span class="screw"></span>
+            <span class="silk-title text-amber-400">921-B VCO 3</span>
+            <span class="screw"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-1 my-auto">
+            <div class="knob-wrap" data-param="vco3_freq" data-min="-24" data-max="24" data-val="-12">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Freq</span>
+            </div>
+            <div class="knob-wrap" data-param="vco3_fine" data-min="-100" data-max="100" data-val="-12">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Detune</span>
+            </div>
+            <div class="flex flex-col items-center justify-center gap-0.5">
+              <span class="silk-label">Kbd Ctrl</span>
+              <button id="btn-vco3-kbd" class="moog-switch active">ON</button>
+            </div>
+            <div class="flex flex-col items-center justify-center gap-0.5">
+              <span class="silk-label">Range</span>
+              <select data-select="vco3_oct" class="bg-slate-900 text-amber-300 border border-slate-600 rounded text-[9px] px-1 py-0.5 font-bold">
+                <option value="0.5" selected>32'</option>
+                <option value="1">16'</option>
+                <option value="2">8'</option>
+                <option value="4">4'</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex justify-center gap-0.5" data-wave-group="vco3_wave">
+            <button class="moog-switch" data-val="sine">SIN</button>
+            <button class="moog-switch" data-val="triangle">TRI</button>
+            <button class="moog-switch" data-val="sawtooth">SAW</button>
+            <button class="moog-switch active" data-val="square">PLS</button>
+          </div>
+          <div class="flex justify-around pt-1 border-t border-slate-800">
+            <div class="jack-unit"><div class="patch-jack input" data-jack="vco3_fm_in" data-type="input" data-label="VCO3 FM IN"></div><span class="silk-label">FM In</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="vco3_out" data-type="output" data-label="VCO3 OUT"></div><span class="silk-label text-amber-300">Out</span></div>
+          </div>
+        </section>
+
+        <!-- MODULATION & NOISE BANK (921-A LFO + 903A Noise + S&H) -->
+        <section class="moog-module col-span-2 rounded p-1.5">
+          <div class="flex items-center justify-between border-b border-slate-700/80 pb-0.5">
+            <span class="screw"></span>
+            <span class="silk-title">LFO / NOISE / S&H</span>
+            <span class="screw"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-1 my-auto">
+            <div class="knob-wrap" data-param="lfo_rate" data-min="0.2" data-max="25" data-val="5.5">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">LFO Rate</span>
+            </div>
+            <div class="knob-wrap" data-param="lfo_amt" data-min="0" data-max="100" data-val="25">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Mod Depth</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-center gap-1" data-wave-group="lfo_wave">
+            <button class="moog-switch active" data-val="sine">SIN</button>
+            <button class="moog-switch" data-val="triangle">TRI</button>
+            <button class="moog-switch" data-val="square">SQR</button>
+            <span class="led amber on ml-1" id="lfo-led"></span>
+          </div>
+          <div class="grid grid-cols-4 gap-0.5 pt-1 border-t border-slate-800">
+            <div class="jack-unit"><div class="patch-jack output" data-jack="lfo_out" data-type="output" data-label="LFO CV OUT"></div><span class="silk-label text-amber-300">LFO</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="noise_white" data-type="output" data-label="WHITE NOISE"></div><span class="silk-label text-amber-300">Wht</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="noise_pink" data-type="output" data-label="PINK NOISE"></div><span class="silk-label text-amber-300">Pnk</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="sh_out" data-type="output" data-label="SAMPLE & HOLD"></div><span class="silk-label text-amber-300">S&H</span></div>
+          </div>
+        </section>
+
+        <!-- 960 SEQUENTIAL CONTROLLER (8-Step Sequencer) -->
+        <section class="moog-module col-span-4 rounded p-1.5">
+          <div class="flex items-center justify-between border-b border-slate-700/80 pb-0.5">
+            <span class="screw"></span>
+            <span class="silk-title text-amber-400">960 SEQUENTIAL CONTROLLER</span>
+            <span class="screw"></span>
+          </div>
+
+          <!-- 8 Step Knobs & LEDs -->
+          <div class="grid grid-cols-8 gap-0.5 my-auto" id="seq-steps-container"></div>
+
+          <!-- Sequencer Transport & Jacks -->
+          <div class="flex items-center justify-between pt-1 border-t border-slate-800 gap-1">
+            <div class="flex items-center gap-1.5">
+              <button id="btn-seq-run" class="moog-switch red px-2 py-1">RUN / STOP</button>
+              <div class="knob-wrap flex-row gap-1" data-param="seq_tempo" data-min="60" data-max="480" data-val="220">
+                <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+                <span class="silk-label">Clock</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="jack-unit"><div class="patch-jack output" data-jack="seq_cv_out" data-type="output" data-label="SEQ PITCH CV"></div><span class="silk-label text-amber-300">CV Out</span></div>
+              <div class="jack-unit"><div class="patch-jack output" data-jack="seq_trig_out" data-type="output" data-label="SEQ GATE TRIG"></div><span class="silk-label text-amber-300">Trig</span></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ROW 2: CP3 Mixer + 904A/B Filters + 2x 911 ADSRs + 2x 902 VCAs + Spring Reverb / Scope & Master -->
+      <div class="grid grid-cols-12 gap-1.5 min-h-0">
+
+        <!-- CP3-A 4-CHANNEL AUDIO MIXER -->
+        <section class="moog-module col-span-2 rounded p-1.5">
+          <div class="flex items-center justify-between border-b border-slate-700/80 pb-0.5">
+            <span class="screw"></span>
+            <span class="silk-title">CP3-A MIXER</span>
+            <span class="screw"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-1 my-auto">
+            <div class="knob-wrap" data-param="mix_ch1" data-min="0" data-max="1.2" data-val="0.85">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">In 1</span>
+            </div>
+            <div class="knob-wrap" data-param="mix_ch2" data-min="0" data-max="1.2" data-val="0.8">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">In 2</span>
+            </div>
+            <div class="knob-wrap" data-param="mix_ch3" data-min="0" data-max="1.2" data-val="0.75">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">In 3</span>
+            </div>
+            <div class="knob-wrap" data-param="mix_ch4" data-min="0" data-max="1.2" data-val="0.2">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">In 4</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-5 gap-0.5 pt-1 border-t border-slate-800">
+            <div class="jack-unit"><div class="patch-jack input" data-jack="mix_in1" data-type="input" data-label="MIX IN 1"></div><span class="silk-label">1</span></div>
+            <div class="jack-unit"><div class="patch-jack input" data-jack="mix_in2" data-type="input" data-label="MIX IN 2"></div><span class="silk-label">2</span></div>
+            <div class="jack-unit"><div class="patch-jack input" data-jack="mix_in3" data-type="input" data-label="MIX IN 3"></div><span class="silk-label">3</span></div>
+            <div class="jack-unit"><div class="patch-jack input" data-jack="mix_in4" data-type="input" data-label="MIX IN 4"></div><span class="silk-label">4</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="mix_out" data-type="output" data-label="MIXER OUT"></div><span class="silk-label text-amber-300">Out</span></div>
+          </div>
+        </section>
+
+        <!-- 904A LOW-PASS LADDER FILTER & 904B HIGH-PASS -->
+        <section class="moog-module col-span-3 rounded p-1.5">
+          <div class="flex items-center justify-between border-b border-slate-700/80 pb-0.5">
+            <span class="screw"></span>
+            <span class="silk-title text-amber-400">904A/B VCF LADDER</span>
+            <span class="screw"></span>
+          </div>
+          <div class="grid grid-cols-4 gap-1 my-auto">
+            <div class="knob-wrap" data-param="vcf_cutoff" data-min="60" data-max="12000" data-val="2400" data-curve="exp">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Cutoff</span>
+            </div>
+            <div class="knob-wrap" data-param="vcf_res" data-min="0.5" data-max="22" data-val="5.5">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Emphasis</span>
+            </div>
+            <div class="knob-wrap" data-param="vcf_env_amt" data-min="-4000" data-max="6000" data-val="2200">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Contour</span>
+            </div>
+            <div class="knob-wrap" data-param="hpf_cutoff" data-min="20" data-max="2000" data-val="40" data-curve="exp">
+              <div class="moog-knob"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">904B HPF</span>
+            </div>
+          </div>
+          <div class="flex justify-around pt-1 border-t border-slate-800">
+            <div class="jack-unit"><div class="patch-jack input" data-jack="vcf_audio_in" data-type="input" data-label="VCF AUDIO IN"></div><span class="silk-label">Sig In</span></div>
+            <div class="jack-unit"><div class="patch-jack input" data-jack="vcf_cv_in" data-type="input" data-label="VCF CV IN"></div><span class="silk-label">CV 1</span></div>
+            <div class="jack-unit"><div class="patch-jack input" data-jack="vcf_mod_in" data-type="input" data-label="VCF MOD IN"></div><span class="silk-label">CV 2</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="vcf_out" data-type="output" data-label="VCF AUDIO OUT"></div><span class="silk-label text-amber-300">VCF Out</span></div>
+          </div>
+        </section>
+
+        <!-- DUAL 911 ENVELOPE GENERATORS (FILTER & AMP ADSR) -->
+        <section class="moog-module col-span-3 rounded p-1.5">
+          <div class="flex items-center justify-between border-b border-slate-700/80 pb-0.5">
+            <span class="screw"></span>
+            <span class="silk-title">DUAL 911 ENVELOPE GEN</span>
+            <span class="screw"></span>
+          </div>
+          <!-- Env 1 (Filter) -->
+          <div class="grid grid-cols-5 gap-0.5 items-center">
+            <div class="knob-wrap" data-param="env1_a" data-min="0.005" data-max="2.5" data-val="0.04"><div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div><span class="silk-label">F-Atk</span></div>
+            <div class="knob-wrap" data-param="env1_d" data-min="0.02" data-max="3.0" data-val="0.45"><div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div><span class="silk-label">F-Dec</span></div>
+            <div class="knob-wrap" data-param="env1_s" data-min="0" data-max="1" data-val="0.55"><div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div><span class="silk-label">F-Sus</span></div>
+            <div class="knob-wrap" data-param="env1_r" data-min="0.02" data-max="4.0" data-val="0.5"><div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div><span class="silk-label">F-Rel</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="env1_out" data-type="output" data-label="ENV 1 (VCF) OUT"></div><span class="silk-label text-amber-300">Env1</span></div>
+          </div>
+          <!-- Env 2 (Amp) -->
+          <div class="grid grid-cols-5 gap-0.5 items-center pt-1 border-t border-slate-800">
+            <div class="knob-wrap" data-param="env2_a" data-min="0.005" data-max="2.5" data-val="0.02"><div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div><span class="silk-label">A-Atk</span></div>
+            <div class="knob-wrap" data-param="env2_d" data-min="0.02" data-max="3.0" data-val="0.35"><div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div><span class="silk-label">A-Dec</span></div>
+            <div class="knob-wrap" data-param="env2_s" data-min="0" data-max="1" data-val="0.85"><div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div><span class="silk-label">A-Sus</span></div>
+            <div class="knob-wrap" data-param="env2_r" data-min="0.02" data-max="4.0" data-val="0.45"><div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div><span class="silk-label">A-Rel</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="env2_out" data-type="output" data-label="ENV 2 (VCA) OUT"></div><span class="silk-label text-amber-300">Env2</span></div>
+          </div>
+        </section>
+
+        <!-- 902 VCA & SPRING REVERB / TAPE DELAY -->
+        <section class="moog-module col-span-2 rounded p-1.5">
+          <div class="flex items-center justify-between border-b border-slate-700/80 pb-0.5">
+            <span class="screw"></span>
+            <span class="silk-title">902 VCA / ECHO</span>
+            <span class="screw"></span>
+          </div>
+          <div class="grid grid-cols-2 gap-1 my-auto">
+            <div class="knob-wrap" data-param="vca_drive" data-min="0.2" data-max="2.5" data-val="1.1">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Drive</span>
+            </div>
+            <div class="knob-wrap" data-param="delay_mix" data-min="0" data-max="0.75" data-val="0.28">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Echo Mix</span>
+            </div>
+            <div class="knob-wrap" data-param="delay_time" data-min="0.05" data-max="0.85" data-val="0.32">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Time</span>
+            </div>
+            <div class="knob-wrap" data-param="delay_fb" data-min="0" data-max="0.82" data-val="0.38">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Feedback</span>
+            </div>
+          </div>
+          <div class="flex justify-around pt-1 border-t border-slate-800">
+            <div class="jack-unit"><div class="patch-jack input" data-jack="vca_in" data-type="input" data-label="VCA AUDIO IN"></div><span class="silk-label">Sig In</span></div>
+            <div class="jack-unit"><div class="patch-jack input" data-jack="vca_cv_in" data-type="input" data-label="VCA ENV CV IN"></div><span class="silk-label">Env In</span></div>
+            <div class="jack-unit"><div class="patch-jack output" data-jack="vca_out" data-type="output" data-label="VCA OUT"></div><span class="silk-label text-amber-300">Out</span></div>
+          </div>
+        </section>
+
+        <!-- MASTER OUTPUT, SCOPE & VU METER -->
+        <section class="moog-module col-span-2 rounded p-1.5">
+          <div class="flex items-center justify-between border-b border-slate-700/80 pb-0.5">
+            <span class="screw"></span>
+            <span class="silk-title text-amber-400">MASTER / SCOPE</span>
+            <span class="screw"></span>
+          </div>
+          <!-- Oscilloscope CRT -->
+          <div class="bg-[#06120b] border border-slate-600 rounded overflow-hidden h-12 relative shadow-inner my-0.5">
+            <canvas id="scope-canvas" class="w-full h-full block"></canvas>
+            <span class="absolute top-0.5 left-1 text-[7px] mono-readout text-emerald-400/80">CRT-900</span>
+          </div>
+          <!-- Master Vol & Input Jack -->
+          <div class="flex items-center justify-around pt-0.5">
+            <div class="jack-unit"><div class="patch-jack input" data-jack="master_in" data-type="input" data-label="MAIN OUTPUT IN"></div><span class="silk-label">Main In</span></div>
+            <div class="knob-wrap" data-param="master_vol" data-min="0" data-max="1" data-val="0.72">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Master</span>
+            </div>
+            <!-- Mini VU Bar -->
+            <div class="flex flex-col items-center gap-0.5">
+              <div class="w-2.5 h-7 bg-slate-950 border border-slate-600 rounded-sm overflow-hidden flex flex-col justify-end">
+                <div id="vu-bar" class="w-full bg-gradient-to-t from-emerald-500 via-amber-400 to-red-500 transition-all duration-75" style="height: 5%;"></div>
+              </div>
+              <span class="silk-label">VU</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- BOTTOM CONTROLLER & 3-OCTAVE KEYBOARD SECTION -->
+    <footer class="h-[27vh] min-h-[145px] max-h-[215px] bg-[#141619] border border-[#383c42] rounded p-1.5 flex gap-2 shrink-0 z-30 shadow-2xl">
+
+      <!-- Left Performance Controllers: Pitch/Mod Wheels, Glide, Octave, Hold, Ribbon -->
+      <div class="w-56 sm:w-64 bg-[#1c1f24] border border-slate-700 rounded p-1.5 flex flex-col justify-between shrink-0">
+        <div class="flex items-center justify-between border-b border-slate-700 pb-0.5">
+          <span class="silk-title text-amber-400">952 PERFORMANCE</span>
+          <div class="flex items-center gap-1">
+            <button id="btn-hold" class="moog-switch">HOLD</button>
+            <button id="btn-legato" class="moog-switch active">MONO</button>
+          </div>
+        </div>
+
+        <!-- Wheels + Glide + Octave -->
+        <div class="flex items-center justify-around my-auto gap-1">
+          <!-- Pitch Wheel -->
+          <div class="flex flex-col items-center gap-0.5">
+            <div id="pitch-wheel" class="w-5 h-14 bg-slate-950 border border-slate-600 rounded relative cursor-ns-resize overflow-hidden">
+              <div id="pitch-thumb" class="w-full h-3 bg-amber-400 border-y border-white absolute left-0" style="top: calc(50% - 6px);"></div>
+            </div>
+            <span class="silk-label">Pitch</span>
+          </div>
+          <!-- Mod Wheel -->
+          <div class="flex flex-col items-center gap-0.5">
+            <div id="mod-wheel" class="w-5 h-14 bg-slate-950 border border-slate-600 rounded relative cursor-ns-resize overflow-hidden">
+              <div id="mod-thumb" class="w-full h-3 bg-sky-400 border-y border-white absolute left-0" style="bottom: 0px;"></div>
+            </div>
+            <span class="silk-label">Mod</span>
+          </div>
+
+          <!-- Glide & Octave Controls -->
+          <div class="flex flex-col items-center justify-between h-14">
+            <div class="knob-wrap" data-param="glide" data-min="0" data-max="0.6" data-val="0.06">
+              <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+              <span class="silk-label">Glide</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button id="oct-down" class="moog-switch px-1.5">-OCT</button>
+              <span id="oct-display" class="mono-readout text-[10px] text-amber-300 font-bold">C2</span>
+              <button id="oct-up" class="moog-switch px-1.5">+OCT</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emerson Signature Ribbon Controller -->
+        <div class="flex flex-col gap-0.5">
+          <div id="ribbon-ctrl" class="ribbon-strip h-4 w-full rounded flex items-center justify-center">
+            <span class="text-[7px] tracking-widest uppercase text-slate-400 pointer-events-none">Emerson Ribbon Controller</span>
+            <div id="ribbon-indicator" class="w-1.5 h-full bg-amber-400 shadow-[0_0_8px_#fbbf24] absolute hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Octave Playable Moog Keyboard (C2 to C5) -->
+      <div id="keyboard-container" class="flex-1 h-full relative flex rounded overflow-hidden border border-slate-800 bg-black"></div>
+
+    </footer>
+
+  </div>
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast-msg" class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-slate-900/95 text-amber-300 border border-amber-500/50 px-4 py-1.5 rounded-full text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+<script>
+/**
+ * KEITH EMERSON CUSTOM MOOG SYSTEM 55-E
+ * Complete Web Audio API Modular Synthesizer + Interactive SVG Patch Bay
+ */
+
+// ==========================================
+// 1. SYNTHESIZER STATE & PARAMETERS
+// ==========================================
+const synthState = {
+  // VCO 1
+  vco1_freq: 0,
+  vco1_fine: 0,
+  vco1_pw: 0.5,
+  vco1_oct: 1,
+  vco1_wave: 'sawtooth',
+  // VCO 2
+  vco2_freq: 0,
+  vco2_fine: 14,
+  vco2_pw: 0.5,
+  vco2_oct: 2,
+  vco2_wave: 'sawtooth',
+  // VCO 3
+  vco3_freq: -12,
+  vco3_fine: -12,
+  vco3_oct: 0.5,
+  vco3_wave: 'square',
+  vco3_kbd: true,
+  // LFO & Mod
+  lfo_rate: 5.5,
+  lfo_amt: 25,
+  lfo_wave: 'sine',
+  // Sequencer
+  seq_running: false,
+  seq_tempo: 220,
+  seq_step: 0,
+  seq_steps: [0, 12, 7, 10, 0, 12, 15, 7],
+  // Mixer
+  mix_ch1: 0.85,
+  mix_ch2: 0.8,
+  mix_ch3: 0.75,
+  mix_ch4: 0.2,
+  // Filters
+  vcf_cutoff: 2400,
+  vcf_res: 5.5,
+  vcf_env_amt: 2200,
+  hpf_cutoff: 40,
+  // Envelopes
+  env1_a: 0.04, env1_d: 0.45, env1_s: 0.55, env1_r: 0.5,
+  env2_a: 0.02, env2_d: 0.35, env2_s: 0.85, env2_r: 0.45,
+  // VCA & Echo
+  vca_drive: 1.1,
+  delay_mix: 0.28,
+  delay_time: 0.32,
+  delay_fb: 0.38,
+  // Master & Performance
+  master_vol: 0.72,
+  glide: 0.06,
+  baseOctave: 2, // C2
+  hold: false,
+  mono: true,
+  pitchBend: 0, // semitones
+  modWheel: 0.15, // 0..1
+  ribbonOffset: 0
+};
+
+// Active Patch Cables: Array of { id, from, to, color }
+let patchCables = [];
+const CABLE_COLORS = ['#ef4444', '#eab308', '#3b82f6', '#22c55e', '#f97316', '#a855f7', '#ec4899'];
+let colorIdx = 0;
+
+// Iconic Emerson Presets
+const PRESETS = {
+  lucky_man: {
+    name: "Lucky Man Lead",
+    params: {
+      vco1_freq: 0, vco1_fine: 0, vco1_oct: 1, vco1_wave: 'sawtooth',
+      vco2_freq: 0, vco2_fine: 14, vco2_oct: 2, vco2_wave: 'sawtooth',
+      vco3_freq: -12, vco3_fine: -10, vco3_oct: 0.5, vco3_wave: 'square', vco3_kbd: true,
+      lfo_rate: 5.8, lfo_amt: 22, lfo_wave: 'sine',
+      mix_ch1: 0.9, mix_ch2: 0.85, mix_ch3: 0.8, mix_ch4: 0.05,
+      vcf_cutoff: 2100, vcf_res: 6.2, vcf_env_amt: 2600, hpf_cutoff: 35,
+      env1_a: 0.05, env1_d: 0.55, env1_s: 0.6, env1_r: 0.5,
+      env2_a: 0.03, env2_d: 0.35, env2_s: 0.9, env2_r: 0.55,
+      vca_drive: 1.25, delay_mix: 0.32, delay_time: 0.34, delay_fb: 0.4,
+      glide: 0.085, seq_running: false
+    },
+    cables: [
+      { from: 'vco1_out', to: 'mix_in1', color: '#ef4444' },
+      { from: 'vco2_out', to: 'mix_in2', color: '#eab308' },
+      { from: 'vco3_out', to: 'mix_in3', color: '#3b82f6' },
+      { from: 'mix_out', to: 'vcf_audio_in', color: '#f97316' },
+      { from: 'vcf_out', to: 'vca_in', color: '#22c55e' },
+      { from: 'vca_out', to: 'master_in', color: '#ef4444' },
+      { from: 'env1_out', to: 'vcf_cv_in', color: '#eab308' },
+      { from: 'env2_out', to: 'vca_cv_in', color: '#a855f7' },
+      { from: 'lfo_out', to: 'vco2_fm_in', color: '#3b82f6' }
+    ]
+  },
+  tarkus_bass: {
+    name: "Tarkus Bass Growl",
+    params: {
+      vco1_freq: 0, vco1_fine: -6, vco1_oct: 0.5, vco1_wave: 'sawtooth',
+      vco2_freq: 7, vco2_fine: 8, vco2_oct: 1, vco2_wave: 'square',
+      vco3_freq: -12, vco3_fine: 0, vco3_oct: 0.5, vco3_wave: 'sawtooth', vco3_kbd: true,
+      lfo_rate: 7.5, lfo_amt: 15, lfo_wave: 'triangle',
+      mix_ch1: 1.05, mix_ch2: 0.75, mix_ch3: 0.95, mix_ch4: 0.15,
+      vcf_cutoff: 620, vcf_res: 11.5, vcf_env_amt: 3400, hpf_cutoff: 30,
+      env1_a: 0.01, env1_d: 0.28, env1_s: 0.2, env1_r: 0.25,
+      env2_a: 0.01, env2_d: 0.25, env2_s: 0.85, env2_r: 0.25,
+      vca_drive: 1.75, delay_mix: 0.15, delay_time: 0.22, delay_fb: 0.25,
+      glide: 0.03, seq_running: false
+    },
+    cables: [
+      { from: 'vco1_out', to: 'mix_in1', color: '#ef4444' },
+      { from: 'vco2_out', to: 'mix_in2', color: '#f97316' },
+      { from: 'vco3_out', to: 'mix_in3', color: '#eab308' },
+      { from: 'noise_pink', to: 'mix_in4', color: '#ec4899' },
+      { from: 'mix_out', to: 'vcf_audio_in', color: '#22c55e' },
+      { from: 'vcf_out', to: 'vca_in', color: '#3b82f6' },
+      { from: 'vca_out', to: 'master_in', color: '#ef4444' },
+      { from: 'env1_out', to: 'vcf_cv_in', color: '#eab308' },
+      { from: 'env2_out', to: 'vca_cv_in', color: '#a855f7' }
+    ]
+  },
+  karn_evil: {
+    name: "Karn Evil 9 Sequencer",
+    params: {
+      vco1_freq: 0, vco1_fine: 0, vco1_oct: 1, vco1_wave: 'sawtooth',
+      vco2_freq: 12, vco2_fine: 10, vco2_oct: 2, vco2_wave: 'square',
+      vco3_freq: 0, vco3_fine: -8, vco3_oct: 0.5, vco3_wave: 'triangle', vco3_kbd: true,
+      lfo_rate: 3.2, lfo_amt: 45, lfo_wave: 'sine',
+      mix_ch1: 0.9, mix_ch2: 0.7, mix_ch3: 0.8, mix_ch4: 0.1,
+      vcf_cutoff: 1100, vcf_res: 9.0, vcf_env_amt: 3200, hpf_cutoff: 55,
+      env1_a: 0.008, env1_d: 0.18, env1_s: 0.15, env1_r: 0.15,
+      env2_a: 0.005, env2_d: 0.2, env2_s: 0.4, env2_r: 0.18,
+      vca_drive: 1.35, delay_mix: 0.35, delay_time: 0.27, delay_fb: 0.48,
+      glide: 0.015, seq_running: true, seq_tempo: 310
+    },
+    cables: [
+      { from: 'vco1_out', to: 'mix_in1', color: '#eab308' },
+      { from: 'vco2_out', to: 'mix_in2', color: '#ef4444' },
+      { from: 'vco3_out', to: 'mix_in3', color: '#3b82f6' },
+      { from: 'mix_out', to: 'vcf_audio_in', color: '#22c55e' },
+      { from: 'vcf_out', to: 'vca_in', color: '#f97316' },
+      { from: 'vca_out', to: 'master_in', color: '#eab308' },
+      { from: 'env1_out', to: 'vcf_cv_in', color: '#ef4444' },
+      { from: 'env2_out', to: 'vca_cv_in', color: '#a855f7' },
+      { from: 'sh_out', to: 'vcf_mod_in', color: '#ec4899' }
+    ]
+  },
+  hoedown_brass: {
+    name: "Hoedown Brass",
+    params: {
+      vco1_freq: 0, vco1_fine: -12, vco1_oct: 1, vco1_wave: 'sawtooth',
+      vco2_freq: 0, vco2_fine: 12, vco2_oct: 1, vco2_wave: 'sawtooth',
+      vco3_freq: 0, vco3_fine: 4, vco3_oct: 2, vco3_wave: 'sawtooth', vco3_kbd: true,
+      lfo_rate: 6.2, lfo_amt: 18, lfo_wave: 'sine',
+      mix_ch1: 0.85, mix_ch2: 0.85, mix_ch3: 0.75, mix_ch4: 0.0,
+      vcf_cutoff: 950, vcf_res: 3.5, vcf_env_amt: 3600, hpf_cutoff: 65,
+      env1_a: 0.09, env1_d: 0.35, env1_s: 0.75, env1_r: 0.35,
+      env2_a: 0.06, env2_d: 0.25, env2_s: 0.9, env2_r: 0.35,
+      vca_drive: 1.2, delay_mix: 0.22, delay_time: 0.25, delay_fb: 0.3,
+      glide: 0.02, seq_running: false
+    },
+    cables: [
+      { from: 'vco1_out', to: 'mix_in1', color: '#f97316' },
+      { from: 'vco2_out', to: 'mix_in2', color: '#eab308' },
+      { from: 'vco3_out', to: 'mix_in3', color: '#ef4444' },
+      { from: 'mix_out', to: 'vcf_audio_in', color: '#3b82f6' },
+      { from: 'vcf_out', to: 'vca_in', color: '#22c55e' },
+      { from: 'vca_out', to: 'master_in', color: '#f97316' },
+      { from: 'env1_out', to: 'vcf_cv_in', color: '#eab308' },
+      { from: 'env2_out', to: 'vca_cv_in', color: '#a855f7' },
+      { from: 'lfo_out', to: 'vco1_fm_in', color: '#22c55e' }
+    ]
+  },
+  init_clear: {
+    name: "Init / Clear All Cables",
+    params: {
+      vcf_cutoff: 3000, vcf_res: 2.0, vcf_env_amt: 1500, seq_running: false
+    },
+    cables: []
+  }
+};
+
+// ==========================================
+// 2. WEB AUDIO API MODULAR ENGINE
+// ==========================================
+let audioCtx = null;
+let nodes = {};
+let activeNotes = []; // Stack of held MIDI notes
+let currentFreq = 130.81;
+let isGateOpen = false;
+let seqInterval = null;
+let shInterval = null;
+let shValue = 0;
+
+function showToast(text) {
+  const el = document.getElementById('toast-msg');
+  el.textContent = text;
+  el.style.opacity = '1';
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => { el.style.opacity = '0'; }, 2200);
+}
+
+function initAudio() {
+  if (audioCtx) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return;
+  }
+
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  audioCtx = new AudioContext();
+
+  // Create continuous VCOs (true analog modular oscillators run continuously!)
+  const vco1 = audioCtx.createOscillator();
+  const vco2 = audioCtx.createOscillator();
+  const vco3 = audioCtx.createOscillator();
+  vco1.type = synthState.vco1_wave;
+  vco2.type = synthState.vco2_wave;
+  vco3.type = synthState.vco3_wave;
+
+  // Individual VCO Output Gain nodes (for patch routing)
+  const vco1Out = audioCtx.createGain();
+  const vco2Out = audioCtx.createGain();
+  const vco3Out = audioCtx.createGain();
+  vco1Out.gain.value = 0.5;
+  vco2Out.gain.value = 0.5;
+  vco3Out.gain.value = 0.5;
+
+  vco1.connect(vco1Out);
+  vco2.connect(vco2Out);
+  vco3.connect(vco3Out);
+
+  // LFO & Mod Depth
+  const lfo = audioCtx.createOscillator();
+  lfo.type = synthState.lfo_wave;
+  lfo.frequency.value = synthState.lfo_rate;
+  const lfoGain = audioCtx.createGain();
+  lfoGain.gain.value = synthState.lfo_amt;
+  lfo.connect(lfoGain);
+
+  // White & Pink Noise Buffers
+  const bufferSize = audioCtx.sampleRate * 2;
+  const whiteBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const pinkBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const whiteData = whiteBuffer.getChannelData(0);
+  const pinkData = pinkBuffer.getChannelData(0);
+  let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+  for (let i = 0; i < bufferSize; i++) {
+    const white = Math.random() * 2 - 1;
+    whiteData[i] = white * 0.4;
+    b0 = 0.99886 * b0 + white * 0.0555179;
+    b1 = 0.99332 * b1 + white * 0.0750759;
+    b2 = 0.96900 * b2 + white * 0.1538520;
+    b3 = 0.86650 * b3 + white * 0.3104856;
+    b4 = 0.55000 * b4 + white * 0.5329522;
+    b5 = -0.7616 * b5 - white * 0.0168980;
+    pinkData[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
+    b6 = white * 0.115926;
+  }
+
+  const whiteNoise = audioCtx.createBufferSource();
+  whiteNoise.buffer = whiteBuffer;
+  whiteNoise.loop = true;
+  const whiteOut = audioCtx.createGain();
+  whiteOut.gain.value = 0.6;
+  whiteNoise.connect(whiteOut);
+
+  const pinkNoise = audioCtx.createBufferSource();
+  pinkNoise.buffer = pinkBuffer;
+  pinkNoise.loop = true;
+  const pinkOut = audioCtx.createGain();
+  pinkOut.gain.value = 0.8;
+  pinkNoise.connect(pinkOut);
+
+  // Sample & Hold Constant Source
+  const shSource = audioCtx.createConstantSource();
+  shSource.offset.value = 0;
+  const shOut = audioCtx.createGain();
+  shOut.gain.value = 450;
+  shSource.connect(shOut);
+
+  // CP3-A 4-Channel Mixer with Warm Analog Saturation
+  const mixIn1 = audioCtx.createGain();
+  const mixIn2 = audioCtx.createGain();
+  const mixIn3 = audioCtx.createGain();
+  const mixIn4 = audioCtx.createGain();
+  mixIn1.gain.value = synthState.mix_ch1;
+  mixIn2.gain.value = synthState.mix_ch2;
+  mixIn3.gain.value = synthState.mix_ch3;
+  mixIn4.gain.value = synthState.mix_ch4;
+
+  const mixerSum = audioCtx.createGain();
+  mixerSum.gain.value = 0.65;
+
+  const cp3Saturator = audioCtx.createWaveShaper();
+  cp3Saturator.curve = makeSaturationCurve(28);
+  cp3Saturator.oversample = '2x';
+
+  mixIn1.connect(mixerSum);
+  mixIn2.connect(mixerSum);
+  mixIn3.connect(mixerSum);
+  mixIn4.connect(mixerSum);
+  mixerSum.connect(cp3Saturator);
+
+  // 904B High-Pass + Cascaded 904A 24dB/oct Moog Ladder Filter
+  const hpf = audioCtx.createBiquadFilter();
+  hpf.type = 'highpass';
+  hpf.frequency.value = synthState.hpf_cutoff;
+
+  const lpf1 = audioCtx.createBiquadFilter();
+  const lpf2 = audioCtx.createBiquadFilter();
+  lpf1.type = 'lowpass';
+  lpf2.type = 'lowpass';
+  lpf1.frequency.value = synthState.vcf_cutoff;
+  lpf2.frequency.value = synthState.vcf_cutoff;
+  lpf1.Q.value = synthState.vcf_res * 0.55;
+  lpf2.Q.value = synthState.vcf_res * 0.55;
+
+  const vcfIn = audioCtx.createGain();
+  const vcfOut = audioCtx.createGain();
+  vcfIn.connect(hpf);
+  hpf.connect(lpf1);
+  lpf1.connect(lpf2);
+  lpf2.connect(vcfOut);
+
+  // Filter Envelope Source (for patching env1_out -> vcf_cv_in)
+  const env1Source = audioCtx.createConstantSource();
+  env1Source.offset.value = 0;
+  const env1Out = audioCtx.createGain();
+  env1Out.gain.value = synthState.vcf_env_amt;
+  env1Source.connect(env1Out);
+
+  // 902 VCA + Drive
+  const vcaIn = audioCtx.createGain();
+  const vcaGain = audioCtx.createGain();
+  vcaGain.gain.value = 0; // Controlled by Envelope 2 when patched, or fixed if unpatched
+  const vcaDrive = audioCtx.createWaveShaper();
+  vcaDrive.curve = makeSaturationCurve(18);
+  const vcaOut = audioCtx.createGain();
+
+  vcaIn.connect(vcaDrive);
+  vcaDrive.connect(vcaGain);
+  vcaGain.connect(vcaOut);
+
+  // Spring Reverb / Tape Echo + Master Out + Analyser
+  const masterIn = audioCtx.createGain();
+  const dryGain = audioCtx.createGain();
+  const wetGain = audioCtx.createGain();
+  const delayNode = audioCtx.createDelay(2.0);
+  const feedbackGain = audioCtx.createGain();
+  const delayFilter = audioCtx.createBiquadFilter();
+
+  delayNode.delayTime.value = synthState.delay_time;
+  feedbackGain.gain.value = synthState.delay_fb;
+  delayFilter.type = 'lowpass';
+  delayFilter.frequency.value = 2600; // Warm tape echo roll-off
+  wetGain.gain.value = synthState.delay_mix;
+
+  const masterVol = audioCtx.createGain();
+  masterVol.gain.value = synthState.master_vol;
+
+  const limiter = audioCtx.createDynamicsCompressor();
+  limiter.threshold.value = -4;
+  limiter.ratio.value = 8;
+
+  const analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 512;
+
+  masterIn.connect(dryGain);
+  masterIn.connect(delayNode);
+  delayNode.connect(delayFilter);
+  delayFilter.connect(feedbackGain);
+  feedbackGain.connect(delayNode);
+  delayFilter.connect(wetGain);
+
+  dryGain.connect(masterVol);
+  wetGain.connect(masterVol);
+  masterVol.connect(limiter);
+  limiter.connect(analyser);
+  analyser.connect(audioCtx.destination);
+
+  // Start continuous analog sources
+  vco1.start();
+  vco2.start();
+  vco3.start();
+  lfo.start();
+  whiteNoise.start();
+  pinkNoise.start();
+  shSource.start();
+  env1Source.start();
+
+  nodes = {
+    vco1, vco2, vco3,
+    vco1_out: vco1Out,
+    vco2_out: vco2Out,
+    vco3_out: vco3Out,
+    vco1_fm_in: vco1.frequency,
+    vco2_fm_in: vco2.frequency,
+    vco3_fm_in: vco3.frequency,
+    lfo, lfo_out: lfoGain,
+    noise_white: whiteOut,
+    noise_pink: pinkOut,
+    shSource, sh_out: shOut,
+    mix_in1: mixIn1, mix_in2: mixIn2, mix_in3: mixIn3, mix_in4: mixIn4,
+    mix_out: cp3Saturator,
+    hpf, lpf1, lpf2,
+    vcf_audio_in: vcfIn,
+    vcf_cv_in: [lpf1.frequency, lpf2.frequency],
+    vcf_mod_in: [lpf1.frequency, lpf2.frequency],
+    vcf_out: vcfOut,
+    env1Source, env1_out: env1Out,
+    vca_in: vcaIn,
+    vcaGain,
+    vca_out: vcaOut,
+    master_in: masterIn,
+    delayNode, feedbackGain, wetGain, masterVol, analyser
+  };
+
+  // Start Sample & Hold clock
+  shInterval = setInterval(() => {
+    if (!audioCtx) return;
+    shValue = (Math.random() * 2 - 1);
+    nodes.shSource.offset.setTargetAtTime(shValue, audioCtx.currentTime, 0.005);
+  }, 130);
+
+  updateOscillatorFrequencies(0);
+  rebuildAudioRouting();
+
+  const btnAudio = document.getElementById('btn-audio-init');
+  btnAudio.textContent = 'AUDIO: ACTIVE';
+  btnAudio.classList.remove('bg-amber-600');
+  btnAudio.classList.add('bg-emerald-600');
+}
+
+function makeSaturationCurve(amount) {
+  const n = 44100;
+  const curve = new Float32Array(n);
+  const deg = Math.PI / 180;
+  for (let i = 0; i < n; ++i) {
+    const x = (i * 2) / n - 1;
+    curve[i] = ((3 + amount) * x * 20 * deg) / (Math.PI + amount * Math.abs(x));
+  }
+  return curve;
+}
+
+// Rebuilds live Web Audio connections from active SVG patchCables
+function rebuildAudioRouting() {
+  if (!audioCtx || !nodes.vco1_out) return;
+
+  // Disconnect all patchable outputs safely
+  const outputKeys = ['vco1_out', 'vco2_out', 'vco3_out', 'lfo_out', 'noise_white', 'noise_pink', 'sh_out', 'mix_out', 'vcf_out', 'env1_out', 'vca_out'];
+  outputKeys.forEach(k => {
+    try { nodes[k].disconnect(); } catch (e) {}
+  });
+
+  // Check if VCA Envelope CV is patched
+  const hasVcaEnvPatch = patchCables.some(c => c.from === 'env2_out' && c.to === 'vca_cv_in');
+  if (!hasVcaEnvPatch) {
+    // Open VCA drone mode if no envelope is patched to VCA CV
+    nodes.vcaGain.gain.setTargetAtTime(0.45, audioCtx.currentTime, 0.02);
+  } else if (!isGateOpen) {
+    nodes.vcaGain.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.02);
+  }
+
+  // Connect each active patch cable
+  patchCables.forEach(cable => {
+    if (cable.from === 'env2_out' && cable.to === 'vca_cv_in') {
+      // Handled dynamically in triggerGateOn / triggerGateOff
+      return;
+    }
+    const srcNode = nodes[cable.from];
+    const dstNode = nodes[cable.to];
+    if (!srcNode || !dstNode) return;
+
+    try {
+      if (Array.isArray(dstNode)) {
+        dstNode.forEach(param => srcNode.connect(param));
+      } else {
+        srcNode.connect(dstNode);
+      }
+    } catch (err) {
+      console.warn('Routing skip:', cable, err);
+    }
+  });
+}
+
+function midiToFreq(midi) {
+  return 440 * Math.pow(2, (midi - 69) / 12);
+}
+
+function updateOscillatorFrequencies(glideTime = synthState.glide) {
+  if (!audioCtx || !nodes.vco1) return;
+  const now = audioCtx.currentTime;
+  const g = Math.max(0.004, glideTime);
+
+  const pitchMod = synthState.pitchBend + synthState.ribbonOffset;
+  const baseMidi = 69 + 12 * Math.log2(currentFreq / 440) + pitchMod;
+
+  const f1 = midiToFreq(baseMidi + synthState.vco1_freq + synthState.vco1_fine / 100) * synthState.vco1_oct;
+  const f2 = midiToFreq(baseMidi + synthState.vco2_freq + synthState.vco2_fine / 100) * synthState.vco2_oct;
+  const f3Base = synthState.vco3_kbd ? baseMidi : 48;
+  const f3 = midiToFreq(f3Base + synthState.vco3_freq + synthState.vco3_fine / 100) * synthState.vco3_oct;
+
+  nodes.vco1.frequency.setTargetAtTime(Math.max(10, Math.min(18000, f1)), now, g);
+  nodes.vco2.frequency.setTargetAtTime(Math.max(10, Math.min(18000, f2)), now, g);
+  nodes.vco3.frequency.setTargetAtTime(Math.max(5, Math.min(18000, f3)), now, g);
+}
+
+function triggerGateOn(retrigger = true) {
+  initAudio();
+  const now = audioCtx.currentTime;
+  isGateOpen = true;
+
+  // Envelope 1 (VCF Contour)
+  if (retrigger) {
+    nodes.env1Source.offset.cancelScheduledValues(now);
+    nodes.env1Source.offset.setValueAtTime(nodes.env1Source.offset.value, now);
+    nodes.env1Source.offset.linearRampToValueAtTime(1.0, now + Math.max(0.005, synthState.env1_a));
+    nodes.env1Source.offset.linearRampToValueAtTime(synthState.env1_s, now + synthState.env1_a + synthState.env1_d);
+  }
+
+  // Envelope 2 (VCA Loudness) - only if patched to vca_cv_in
+  const hasVcaEnvPatch = patchCables.some(c => c.from === 'env2_out' && c.to === 'vca_cv_in');
+  if (hasVcaEnvPatch && retrigger) {
+    nodes.vcaGain.gain.cancelScheduledValues(now);
+    nodes.vcaGain.gain.setValueAtTime(nodes.vcaGain.gain.value, now);
+    nodes.vcaGain.gain.linearRampToValueAtTime(0.85, now + Math.max(0.005, synthState.env2_a));
+    nodes.vcaGain.gain.linearRampToValueAtTime(0.85 * synthState.env2_s, now + synthState.env2_a + synthState.env2_d);
+  }
+}
+
+function triggerGateOff() {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime;
+  isGateOpen = false;
+
+  nodes.env1Source.offset.cancelScheduledValues(now);
+  nodes.env1Source.offset.setValueAtTime(nodes.env1Source.offset.value, now);
+  nodes.env1Source.offset.linearRampToValueAtTime(0.0, now + Math.max(0.01, synthState.env1_r));
+
+  const hasVcaEnvPatch = patchCables.some(c => c.from === 'env2_out' && c.to === 'vca_cv_in');
+  if (hasVcaEnvPatch) {
+    nodes.vcaGain.gain.cancelScheduledValues(now);
+    nodes.vcaGain.gain.setValueAtTime(nodes.vcaGain.gain.value, now);
+    nodes.vcaGain.gain.linearRampToValueAtTime(0.0, now + Math.max(0.01, synthState.env2_r));
+  }
+}
+
+function noteOn(midiNote) {
+  initAudio();
+  const wasEmpty = activeNotes.length === 0;
+  if (!activeNotes.includes(midiNote)) {
+    activeNotes.push(midiNote);
+  }
+  currentFreq = midiToFreq(midiNote);
+  updateOscillatorFrequencies(wasEmpty && !synthState.mono ? 0 : synthState.glide);
+  highlightKey(midiNote, true);
+
+  if (wasEmpty || !synthState.mono) {
+    triggerGateOn(true);
+  }
+}
+
+function noteOff(midiNote) {
+  if (synthState.hold) return;
+  activeNotes = activeNotes.filter(n => n !== midiNote);
+  highlightKey(midiNote, false);
+
+  if (activeNotes.length > 0) {
+    // Legato return to previous held note
+    const lastNote = activeNotes[activeNotes.length - 1];
+    currentFreq = midiToFreq(lastNote);
+    updateOscillatorFrequencies(synthState.glide);
+  } else {
+    triggerGateOff();
+  }
+}
+
+function syncAudioParam(param, val) {
+  synthState[param] = val;
+  if (!audioCtx || !nodes.vco1) return;
+  const now = audioCtx.currentTime;
+
+  switch (param) {
+    case 'vco1_freq': case 'vco1_fine':
+    case 'vco2_freq': case 'vco2_fine':
+    case 'vco3_freq': case 'vco3_fine':
+    case 'glide':
+      updateOscillatorFrequencies();
+      break;
+    case 'lfo_rate':
+      nodes.lfo.frequency.setTargetAtTime(val, now, 0.02);
+      break;
+    case 'lfo_amt':
+      nodes.lfo_out.gain.setTargetAtTime(val * (0.35 + synthState.modWheel * 1.5), now, 0.02);
+      break;
+    case 'mix_ch1': nodes.mix_in1.gain.setTargetAtTime(val, now, 0.02); break;
+    case 'mix_ch2': nodes.mix_in2.gain.setTargetAtTime(val, now, 0.02); break;
+    case 'mix_ch3': nodes.mix_in3.gain.setTargetAtTime(val, now, 0.02); break;
+    case 'mix_ch4': nodes.mix_in4.gain.setTargetAtTime(val, now, 0.02); break;
+    case 'vcf_cutoff':
+      nodes.lpf1.frequency.setTargetAtTime(val, now, 0.02);
+      nodes.lpf2.frequency.setTargetAtTime(val, now, 0.02);
+      break;
+    case 'vcf_res':
+      nodes.lpf1.Q.setTargetAtTime(val * 0.55, now, 0.02);
+      nodes.lpf2.Q.setTargetAtTime(val * 0.55, now, 0.02);
+      break;
+    case 'vcf_env_amt':
+      nodes.env1_out.gain.setTargetAtTime(val, now, 0.02);
+      break;
+    case 'hpf_cutoff':
+      nodes.hpf.frequency.setTargetAtTime(val, now, 0.02);
+      break;
+    case 'delay_mix':
+      nodes.wetGain.gain.setTargetAtTime(val, now, 0.02);
+      break;
+    case 'delay_time':
+      nodes.delayNode.delayTime.setTargetAtTime(val, now, 0.04);
+      break;
+    case 'delay_fb':
+      nodes.feedbackGain.gain.setTargetAtTime(val, now, 0.02);
+      break;
+    case 'master_vol':
+      nodes.masterVol.gain.setTargetAtTime(val, now, 0.02);
+      break;
+    case 'seq_tempo':
+      if (synthState.seq_running) startSequencer();
+      break;
+  }
+}
+
+// ==========================================
+// 3. 960 SEQUENTIAL CONTROLLER ENGINE
+// ==========================================
+function buildSequencerUI() {
+  const container = document.getElementById('seq-steps-container');
+  container.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const div = document.createElement('div');
+    div.className = 'flex flex-col items-center gap-0.5';
+    div.innerHTML = `
+      <span class="led" id="seq-led-${i}"></span>
+      <div class="knob-wrap" data-seq-step="${i}" data-min="-12" data-max="24" data-val="${synthState.seq_steps[i]}">
+        <div class="moog-knob sm"><div class="moog-knob-cap"><div class="moog-knob-pointer"></div></div></div>
+        <span class="silk-label">${i + 1}</span>
+      </div>
+    `;
+    container.appendChild(div);
+  }
+}
+
+function startSequencer() {
+  stopSequencer();
+  initAudio();
+  synthState.seq_running = true;
+  document.getElementById('btn-seq-run').classList.add('active');
+
+  const stepMs = (60 / synthState.seq_tempo) * 500; // 8th note steps
+  seqInterval = setInterval(() => {
+    // Update LEDs
+    for (let i = 0; i < 8; i++) {
+      const led = document.getElementById(`seq-led-${i}`);
+      if (led) led.classList.toggle('on', i === synthState.seq_step);
+    }
+
+    const baseRoot = 12 * (synthState.baseOctave + 1); // e.g., C2 = 36
+    const semitoneOffset = synthState.seq_steps[synthState.seq_step];
+    const midi = baseRoot + semitoneOffset;
+
+    currentFreq = midiToFreq(midi);
+    updateOscillatorFrequencies(synthState.glide);
+    triggerGateOn(true);
+
+    setTimeout(() => {
+      if (synthState.seq_running && activeNotes.length === 0) {
+        triggerGateOff();
+      }
+    }, stepMs * 0.65);
+
+    synthState.seq_step = (synthState.seq_step + 1) % 8;
+  }, stepMs);
+}
+
+function stopSequencer() {
+  synthState.seq_running = false;
+  document.getElementById('btn-seq-run').classList.remove('active');
+  clearInterval(seqInterval);
+  for (let i = 0; i < 8; i++) {
+    const led = document.getElementById(`seq-led-${i}`);
+    if (led) led.classList.remove('on');
+  }
+  if (activeNotes.length === 0) triggerGateOff();
+}
+
+// ==========================================
+// 4. INTERACTIVE SVG PATCH CABLE SYSTEM
+// ==========================================
+const svgEl = document.getElementById('cable-svg');
+let draggingCable = null; // { fromJackId, startX, startY, curX, curY, color }
+
+function getJackCenter(jackId) {
+  const el = document.querySelector(`.patch-jack[data-jack="${jackId}"]`);
+  if (!el) return null;
+  const r = el.getBoundingClientRect();
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+}
+
+function buildCatenaryPath(x1, y1, x2, y2) {
+  const dx = Math.abs(x2 - x1);
+  const dy = Math.abs(y2 - y1);
+  const sag = Math.min(140, 42 + dx * 0.22 + dy * 0.15);
+  const cx1 = x1 + (x2 - x1) * 0.25;
+  const cy1 = Math.max(y1, y2) + sag;
+  const cx2 = x1 + (x2 - x1) * 0.75;
+  const cy2 = Math.max(y1, y2) + sag;
+  return `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
+}
+
+function renderPatchCables() {
+  svgEl.innerHTML = '';
+
+  // Render all connected cables
+  patchCables.forEach(cable => {
+    const p1 = getJackCenter(cable.from);
+    const p2 = getJackCenter(cable.to);
+    if (!p1 || !p2) return;
+
+    const d = buildCatenaryPath(p1.x, p1.y, p2.x, p2.y);
+
+    // Drop shadow path
+    const shadow = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    shadow.setAttribute('d', d);
+    shadow.setAttribute('stroke', 'rgba(0,0,0,0.65)');
+    shadow.setAttribute('stroke-width', '6.5');
+    shadow.setAttribute('fill', 'none');
+    shadow.setAttribute('stroke-linecap', 'round');
+    svgEl.appendChild(shadow);
+
+    // Main colored rubber cable
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+    path.setAttribute('stroke', cable.color);
+    path.setAttribute('stroke-width', '4.2');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke-linecap', 'round');
+    svgEl.appendChild(path);
+
+    // Specular highlight
+    const spec = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    spec.setAttribute('d', d);
+    spec.setAttribute('stroke', 'rgba(255,255,255,0.32)');
+    spec.setAttribute('stroke-width', '1.2');
+    spec.setAttribute('fill', 'none');
+    spec.setAttribute('stroke-linecap', 'round');
+    svgEl.appendChild(spec);
+
+    // Metallic 1/4" Plug Heads at both ends
+    [p1, p2].forEach(pt => {
+      const plug = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      plug.setAttribute('cx', pt.x);
+      plug.setAttribute('cy', pt.y);
+      plug.setAttribute('r', '5.5');
+      plug.setAttribute('fill', '#1e293b');
+      plug.setAttribute('stroke', cable.color);
+      plug.setAttribute('stroke-width', '2.5');
+      svgEl.appendChild(plug);
+    });
+  });
+
+  // Render live cable currently being dragged
+  if (draggingCable) {
+    const d = buildCatenaryPath(draggingCable.startX, draggingCable.startY, draggingCable.curX, draggingCable.curY);
+    const dragPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    dragPath.setAttribute('d', d);
+    dragPath.setAttribute('stroke', draggingCable.color);
+    dragPath.setAttribute('stroke-width', '4.5');
+    dragPath.setAttribute('stroke-dasharray', '6 3');
+    dragPath.setAttribute('fill', 'none');
+    svgEl.appendChild(dragPath);
+  }
+}
+
+function setupJackInteractions() {
+  document.querySelectorAll('.patch-jack').forEach(jack => {
+    jack.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      initAudio();
+      const jackId = jack.dataset.jack;
+      const jackType = jack.dataset.type;
+
+      // If clicking an already-connected input jack (or output with single cable), allow unplugging or dragging
+      const existingIdx = patchCables.findIndex(c => c.to === jackId || (jackType === 'input' && c.from === jackId));
+      if (jackType === 'input' && existingIdx !== -1) {
+        const removed = patchCables.splice(existingIdx, 1)[0];
+        renderPatchCables();
+        rebuildAudioRouting();
+        showToast(`Unplugged ${removed.from.toUpperCase()} → ${removed.to.toUpperCase()}`);
+        return;
+      }
+
+      if (jackType === 'output') {
+        const rect = jack.getBoundingClientRect();
+        const color = CABLE_COLORS[colorIdx++ % CABLE_COLORS.length];
+        draggingCable = {
+          fromJackId: jackId,
+          startX: rect.left + rect.width / 2,
+          startY: rect.top + rect.height / 2,
+          curX: e.clientX,
+          curY: e.clientY,
+          color
+        };
+        document.querySelectorAll('.patch-jack.input').forEach(el => el.classList.add('compatible-target'));
+        renderPatchCables();
+      } else {
+        // Clicking an empty input jack: if it has a cable, remove; otherwise hint user to drag from Gold Output
+        const idx = patchCables.findIndex(c => c.to === jackId);
+        if (idx !== -1) {
+          patchCables.splice(idx, 1);
+          renderPatchCables();
+          rebuildAudioRouting();
+        } else {
+          showToast('Drag from a GOLD Output jack to this Silver Input jack');
+        }
+      }
+    });
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!draggingCable) return;
+    draggingCable.curX = e.clientX;
+    draggingCable.curY = e.clientY;
+    renderPatchCables();
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!draggingCable) return;
+    document.querySelectorAll('.patch-jack.input').forEach(el => el.classList.remove('compatible-target'));
+
+    const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+    const inputJack = targetEl ? targetEl.closest('.patch-jack.input') : null;
+
+    if (inputJack) {
+      const toJackId = inputJack.dataset.jack;
+      // Remove any existing cable plugged into this exact input jack
+      patchCables = patchCables.filter(c => c.to !== toJackId);
+      patchCables.push({
+        id: Date.now() + Math.random(),
+        from: draggingCable.fromJackId,
+        to: toJackId,
+        color: draggingCable.color
+      });
+      rebuildAudioRouting();
+      showToast(`Patched ${draggingCable.fromJackId.toUpperCase()} → ${toJackId.toUpperCase()}`);
+    }
+
+    draggingCable = null;
+    renderPatchCables();
+  });
+
+  window.addEventListener('resize', renderPatchCables);
+}
+
+// ==========================================
+// 5. ROTARY KNOBS & PANEL CONTROLS
+// ==========================================
+function updateKnobVisual(wrapEl, val) {
+  const min = parseFloat(wrapEl.dataset.min);
+  const max = parseFloat(wrapEl.dataset.max);
+  const curve = wrapEl.dataset.curve || 'linear';
+
+  let norm = 0;
+  if (curve === 'exp') {
+    norm = Math.log(val / min) / Math.log(max / min);
+  } else {
+    norm = (val - min) / (max - min);
+  }
+  norm = Math.max(0, Math.min(1, norm));
+  const deg = -135 + norm * 270;
+  const cap = wrapEl.querySelector('.moog-knob-cap');
+  if (cap) cap.style.transform = `rotate(${deg}deg)`;
+}
+
+function setupKnobs() {
+  document.querySelectorAll('.knob-wrap').forEach(wrap => {
+    const initVal = parseFloat(wrap.dataset.val);
+    updateKnobVisual(wrap, initVal);
+
+    let startY = 0;
+    let startNorm = 0;
+
+    const getNorm = () => {
+      const min = parseFloat(wrap.dataset.min);
+      const max = parseFloat(wrap.dataset.max);
+      const cur = parseFloat(wrap.dataset.val);
+      return wrap.dataset.curve === 'exp'
+        ? Math.log(cur / min) / Math.log(max / min)
+        : (cur - min) / (max - min);
+    };
+
+    const onMove = (e) => {
+      const dy = startY - e.clientY;
+      const newNorm = Math.max(0, Math.min(1, startNorm + dy / 130));
+      const min = parseFloat(wrap.dataset.min);
+      const max = parseFloat(wrap.dataset.max);
+      const newVal = wrap.dataset.curve === 'exp'
+        ? min * Math.pow(max / min, newNorm)
+        : min + newNorm * (max - min);
+
+      wrap.dataset.val = newVal;
+      updateKnobVisual(wrap, newVal);
+
+      if (wrap.dataset.param) {
+        syncAudioParam(wrap.dataset.param, newVal);
+      } else if (wrap.dataset.seqStep !== undefined) {
+        const idx = parseInt(wrap.dataset.seqStep, 10);
+        synthState.seq_steps[idx] = Math.round(newVal);
+      }
+    };
+
+    const onUp = () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+    };
+
+    wrap.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      initAudio();
+      startY = e.clientY;
+      startNorm = getNorm();
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+    });
+  });
+}
+
+function loadPreset(presetKey) {
+  const preset = PRESETS[presetKey];
+  if (!preset) return;
+
+  // Apply parameter values
+  Object.entries(preset.params).forEach(([k, v]) => {
+    synthState[k] = v;
+    const knob = document.querySelector(`.knob-wrap[data-param="${k}"]`);
+    if (knob) {
+      knob.dataset.val = v;
+      updateKnobVisual(knob, v);
+    }
+    const sel = document.querySelector(`select[data-select="${k}"]`);
+    if (sel) sel.value = String(v);
+
+    if (k.endsWith('_wave')) {
+      const grp = document.querySelector(`[data-wave-group="${k}"]`);
+      if (grp) {
+        grp.querySelectorAll('button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.val === v);
+        });
+      }
+      if (audioCtx && nodes[k.replace('_wave', '')]) {
+        nodes[k.replace('_wave', '')].type = v;
+      }
+    }
+    syncAudioParam(k, v);
+  });
+
+  // Load Patch Cables
+  patchCables = preset.cables.map((c, idx) => ({ ...c, id: idx + 1 }));
+  renderPatchCables();
+  rebuildAudioRouting();
+
+  if (preset.params.seq_running) {
+    startSequencer();
+  } else {
+    stopSequencer();
+  }
+
+  showToast(`Loaded Patch: ${preset.name}`);
+}
+
+// ==========================================
+// 6. 3-OCTAVE KEYBOARD & PERFORMANCE CONTROLS
+// ==========================================
+const WHITE_NOTES = [0, 2, 4, 5, 7, 9, 11];
+const BLACK_OFFSETS = { 0: 1, 2: 3, 5: 6, 7: 8, 9: 10 }; // semitone after white key
+
+function buildKeyboard() {
+  const container = document.getElementById('keyboard-container');
+  container.innerHTML = '';
+
+  const numOctaves = 3;
+  const totalWhiteKeys = numOctaves * 7 + 1; // 22 white keys (C to C)
+  const startMidi = 12 * (synthState.baseOctave + 1); // C2 = 36
+
+  let whiteIndex = 0;
+  let isMouseDown = false;
+
+  window.addEventListener('pointerup', () => { isMouseDown = false; });
+
+  for (let oct = 0; oct < numOctaves; oct++) {
+    for (let w = 0; w < 7; w++) {
+      const semitone = WHITE_NOTES[w];
+      const midi = startMidi + oct * 12 + semitone;
+      const keyEl = createKeyElement(midi, false, whiteIndex, totalWhiteKeys);
+      container.appendChild(keyEl);
+
+      // Add black key if applicable
+      if (BLACK_OFFSETS[semitone] !== undefined) {
+        const blackMidi = startMidi + oct * 12 + BLACK_OFFSETS[semitone];
+        const blackEl = createKeyElement(blackMidi, true, whiteIndex, totalWhiteKeys);
+        container.appendChild(blackEl);
+      }
+      whiteIndex++;
+    }
+  }
+  // Final top C
+  const topCMidi = startMidi + numOctaves * 12;
+  container.appendChild(createKeyElement(topCMidi, false, whiteIndex, totalWhiteKeys));
+
+  function createKeyElement(midi, isBlack, wIdx, totalW) {
+    const el = document.createElement('div');
+    el.dataset.midi = midi;
+    if (!isBlack) {
+      el.className = 'key-white flex-1 h-full flex flex-col justify-end items-center pb-1.5 cursor-pointer';
+      if (midi % 12 === 0) {
+        const lbl = document.createElement('span');
+        lbl.className = 'text-[9px] font-bold text-slate-500 pointer-events-none';
+        lbl.textContent = `C${Math.floor(midi / 12) - 1}`;
+        el.appendChild(lbl);
+      }
+    } else {
+      const whiteWidthPct = 100 / totalW;
+      const leftPct = (wIdx + 0.68) * whiteWidthPct;
+      el.className = 'key-black cursor-pointer';
+      el.style.width = `${whiteWidthPct * 0.62}%`;
+      el.style.left = `${leftPct}%`;
+    }
+
+    el.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      isMouseDown = true;
+      noteOn(midi);
+    });
+    el.addEventListener('pointerenter', () => {
+      if (isMouseDown) noteOn(midi);
+    });
+    el.addEventListener('pointerleave', () => {
+      if (isMouseDown && !synthState.hold) noteOff(midi);
+    });
+    el.addEventListener('pointerup', () => {
+      noteOff(midi);
+    });
+
+    return el;
+  }
+}
+
+function highlightKey(midi, pressed) {
+  const el = document.querySelector(`[data-midi="${midi}"]`);
+  if (el) el.classList.toggle('pressed', pressed);
+}
+
+// Computer QWERTY Keyboard Mapping (A W S E D F T G Y H U J K O L P ;)
+const KEY_MAP = {
+  'a': 0, 'w': 1, 's': 2, 'e': 3, 'd': 4, 'f': 5, 't': 6,
+  'g': 7, 'y': 8, 'h': 9, 'u': 10, 'j': 11, 'k': 12, 'o': 13,
+  'l': 14, 'p': 15, ';': 16
+};
+const pressedKeys = new Set();
+
+window.addEventListener('keydown', (e) => {
+  if (e.repeat || e.target.tagName === 'SELECT') return;
+  const k = e.key.toLowerCase();
+  if (KEY_MAP[k] !== undefined && !pressedKeys.has(k)) {
+    pressedKeys.add(k);
+    const baseMidi = 12 * (synthState.baseOctave + 2); // Middle playable octave
+    noteOn(baseMidi + KEY_MAP[k]);
+  } else if (k === 'z') {
+    shiftOctave(-1);
+  } else if (k === 'x') {
+    shiftOctave(1);
+  }
+});
+
+window.addEventListener('keyup', (e) => {
+  const k = e.key.toLowerCase();
+  if (KEY_MAP[k] !== undefined) {
+    pressedKeys.delete(k);
+    const baseMidi = 12 * (synthState.baseOctave + 2);
+    noteOff(baseMidi + KEY_MAP[k]);
+  }
+});
+
+function shiftOctave(delta) {
+  synthState.baseOctave = Math.max(0, Math.min(4, synthState.baseOctave + delta));
+  document.getElementById('oct-display').textContent = `C${synthState.baseOctave}`;
+  activeNotes = [];
+  triggerGateOff();
+  buildKeyboard();
+}
+
+// Pitch Bend, Mod Wheel, and Emerson Ribbon Controller
+function setupPerformanceWheels() {
+  const pitchWheel = document.getElementById('pitch-wheel');
+  const pitchThumb = document.getElementById('pitch-thumb');
+  const modWheel = document.getElementById('mod-wheel');
+  const modThumb = document.getElementById('mod-thumb');
+  const ribbon = document.getElementById('ribbon-ctrl');
+  const ribbonInd = document.getElementById('ribbon-indicator');
+
+  // Pitch Wheel (springs back to center)
+  let draggingPitch = false;
+  pitchWheel.addEventListener('pointerdown', (e) => { draggingPitch = true; updatePitch(e); });
+  window.addEventListener('pointermove', (e) => { if (draggingPitch) updatePitch(e); });
+  window.addEventListener('pointerup', () => {
+    if (!draggingPitch) return;
+    draggingPitch = false;
+    synthState.pitchBend = 0;
+    pitchThumb.style.top = 'calc(50% - 6px)';
+    updateOscillatorFrequencies(0.02);
+  });
+
+  function updatePitch(e) {
+    const r = pitchWheel.getBoundingClientRect();
+    const norm = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    pitchThumb.style.top = `${norm * (r.height - 12)}px`;
+    synthState.pitchBend = (0.5 - norm) * 14; // +/- 7 semitones
+    updateOscillatorFrequencies(0.01);
+  }
+
+  // Mod Wheel (stays where set)
+  let draggingMod = false;
+  modWheel.addEventListener('pointerdown', (e) => { draggingMod = true; updateMod(e); });
+  window.addEventListener('pointermove', (e) => { if (draggingMod) updateMod(e); });
+  window.addEventListener('pointerup', () => { draggingMod = false; });
+
+  function updateMod(e) {
+    const r = modWheel.getBoundingClientRect();
+    const norm = Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / r.height));
+    modThumb.style.bottom = `${norm * (r.height - 12)}px`;
+    synthState.modWheel = norm;
+    syncAudioParam('lfo_amt', synthState.lfo_amt);
+  }
+
+  // Emerson Ribbon Controller (glides pitch dramatically +/- 12 semitones)
+  let draggingRibbon = false;
+  ribbon.addEventListener('pointerdown', (e) => {
+    draggingRibbon = true;
+    initAudio();
+    ribbonInd.classList.remove('hidden');
+    updateRibbon(e);
+    if (activeNotes.length === 0) triggerGateOn(true);
+  });
+  window.addEventListener('pointermove', (e) => { if (draggingRibbon) updateRibbon(e); });
+  window.addEventListener('pointerup', () => {
+    if (!draggingRibbon) return;
+    draggingRibbon = false;
+    ribbonInd.classList.add('hidden');
+    synthState.ribbonOffset = 0;
+    updateOscillatorFrequencies(0.03);
+    if (activeNotes.length === 0 && !synthState.hold) triggerGateOff();
+  });
+
+  function updateRibbon(e) {
+    const r = ribbon.getBoundingClientRect();
+    const norm = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    ribbonInd.style.left = `${norm * (r.width - 6)}px`;
+    synthState.ribbonOffset = (norm - 0.5) * 24; // +/- 1 octave sweep
+    updateOscillatorFrequencies(0.01);
+  }
+}
+
+// ==========================================
+// 7. OSCILLOSCOPE CRT & VU METER LOOP
+// ==========================================
+function startScopeVisualizer() {
+  const canvas = document.getElementById('scope-canvas');
+  const ctx = canvas.getContext('2d');
+  const vuBar = document.getElementById('vu-bar');
+  const lfoLed = document.getElementById('lfo-led');
+
+  function draw() {
+    requestAnimationFrame(draw);
+
+    // Pulse LFO LED visually
+    const t = performance.now() / 1000;
+    const lfoPhase = Math.sin(2 * Math.PI * synthState.lfo_rate * t);
+    lfoLed.style.opacity = 0.35 + 0.65 * ((lfoPhase + 1) / 2);
+
+    if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+    }
+
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.fillStyle = '#06120b';
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle CRT graticule grid
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+    ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+    ctx.stroke();
+
+    if (!audioCtx || !nodes.analyser) return;
+
+    const bufferLength = nodes.analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+    nodes.analyser.getByteTimeDomainData(dataArray);
+
+    ctx.lineWidth = 1.8;
+    ctx.strokeStyle = '#34d399';
+    ctx.shadowBlur = 6;
+    ctx.shadowColor = '#10b981';
+    ctx.beginPath();
+
+    let sumSq = 0;
+    const sliceWidth = w / bufferLength;
+    let x = 0;
+
+    for (let i = 0; i < bufferLength; i++) {
+      const v = dataArray[i] / 128.0;
+      const norm = v - 1.0;
+      sumSq += norm * norm;
+      const y = (v * h) / 2;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      x += sliceWidth;
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Update VU meter height
+    const rms = Math.sqrt(sumSq / bufferLength);
+    const vuPct = Math.min(100, Math.max(4, rms * 360));
+    vuBar.style.height = `${vuPct}%`;
+  }
+
+  draw();
+}
+
+// ==========================================
+// 8. INITIALIZATION & UI EVENT WIRING
+// ==========================================
+window.addEventListener('DOMContentLoaded', () => {
+  buildSequencerUI();
+  buildKeyboard();
+  setupKnobs();
+  setupJackInteractions();
+  setupPerformanceWheels();
+  startScopeVisualizer();
+
+  // Wire waveform selector switches
+  document.querySelectorAll('[data-wave-group]').forEach(group => {
+    const param = group.dataset.waveGroup;
+    group.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        initAudio();
+        group.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const wave = btn.dataset.val;
+        synthState[param] = wave;
+        const oscKey = param.replace('_wave', '');
+        if (nodes[oscKey]) nodes[oscKey].type = wave;
+      });
+    });
+  });
+
+  // Wire VCO Octave Range dropdowns
+  document.querySelectorAll('select[data-select]').forEach(sel => {
+    sel.addEventListener('change', () => {
+      initAudio();
+      synthState[sel.dataset.select] = parseFloat(sel.value);
+      updateOscillatorFrequencies(0.01);
+    });
+  });
+
+  // VCO 3 Keyboard Tracking toggle
+  document.getElementById('btn-vco3-kbd').addEventListener('click', (e) => {
+    synthState.vco3_kbd = !synthState.vco3_kbd;
+    e.target.classList.toggle('active', synthState.vco3_kbd);
+    e.target.textContent = synthState.vco3_kbd ? 'ON' : 'OFF';
+    updateOscillatorFrequencies(0.01);
+  });
+
+  // Sequencer Run/Stop
+  document.getElementById('btn-seq-run').addEventListener('click', () => {
+    if (synthState.seq_running) stopSequencer();
+    else startSequencer();
+  });
+
+  // Preset Selector
+  document.getElementById('preset-select').addEventListener('change', (e) => {
+    loadPreset(e.target.value);
+  });
+
+  // Tuck Cables Toggle
+  document.getElementById('btn-tuck-cables').addEventListener('click', (e) => {
+    const isTucked = svgEl.classList.toggle('tucked');
+    e.target.classList.toggle('active', isTucked);
+  });
+
+  // Audio Unlock Button
+  document.getElementById('btn-audio-init').addEventListener('click', () => {
+    initAudio();
+    showToast('Moog Analog Audio Engine Active — Play Keyboard!');
+  });
+
+  // Hold & Mono Switches
+  document.getElementById('btn-hold').addEventListener('click', (e) => {
+    synthState.hold = !synthState.hold;
+    e.target.classList.toggle('active', synthState.hold);
+    if (!synthState.hold) {
+      activeNotes = [];
+      document.querySelectorAll('.pressed').forEach(k => k.classList.remove('pressed'));
+      triggerGateOff();
+    }
+  });
+
+  document.getElementById('btn-legato').addEventListener('click', (e) => {
+    synthState.mono = !synthState.mono;
+    e.target.classList.toggle('active', synthState.mono);
+    e.target.textContent = synthState.mono ? 'MONO' : 'RETRIG';
+  });
+
+  document.getElementById('oct-down').addEventListener('click', () => shiftOctave(-1));
+  document.getElementById('oct-up').addEventListener('click', () => shiftOctave(1));
+
+  // Load default iconic patch ("Lucky Man Lead") after layout settles
+  setTimeout(() => {
+    loadPreset('lucky_man');
+  }, 80);
+});
+</script>
+</body>
+</html>

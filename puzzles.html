@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE DAILY CHRONICLE — Puzzles &amp; Diversions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #f4f1ea;
+      --paper-card: #faf8f2;
+      --paper-elevated: #ede8dc;
+      --ink-primary: #181816;
+      --ink-secondary: #4a473f;
+      --ink-muted: #757063;
+      --border-ink: #181816;
+      --accent-red: #b91c1c;
+      --accent-gold: #b45309;
+      --accent-green: #15803d;
+      --circle-highlight: #fef08a;
+      --tile-bg: #ffffff;
+      --tile-shadow: #181816;
+    }
+
+    html.dark {
+      --paper-bg: #141413;
+      --paper-card: #1d1c1a;
+      --paper-elevated: #272522;
+      --ink-primary: #f2efe9;
+      --ink-secondary: #c7c2b6;
+      --ink-muted: #8c877c;
+      --border-ink: #d6d1c4;
+      --accent-red: #f87171;
+      --accent-gold: #fbbf24;
+      --accent-green: #4ade80;
+      --circle-highlight: #423815;
+      --tile-bg: #292724;
+      --tile-shadow: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-primary);
+      font-family: Georgia, 'Times New Roman', serif;
+      background-image: radial-gradient(rgba(120, 113, 108, 0.14) 1px, transparent 0);
+      background-size: 18px 18px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-masthead {
+      font-family: 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif;
+    }
+
+    .font-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-typewriter {
+      font-family: 'Courier Prime', 'Courier New', monospace;
+    }
+
+    .broadsheet-frame {
+      background-color: var(--paper-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .double-rule-y {
+      border-top: 4px double var(--border-ink);
+      border-bottom: 4px double var(--border-ink);
+    }
+
+    /* Newsprint Buttons */
+    .press-btn {
+      background-color: var(--paper-elevated);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: 2px 2px 0px var(--tile-shadow);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      transition: all 0.1s ease;
+    }
+
+    .press-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      background-color: var(--circle-highlight);
+    }
+
+    .press-btn:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+
+    .press-btn-primary {
+      background-color: var(--ink-primary);
+      color: var(--paper-card);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: 2px 2px 0px var(--accent-gold);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      transition: all 0.1s ease;
+    }
+
+    .press-btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+      transform: translate(-1px, -1px);
+    }
+
+    .press-btn-primary:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+
+    .press-btn.active-tab {
+      background-color: var(--ink-primary);
+      color: var(--paper-card);
+    }
+
+    /* Puzzle Directory Cards */
+    .puzzle-card {
+      background-color: var(--paper-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--tile-shadow);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .puzzle-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--accent-gold);
+      background-color: var(--paper-elevated);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-2 sm:px-6 lg:px-8">
+
+  <!-- Main Broadsheet Container -->
+  <div class="max-w-6xl mx-auto broadsheet-frame rounded-sm p-4 sm:p-8">
+
+    <!-- Top Edition Banner & Built By Gemini Header -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 text-xs font-typewriter uppercase tracking-wider" style="color: var(--ink-secondary);">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 border border-current rounded-sm font-bold">Built By Gemini</span>
+        <span class="hidden sm:inline">|</span>
+        <span id="editionDate" class="hidden sm:inline">Late City Edition</span>
+        <span class="hidden md:inline">|</span>
+        <span class="hidden md:inline">Price: 50¢ • Section D</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- Audio Toggle -->
+        <button id="soundToggleBtn" class="press-btn px-2.5 py-1 rounded-sm text-xs flex items-center gap-1.5" title="Toggle Typewriter Audio">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Sound: ON</span>
+        </button>
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggleBtn" class="press-btn px-2.5 py-1 rounded-sm text-xs flex items-center gap-1.5" title="Toggle Midnight Newsprint Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark Ink</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Newspaper Masthead -->
+    <header class="text-center py-3 double-rule-y my-1">
+      <div class="text-[11px] sm:text-xs font-typewriter uppercase tracking-[0.25em] mb-1" style="color: var(--ink-muted);">
+        Syndicated Sunday &amp; Daily Broadsheet Diversions
+      </div>
+      <h1 class="font-masthead text-4xl sm:text-6xl md:text-7xl tracking-tight leading-none my-1">
+        The Daily Chronicle
+      </h1>
+      <div class="font-headline font-bold uppercase tracking-[0.18em] text-xs sm:text-sm mt-1" style="color: var(--accent-red);">
+        — PUZZLES, BRAIN TEASERS &amp; COMIC DIVERSIONS —
+      </div>
+    </header>
+
+    <!-- Newspaper Section Navigation Bar -->
+    <nav aria-label="Puzzle Sections" class="py-2.5 border-b-2 border-current flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <a href="index.html" class="press-btn px-3 py-1.5 rounded-sm text-xs uppercase tracking-wider inline-flex items-center">
+          🏠 Front Page
+        </a>
+        <a href="apps/crossword.html" data-app-link class="press-btn px-3 py-1.5 rounded-sm text-xs uppercase tracking-wider inline-flex items-center">
+          ⬛ Crossword
+        </a>
+        <a href="apps/sudoku.html" data-app-link class="press-btn px-3 py-1.5 rounded-sm text-xs uppercase tracking-wider inline-flex items-center">
+          🔢 Sudoku
+        </a>
+        <a href="apps/wurdle.html" data-app-link class="press-btn px-3 py-1.5 rounded-sm text-xs uppercase tracking-wider inline-flex items-center">
+          🟩 Wurdle
+        </a>
+        <a href="apps/daily_jumble.html" data-app-link class="press-btn px-3 py-1.5 rounded-sm text-xs uppercase tracking-wider inline-flex items-center">
+          ⭕ Daily Jumble
+        </a>
+        <a href="apps/rubikscube.html" data-app-link class="press-btn px-3 py-1.5 rounded-sm text-xs uppercase tracking-wider inline-flex items-center">
+          🧊 Rubik’s Cube
+        </a>
+      </div>
+      <div class="text-[11px] font-typewriter hidden sm:block" style="color: var(--ink-muted);">
+        Select any puzzle below to launch the full edition
+      </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- FRONT-PAGE 5-PUZZLE NEWSPAPER DIRECTORY HUB                           -->
+    <!-- ===================================================================== -->
+    <section id="puzzleDirectoryHub" class="py-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="font-headline font-black text-xl sm:text-2xl uppercase tracking-tight">
+          Today’s Featured Newspaper Puzzles
+        </h2>
+        <span class="text-xs font-typewriter uppercase px-2 py-0.5 border border-current rounded-sm" style="color: var(--ink-secondary);">
+          5 Standalone Editions • Free Play
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- CARD 1: THE DAILY CROSSWORD -->
+        <article data-href="apps/crossword.html" class="puzzle-card p-4 rounded-sm flex flex-col justify-between" role="link" tabindex="0" aria-label="Launch The Daily Crossword">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-typewriter uppercase pb-1.5 mb-2 border-b border-current" style="color: var(--ink-muted);">
+              <span>COL. I • WORDPLAY</span>
+              <span class="px-1.5 py-0.2 border border-current rounded-sm font-bold">CROSSWORD</span>
+            </div>
+            <!-- Mini Crossword Illustration -->
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-12 h-12 shrink-0 border-2 border-current p-1 grid grid-cols-3 grid-rows-3 gap-0.5" style="background-color: var(--ink-primary);">
+                <span class="bg-white text-black text-[9px] font-mono font-bold flex items-center justify-center">N</span>
+                <span class="bg-white text-black text-[9px] font-mono font-bold flex items-center justify-center">E</span>
+                <span class="bg-white text-black text-[9px] font-mono font-bold flex items-center justify-center">W</span>
+                <span class="bg-white text-black text-[9px] font-mono font-bold flex items-center justify-center">S</span>
+                <span class="bg-black"></span>
+                <span class="bg-white text-black text-[9px] font-mono font-bold flex items-center justify-center">I</span>
+                <span class="bg-black"></span>
+                <span class="bg-white text-black text-[9px] font-mono font-bold flex items-center justify-center">I</span>
+                <span class="bg-white text-black text-[9px] font-mono font-bold flex items-center justify-center">N</span>
+              </div>
+              <div>
+                <h3 class="font-headline font-black text-lg leading-tight uppercase">The Daily Crossword</h3>
+                <p class="text-[11px] font-typewriter mt-0.5" style="color: var(--accent-gold);">Across &amp; Down Clues</p>
+              </div>
+            </div>
+            <p class="text-xs leading-relaxed mb-4" style="color: var(--ink-secondary);">
+              Solve crisp broadsheet clues across intersecting grids. Features multiple editions, direction toggle, and letter checks.
+            </p>
+          </div>
+          <div class="pt-2.5 border-t border-current flex items-center justify-between">
+            <span class="text-[10px] font-typewriter opacity-75">apps/crossword.html</span>
+            <a href="apps/crossword.html" data-app-link class="press-btn-primary px-3 py-1 rounded-sm text-xs uppercase tracking-wider">Play Now ➔</a>
+          </div>
+        </article>
+
+        <!-- CARD 2: SUDOKU TRAINER -->
+        <article data-href="apps/sudoku.html" class="puzzle-card p-4 rounded-sm flex flex-col justify-between" role="link" tabindex="0" aria-label="Launch Sudoku Trainer">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-typewriter uppercase pb-1.5 mb-2 border-b border-current" style="color: var(--ink-muted);">
+              <span>COL. II • LOGIC</span>
+              <span class="px-1.5 py-0.2 border border-current rounded-sm font-bold">9×9 GRID</span>
+            </div>
+            <!-- Mini Sudoku Illustration -->
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-12 h-12 shrink-0 border-2 border-current grid grid-cols-3 grid-rows-3 text-[10px] font-mono font-bold" style="background-color: var(--tile-bg);">
+                <span class="border border-current/40 flex items-center justify-center">9</span>
+                <span class="border border-current/40 flex items-center justify-center opacity-40">·</span>
+                <span class="border border-current/40 flex items-center justify-center">4</span>
+                <span class="border border-current/40 flex items-center justify-center opacity-40">·</span>
+                <span class="border border-current/40 flex items-center justify-center" style="background-color: var(--circle-highlight);">5</span>
+                <span class="border border-current/40 flex items-center justify-center opacity-40">·</span>
+                <span class="border border-current/40 flex items-center justify-center">2</span>
+                <span class="border border-current/40 flex items-center justify-center opacity-40">·</span>
+                <span class="border border-current/40 flex items-center justify-center">8</span>
+              </div>
+              <div>
+                <h3 class="font-headline font-black text-lg leading-tight uppercase">Sudoku Trainer</h3>
+                <p class="text-[11px] font-typewriter mt-0.5" style="color: var(--accent-gold);">Pure Number Logic</p>
+              </div>
+            </div>
+            <p class="text-xs leading-relaxed mb-4" style="color: var(--ink-secondary);">
+              Fill every row, column, and 3×3 box with digits 1–9. Includes Easy, Medium &amp; Hard boards, Pencil Notes, and conflict alerts.
+            </p>
+          </div>
+          <div class="pt-2.5 border-t border-current flex items-center justify-between">
+            <span class="text-[10px] font-typewriter opacity-75">apps/sudoku.html</span>
+            <a href="apps/sudoku.html" data-app-link class="press-btn-primary px-3 py-1 rounded-sm text-xs uppercase tracking-wider">Play Now ➔</a>
+          </div>
+        </article>
+
+        <!-- CARD 3: WURDLE -->
+        <article data-href="apps/wurdle.html" class="puzzle-card p-4 rounded-sm flex flex-col justify-between" role="link" tabindex="0" aria-label="Launch Wurdle">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-typewriter uppercase pb-1.5 mb-2 border-b border-current" style="color: var(--ink-muted);">
+              <span>COL. III • DEDUCTION</span>
+              <span class="px-1.5 py-0.2 border border-current rounded-sm font-bold">5 LETTERS</span>
+            </div>
+            <!-- Mini Wurdle Illustration -->
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-12 h-12 shrink-0 border-2 border-current p-1 flex flex-col justify-center gap-1" style="background-color: var(--tile-bg);">
+                <div class="grid grid-cols-3 gap-0.5">
+                  <span class="h-4 bg-amber-600 text-white text-[9px] font-mono font-bold flex items-center justify-center">P</span>
+                  <span class="h-4 bg-stone-600 text-white text-[9px] font-mono font-bold flex items-center justify-center">R</span>
+                  <span class="h-4 bg-emerald-700 text-white text-[9px] font-mono font-bold flex items-center justify-center">E</span>
+                </div>
+                <div class="grid grid-cols-3 gap-0.5">
+                  <span class="h-4 bg-emerald-700 text-white text-[9px] font-mono font-bold flex items-center justify-center">P</span>
+                  <span class="h-4 bg-emerald-700 text-white text-[9px] font-mono font-bold flex items-center justify-center">I</span>
+                  <span class="h-4 bg-emerald-700 text-white text-[9px] font-mono font-bold flex items-center justify-center">E</span>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-headline font-black text-lg leading-tight uppercase">Wurdle</h3>
+                <p class="text-[11px] font-typewriter mt-0.5" style="color: var(--accent-gold);">6 Tries to Guess</p>
+              </div>
+            </div>
+            <p class="text-xs leading-relaxed mb-4" style="color: var(--ink-secondary);">
+              Deduce the hidden 5-letter press word in six guesses using green and amber tile clues. Includes daily selector and timer.
+            </p>
+          </div>
+          <div class="pt-2.5 border-t border-current flex items-center justify-between">
+            <span class="text-[10px] font-typewriter opacity-75">apps/wurdle.html</span>
+            <a href="apps/wurdle.html" data-app-link class="press-btn-primary px-3 py-1 rounded-sm text-xs uppercase tracking-wider">Play Now ➔</a>
+          </div>
+        </article>
+
+        <!-- CARD 4: THE DAILY JUMBLE -->
+        <article data-href="apps/daily_jumble.html" class="puzzle-card p-4 rounded-sm flex flex-col justify-between" role="link" tabindex="0" aria-label="Launch The Daily Jumble">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-typewriter uppercase pb-1.5 mb-2 border-b border-current" style="color: var(--ink-muted);">
+              <span>COL. IV • COMICS</span>
+              <span class="px-1.5 py-0.2 border border-current rounded-sm font-bold">4–7 LET</span>
+            </div>
+            <!-- Mini Jumble Illustration -->
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-12 h-12 shrink-0 border-2 border-current p-1 flex flex-col items-center justify-center gap-1" style="background-color: var(--circle-highlight);">
+                <div class="flex gap-0.5">
+                  <span class="w-4 h-4 border border-current bg-white text-black text-[9px] font-mono font-bold flex items-center justify-center">J</span>
+                  <span class="w-4 h-4 rounded-full border border-current bg-amber-200 text-black text-[9px] font-mono font-bold flex items-center justify-center">O</span>
+                </div>
+                <div class="flex gap-0.5">
+                  <span class="w-4 h-4 rounded-full border border-current bg-amber-200 text-black text-[9px] font-mono font-bold flex items-center justify-center">K</span>
+                  <span class="w-4 h-4 border border-current bg-white text-black text-[9px] font-mono font-bold flex items-center justify-center">E</span>
+                </div>
+              </div>
+              <div>
+                <h3 class="font-headline font-black text-lg leading-tight uppercase">The Daily Jumble</h3>
+                <p class="text-[11px] font-typewriter mt-0.5" style="color: var(--accent-red);">Anagrams + Joke Wire</p>
+              </div>
+            </div>
+            <p class="text-xs leading-relaxed mb-4" style="color: var(--ink-secondary);">
+              Unscramble four 4–7 letter words, collect the circled letters, and solve the live press-wire cartoon punchline!
+            </p>
+          </div>
+          <div class="pt-2.5 border-t border-current flex items-center justify-between">
+            <span class="text-[10px] font-typewriter opacity-75">apps/daily_jumble.html</span>
+            <a href="apps/daily_jumble.html" data-app-link class="press-btn-primary px-3 py-1 rounded-sm text-xs uppercase tracking-wider">Play Now ➔</a>
+          </div>
+        </article>
+
+        <!-- CARD 5: RUBIK'S CUBE -->
+        <article data-href="apps/rubikscube.html" class="puzzle-card p-4 rounded-sm flex flex-col justify-between" role="link" tabindex="0" aria-label="Launch Rubik's Cube">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-typewriter uppercase pb-1.5 mb-2 border-b border-current" style="color: var(--ink-muted);">
+              <span>COL. V • SPATIAL</span>
+              <span class="px-1.5 py-0.2 border border-current rounded-sm font-bold">3×3×3 CUBE</span>
+            </div>
+            <!-- Mini Rubik's Cube Illustration -->
+            <div class="flex items-center gap-3 mb-2.5">
+              <div class="w-12 h-12 shrink-0 border-2 border-current p-1 grid grid-cols-3 grid-rows-3 gap-0.5 bg-neutral-900">
+                <span class="bg-red-600 rounded-[1px]"></span>
+                <span class="bg-amber-400 rounded-[1px]"></span>
+                <span class="bg-blue-600 rounded-[1px]"></span>
+                <span class="bg-emerald-600 rounded-[1px]"></span>
+                <span class="bg-white rounded-[1px]"></span>
+                <span class="bg-orange-500 rounded-[1px]"></span>
+                <span class="bg-blue-600 rounded-[1px]"></span>
+                <span class="bg-red-600 rounded-[1px]"></span>
+                <span class="bg-amber-400 rounded-[1px]"></span>
+              </div>
+              <div>
+                <h3 class="font-headline font-black text-lg leading-tight uppercase">Rubik’s Cube</h3>
+                <p class="text-[11px] font-typewriter mt-0.5" style="color: var(--accent-gold);">3D Twist &amp; Solve</p>
+              </div>
+            </div>
+            <p class="text-xs leading-relaxed mb-4" style="color: var(--ink-secondary);">
+              Twist, rotate, and unscramble all six colored faces of the classic 3D mechanical puzzle against the clock.
+            </p>
+          </div>
+          <div class="pt-2.5 border-t border-current flex items-center justify-between">
+            <span class="text-[10px] font-typewriter opacity-75">apps/rubikscube.html</span>
+            <a href="apps/rubikscube.html" data-app-link class="press-btn-primary px-3 py-1 rounded-sm text-xs uppercase tracking-wider">Play Now ➔</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-6 pt-3 border-t-2 border-current flex flex-wrap items-center justify-between gap-2 text-[11px] font-typewriter" style="color: var(--ink-muted);">
+      <div>THE DAILY CHRONICLE • PUZZLES &amp; DIVERSIONS • BUILT BY GEMINI</div>
+      <div>CROSSWORD • SUDOKU • WURDLE • DAILY JUMBLE • RUBIK’S CUBE</div>
+    </footer>
+
+  </div>
+
+  <script>
+    class SoundEngine {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playKeyClick() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(320 + Math.random() * 90, now);
+          osc.frequency.exponentialRampToValueAtTime(90, now + 0.045);
+
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } catch (e) {}
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // Set current newspaper edition date
+      const now = new Date();
+      document.getElementById('editionDate').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      // Dark Mode Initialization
+      const savedTheme = localStorage.getItem('jumble_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeLabel').textContent = 'Newsprint';
+      }
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('jumble_theme', isDark ? 'dark' : 'light');
+        document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+        document.getElementById('themeLabel').textContent = isDark ? 'Newsprint' : 'Dark Ink';
+        sound.playKeyClick();
+      });
+
+      // Sound Toggle
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        sound.enabled = !sound.enabled;
+        document.getElementById('soundIcon').textContent = sound.enabled ? '🔊' : '🔇';
+        document.getElementById('soundLabel').textContent = sound.enabled ? 'Sound: ON' : 'Sound: OFF';
+        if (sound.enabled) sound.playKeyClick();
+      });
+
+      // Make entire puzzle cards clickable to launch their apps/ file
+      document.querySelectorAll('.puzzle-card').forEach(card => {
+        const targetHref = card.dataset.href;
+        if (!targetHref) return;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          sound.playKeyClick();
+          window.location.href = targetHref;
+        });
+
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            sound.playKeyClick();
+            window.location.href = targetHref;
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

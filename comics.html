@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Comics Chronicle — Daily &amp; Legacy Funnies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       ZERO-DEPENDENCY CSS (NO EXTERNAL TAILWIND CDN REQUIRED)
+       ========================================================================= */
+    :root {
+      --bg-page: #f4efe6;
+      --bg-card: #faf7f0;
+      --bg-elevated: #ede6d6;
+      --text-ink: #1a1816;
+      --text-muted: #5c554b;
+      --border-rule: #2b2623;
+      --border-subtle: #d5cbb8;
+      --accent-red: #9e2a2b;
+      --accent-gold: #b07d2b;
+      --accent-green: #1f7a4c;
+    }
+
+    html.dark {
+      --bg-page: #121316;
+      --bg-card: #1a1c20;
+      --bg-elevated: #23262c;
+      --text-ink: #ece8df;
+      --text-muted: #9ca0ab;
+      --border-rule: #464a54;
+      --border-subtle: #2c3038;
+      --accent-red: #e05a5a;
+      --accent-gold: #d9a043;
+      --accent-green: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-image: radial-gradient(rgba(128, 128, 128, 0.06) 1px, transparent 0);
+      background-size: 16px 16px;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Press Wire Bar */
+    .utility-bar {
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-size: 12px;
+      padding: 8px 0;
+    }
+
+    .utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wire-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+
+    .wire-dot {
+      color: var(--accent-red);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .btn-elevated {
+      background: var(--bg-elevated);
+    }
+
+    .btn-primary {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-gold {
+      background: rgba(217, 160, 67, 0.15);
+      border-color: rgba(217, 160, 67, 0.45);
+      color: var(--accent-gold);
+    }
+
+    input[type="date"],
+    input[type="text"],
+    select {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+      color: var(--text-ink);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    input[type="date"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    /* Masthead */
+    header {
+      padding-top: 18px;
+      padding-bottom: 12px;
+    }
+
+    .masthead-box {
+      text-align: center;
+      border-bottom: 2px solid var(--border-rule);
+      padding-bottom: 12px;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .masthead-motto {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: normal;
+      font-size: 14px;
+      color: var(--text-ink);
+    }
+
+    .masthead-title {
+      margin: 6px 0;
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: clamp(28px, 5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.05;
+      color: var(--text-ink);
+    }
+
+    .double-rule-bar {
+      border-top: 3px double var(--border-rule);
+      border-bottom: 3px double var(--border-rule);
+      padding: 6px 8px;
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .gold-banner-text {
+      color: var(--accent-gold);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* Section Switcher Tabs */
+    .section-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+
+    @media (max-width: 640px) {
+      .section-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tab-btn {
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-ink);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-card);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-red);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .tab-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.18);
+    }
+
+    /* Controls Toolbar */
+    .toolbar {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-bar {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Comics Grid */
+    main {
+      flex: 1;
+      padding-top: 8px;
+      padding-bottom: 48px;
+    }
+
+    .comics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+
+    .comics-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .comics-grid.cols-1 {
+      grid-template-columns: minmax(0, 860px);
+      justify-content: center;
+    }
+
+    @media (max-width: 1024px) {
+      .comics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .comics-grid,
+      .comics-grid.cols-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Comic Card */
+    .comic-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .comic-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .comic-card.hidden {
+      display: none !important;
+    }
+
+    .card-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .card-meta {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .status-badge {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .badge-daily {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--accent-green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .badge-webcomic {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-reruns {
+      background: rgba(192, 132, 252, 0.15);
+      color: #c084fc;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+    }
+
+    .badge-retired {
+      background: rgba(217, 160, 67, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(217, 160, 67, 0.35);
+    }
+
+    .era-bar {
+      padding: 5px 14px;
+      background: rgba(217, 160, 67, 0.12);
+      border-bottom: 1px solid rgba(217, 160, 67, 0.25);
+      font-size: 11px;
+      color: var(--accent-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-body {
+      padding: 12px;
+      min-height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .comic-img {
+      width: 100%;
+      height: auto;
+      max-height: 320px;
+      object-fit: contain;
+      border-radius: 4px;
+      background: #ffffff;
+      display: block;
+    }
+
+    .card-footer {
+      padding: 8px 14px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .feed-pill {
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--bg-elevated);
+    }
+
+    .feed-pill.ok {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--accent-green);
+    }
+
+    .feed-pill.err {
+      background: rgba(224, 90, 90, 0.15);
+      color: var(--accent-red);
+    }
+
+    .unavailable-box {
+      width: 100%;
+      min-height: 190px;
+      border: 2px dashed var(--border-rule);
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .unavailable-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent-red);
+      letter-spacing: 0.04em;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    .skeleton {
+      width: 100%;
+      height: 140px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--border-subtle) 50%, var(--bg-elevated) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 1080px;
+      max-height: 92vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-rule);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-body {
+      flex: 1;
+      overflow: auto;
+      padding: 24px;
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-footer {
+      padding: 10px 16px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .manage-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .manage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .manage-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      padding: 20px 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP UTILITY BAR -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="wire-status">
+        <span class="wire-dot">● Syndicate Press Wire</span>
+        <span id="wireStatusText">Initializing press wire...</span>
+      </div>
+      <div class="toolbar-group">
+        <button id="refreshWireBtn" type="button" class="btn">↻ Refresh Wire</button>
+        <button id="themeToggleBtn" type="button" class="btn">☀️ Classic Newsprint</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASTHEAD -->
+  <header class="container">
+    <div class="masthead-box">
+      <div class="masthead-meta">
+        <span id="editionVolText">VOL. CXLII ... NO. 48,294</span>
+        <span class="masthead-motto">"All the Funnies Fit to Print — Daily Syndication &amp; Legacy Classics"</span>
+        <span>PRICE: FREE EDITION</span>
+      </div>
+      <h1 class="masthead-title">THE DAILY COMICS CHRONICLE</h1>
+      <div class="double-rule-bar">
+        <span id="mastheadDateDisplay">SUNDAY, NOVEMBER 29, 2026</span>
+        <span class="gold-banner-text">★ SUNDAY &amp; DAILY FUNNY PAGES ★</span>
+        <span id="activeCountBadge">Loading Index...</span>
+      </div>
+    </div>
+
+    <!-- SECTION TABS -->
+    <div class="section-tabs">
+      <button id="tabDailyBtn" type="button" class="tab-btn active">
+        <span>🗞️ Daily Syndicated</span>
+        <span id="dailyCountPill" class="tab-pill">0</span>
+      </button>
+      <button id="tabLegacyBtn" type="button" class="tab-btn">
+        <span>🏛️ Legacy &amp; Classic Archives</span>
+        <span id="legacyCountPill" class="tab-pill">0</span>
+      </button>
+      <button id="tabAllBtn" type="button" class="tab-btn">
+        <span>📚 Complete Edition (All)</span>
+        <span id="allCountPill" class="tab-pill">0</span>
+      </button>
+    </div>
+
+    <!-- INFO & FILTER BAR -->
+    <div class="info-bar">
+      <div id="sectionInfoText">
+        Fetching all currently syndicated daily newspaper strips and webcomics.
+      </div>
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--text-ink);font-weight:600;">
+        <input id="hideUnavailableToggle" type="checkbox" />
+        <span>Hide unavailable strips</span>
+      </label>
+    </div>
+
+    <!-- CALENDAR & LAYOUT TOOLBAR -->
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button id="prevDayBtn" type="button" class="btn btn-elevated">◀ Prev Day</button>
+        <input id="datePicker" type="date" aria-label="Select comic edition date" />
+        <button id="nextDayBtn" type="button" class="btn btn-elevated">Next Day ▶</button>
+        <button id="todayBtn" type="button" class="btn">Today</button>
+        <button id="randomDateBtn" type="button" class="btn btn-gold" title="Jump to a random date between 1985 and today">🎲 Random Era Date</button>
+      </div>
+
+      <div class="toolbar-group">
+        <input id="quickSearchInput" type="text" placeholder="Filter strips by title/creator..." style="width:200px;" />
+        <button data-cols="1" type="button" class="btn col-btn">1 Col</button>
+        <button data-cols="2" type="button" class="btn col-btn">2 Col</button>
+        <button data-cols="3" type="button" class="btn btn-elevated col-btn">3 Col</button>
+        <button id="openManageBtn" type="button" class="btn btn-primary">📰 Lineup Manager</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN COMICS GRID -->
+  <main class="container">
+    <div id="comicsGrid" class="comics-grid"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <strong style="font-family:'Playfair Display',Georgia,serif;color:var(--text-ink);font-size:14px;">THE DAILY COMICS CHRONICLE ARCHIVE &amp; READER</strong>
+      <p style="margin:6px 0 0;">Built By Gemini • Self-contained zero-dependency edition. All comic strips remain copyright © their respective creators and syndicates.</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX READER MODAL -->
+  <div id="readerModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle" style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:20px;">Comic Title</h2>
+          <p id="modalMeta" style="margin:2px 0 0;font-size:12px;color:var(--text-muted);">Creator • Years</p>
+        </div>
+        <div class="toolbar-group">
+          <button id="modalRetryBtn" type="button" class="btn">↻ Retry Live</button>
+          <a id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="btn">Open Official Page ↗</a>
+          <button id="closeReaderBtn" type="button" class="btn btn-primary">✕ Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="modalContent" style="max-width:100%;text-align:center;"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="toolbar-group">
+          <button id="modalPrevStripBtn" type="button" class="btn">◀ Prev Strip</button>
+          <button id="modalNextStripBtn" type="button" class="btn">Next Strip ▶</button>
+        </div>
+        <div class="toolbar-group">
+          <button id="modalPrevDayBtn" type="button" class="btn">◀ Previous Day</button>
+          <button id="modalNextDayBtn" type="button" class="btn">Next Day ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LINEUP MANAGER MODAL -->
+  <div id="manageModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h2 style="margin:0;font-family:'Playfair Display',Georgia,serif;font-size:20px;">Syndicate &amp; Legacy Lineup Manager</h2>
+          <p style="margin:2px 0 0;font-size:12px;color:var(--text-muted);">Toggle individual strips on/off or add your own custom GoComics slug or RSS feed.</p>
+        </div>
+        <button id="closeManageBtn" type="button" class="btn btn-primary">Done</button>
+      </div>
+      <div class="toolbar" style="margin:0;border-radius:0;border-left:0;border-right:0;">
+        <div class="toolbar-group">
+          <input id="manageSearchInput" type="text" placeholder="Search catalog..." />
+          <select id="manageCategorySelect">
+            <option value="all">All Strips</option>
+            <option value="active">Daily Syndicated</option>
+            <option value="webcomic">Webcomics</option>
+            <option value="reruns">Classic Reruns</option>
+            <option value="retired">Legacy / Retired</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <button id="selectAllBtn" type="button" class="btn">Enable All</button>
+          <button id="deselectAllBtn" type="button" class="btn">Disable All</button>
+        </div>
+      </div>
+      <div class="modal-body" style="align-items:stretch;justify-content:flex-start;">
+        <div id="manageList" class="manage-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <form id="addCustomForm" class="toolbar-group" style="width:100%;">
+          <strong style="font-size:12px;color:var(--accent-gold);">+ Add Custom Strip:</strong>
+          <input id="customTitleInput" type="text" required placeholder="Title (e.g. Over the Hedge)" style="flex:1;min-width:150px;" />
+          <input id="customSlugInput" type="text" required placeholder="GoComics slug or RSS URL" style="flex:1;min-width:180px;" />
+          <button type="submit" class="btn btn-primary">Add Strip</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION ENGINE (COMPATIBLE WITH ALL MODERN & EMBEDDED BROWSERS)
+       ===================================================================== -->
+  <script>
+    const COMICS_CATALOG = [
+      // --- CURRENTLY SYNDICATED DAILY NEWSPAPER STRIPS ---
+      { id: 'garfield', title: 'Garfield', creator: 'Jim Davis', years: '1978–Present', startYear: 1978, endYear: null, status: 'active', source: 'gocomics', slug: 'garfield', rssUrl: 'https://www.comicsrss.com/rss/garfield.rss' },
+      { id: 'pearlsbeforeswine', title: 'Pearls Before Swine', creator: 'Stephan Pastis', years: '2001–Present', startYear: 2001, endYear: null, status: 'active', source: 'gocomics', slug: 'pearlsbeforeswine', rssUrl: 'https://www.comicsrss.com/rss/pearlsbeforeswine.rss' },
+      { id: 'foxtrot', title: 'FoxTrot', creator: 'Bill Amend', years: '1988–Present', startYear: 1988, endYear: null, status: 'active', source: 'gocomics', slug: 'foxtrot', rssUrl: 'https://www.comicsrss.com/rss/foxtrot.rss' },
+      { id: 'getfuzzy', title: 'Get Fuzzy', creator: 'Darby Conley', years: '1999–Present', startYear: 1999, endYear: null, status: 'active', source: 'gocomics', slug: 'getfuzzy', rssUrl: 'https://www.comicsrss.com/rss/getfuzzy.rss' },
+      { id: 'nonsequitur', title: 'Non Sequitur', creator: 'Wiley Miller', years: '1992–Present', startYear: 1992, endYear: null, status: 'active', source: 'gocomics', slug: 'nonsequitur', rssUrl: 'https://www.comicsrss.com/rss/nonsequitur.rss' },
+      { id: 'zits', title: 'Zits', creator: 'Jerry Scott & Jim Borgman', years: '1997–Present', startYear: 1997, endYear: null, status: 'active', source: 'comicskingdom', slug: 'zits', rssUrl: 'https://www.comicsrss.com/rss/zits.rss' },
+      { id: 'babyblues', title: 'Baby Blues', creator: 'Rick Kirkman & Jerry Scott', years: '1990–Present', startYear: 1990, endYear: null, status: 'active', source: 'comicskingdom', slug: 'baby-blues', rssUrl: 'https://www.comicsrss.com/rss/baby-blues.rss' },
+      { id: 'pickles', title: 'Pickles', creator: 'Brian Crane', years: '1990–Present', startYear: 1990, endYear: null, status: 'active', source: 'gocomics', slug: 'pickles', rssUrl: 'https://www.comicsrss.com/rss/pickles.rss' },
+      { id: 'mutts', title: 'Mutts', creator: 'Patrick McDonnell', years: '1994–Present', startYear: 1994, endYear: null, status: 'active', source: 'comicskingdom', slug: 'mutts', rssUrl: 'https://www.comicsrss.com/rss/mutts.rss' },
+      { id: 'bizarro', title: 'Bizarro', creator: 'Wayno & Dan Piraro', years: '1985–Present', startYear: 1985, endYear: null, status: 'active', source: 'comicskingdom', slug: 'bizarro', rssUrl: 'https://www.comicsrss.com/rss/bizarro.rss' },
+      { id: 'beetlebailey', title: 'Beetle Bailey', creator: 'Mort Walker', years: '1950–Present', startYear: 1950, endYear: null, status: 'active', source: 'comicskingdom', slug: 'beetle-bailey', rssUrl: 'https://www.comicsrss.com/rss/beetle-bailey.rss' },
+      { id: 'hagarthehorrible', title: 'Hägar the Horrible', creator: 'Dik Browne & Chris Browne', years: '1973–Present', startYear: 1973, endYear: null, status: 'active', source: 'comicskingdom', slug: 'hagar-the-horrible', rssUrl: 'https://www.comicsrss.com/rss/hagar-the-horrible.rss' },
+      { id: 'blondie', title: 'Blondie', creator: 'Dean Young & John Marshall', years: '1930–Present', startYear: 1930, endYear: null, status: 'active', source: 'comicskingdom', slug: 'blondie', rssUrl: 'https://www.comicsrss.com/rss/blondie.rss' },
+      { id: 'shermanslagoon', title: "Sherman's Lagoon", creator: 'Jim Toomey', years: '1991–Present', startYear: 1991, endYear: null, status: 'active', source: 'comicskingdom', slug: 'shermans-lagoon', rssUrl: 'https://www.comicsrss.com/rss/shermans-lagoon.rss' },
+      { id: 'rhymeswithorange', title: 'Rhymes with Orange', creator: 'Hilary Price & Rina Piccolo', years: '1995–Present', startYear: 1995, endYear: null, status: 'active', source: 'comicskingdom', slug: 'rhymes-with-orange', rssUrl: 'https://www.comicsrss.com/rss/rhymes-with-orange.rss' },
+      { id: 'luann', title: 'Luann', creator: 'Greg Evans', years: '1985–Present', startYear: 1985, endYear: null, status: 'active', source: 'gocomics', slug: 'luann', rssUrl: 'https://www.comicsrss.com/rss/luann.rss' },
+      { id: 'marmaduke', title: 'Marmaduke', creator: 'Brad Anderson', years: '1954–Present', startYear: 1954, endYear: null, status: 'active', source: 'gocomics', slug: 'marmaduke', rssUrl: 'https://www.comicsrss.com/rss/marmaduke.rss' },
+      { id: 'dennisthemenace', title: 'Dennis the Menace', creator: 'Hank Ketcham', years: '1951–Present', startYear: 1951, endYear: null, status: 'active', source: 'comicskingdom', slug: 'dennis-the-menace', rssUrl: 'https://www.comicsrss.com/rss/dennis-the-menace.rss' },
+      { id: 'familycircus', title: 'The Family Circus', creator: 'Bil Keane & Jeff Keane', years: '1960–Present', startYear: 1960, endYear: null, status: 'active', source: 'comicskingdom', slug: 'family-circus', rssUrl: 'https://www.comicsrss.com/rss/family-circus.rss' },
+      { id: 'bc', title: 'B.C.', creator: 'Johnny Hart', years: '1958–Present', startYear: 1958, endYear: null, status: 'active', source: 'gocomics', slug: 'bc', rssUrl: 'https://www.comicsrss.com/rss/bc.rss' },
+      { id: 'wizardofid', title: 'Wizard of Id', creator: 'Brant Parker & Johnny Hart', years: '1964–Present', startYear: 1964, endYear: null, status: 'active', source: 'gocomics', slug: 'wizardofid', rssUrl: 'https://www.comicsrss.com/rss/wizardofid.rss' },
+      { id: 'andycapp', title: 'Andy Capp', creator: 'Reg Smythe', years: '1957–Present', startYear: 1957, endYear: null, status: 'active', source: 'gocomics', slug: 'andycapp', rssUrl: 'https://www.comicsrss.com/rss/andycapp.rss' },
+      { id: 'garfieldminusgarfield', title: 'Garfield Minus Garfield', creator: 'Dan Walsh / Jim Davis', years: '2008–Present', startYear: 2008, endYear: null, status: 'active', source: 'gocomics', slug: 'garfieldminusgarfield', rssUrl: 'https://www.comicsrss.com/rss/garfieldminusgarfield.rss' },
+      { id: 'overthehedge', title: 'Over the Hedge', creator: 'Michael Fry & T Lewis', years: '1995–Present', startYear: 1995, endYear: null, status: 'active', source: 'gocomics', slug: 'overthehedge', rssUrl: 'https://www.comicsrss.com/rss/overthehedge.rss' },
+      { id: 'roseisrose', title: 'Rose Is Rose', creator: 'Pat Brady & Don Wimmer', years: '1984–Present', startYear: 1984, endYear: null, status: 'active', source: 'gocomics', slug: 'roseisrose', rssUrl: 'https://www.comicsrss.com/rss/roseisrose.rss' },
+      { id: 'crabgrass', title: 'Crabgrass', creator: 'Tauhid Bondia', years: '2019–Present', startYear: 2019, endYear: null, status: 'active', source: 'gocomics', slug: 'crabgrass', rssUrl: 'https://www.comicsrss.com/rss/crabgrass.rss' },
+      { id: 'bignate', title: 'Big Nate', creator: 'Lincoln Peirce', years: '1991–Present', startYear: 1991, endYear: null, status: 'active', source: 'gocomics', slug: 'bignate', rssUrl: 'https://www.comicsrss.com/rss/bignate.rss' },
+      { id: 'stonesoup', title: 'Stone Soup', creator: 'Jan Eliot', years: '1995–Present', startYear: 1995, endYear: null, status: 'active', source: 'gocomics', slug: 'stonesoup', rssUrl: 'https://www.comicsrss.com/rss/stonesoup.rss' },
+      { id: 'redandrover', title: 'Red and Rover', creator: 'Brian Basset', years: '2000–Present', startYear: 2000, endYear: null, status: 'active', source: 'gocomics', slug: 'redandrover', rssUrl: 'https://www.comicsrss.com/rss/redandrover.rss' },
+      { id: 'arloandjanis', title: 'Arlo and Janis', creator: 'Jimmy Johnson', years: '1985–Present', startYear: 1985, endYear: null, status: 'active', source: 'gocomics', slug: 'arloandjanis', rssUrl: 'https://www.comicsrss.com/rss/arloandjanis.rss' },
+      { id: 'adamathome', title: 'Adam@Home', creator: 'Rob Harrell', years: '1984–Present', startYear: 1984, endYear: null, status: 'active', source: 'gocomics', slug: 'adamathome', rssUrl: 'https://www.comicsrss.com/rss/adamathome.rss' },
+      { id: 'theargylesweater', title: 'The Argyle Sweater', creator: 'Scott Hilburn', years: '2008–Present', startYear: 2008, endYear: null, status: 'active', source: 'gocomics', slug: 'theargylesweater', rssUrl: 'https://www.comicsrss.com/rss/theargylesweater.rss' },
+      { id: 'closetohome', title: 'Close to Home', creator: 'John McPherson', years: '1992–Present', startYear: 1992, endYear: null, status: 'active', source: 'gocomics', slug: 'closetohome', rssUrl: 'https://www.comicsrss.com/rss/closetohome.rss' },
+      { id: 'herman', title: 'Herman', creator: 'Jim Unger', years: '1974–Present', startYear: 1974, endYear: null, status: 'active', source: 'gocomics', slug: 'herman', rssUrl: 'https://www.comicsrss.com/rss/herman.rss' },
+      { id: 'frankandernest', title: 'Frank and Ernest', creator: 'Thaves', years: '1972–Present', startYear: 1972, endYear: null, status: 'active', source: 'gocomics', slug: 'frank-and-ernest', rssUrl: 'https://www.comicsrss.com/rss/frank-and-ernest.rss' },
+      { id: 'thebornloser', title: 'The Born Loser', creator: 'Chip Sansom', years: '1965–Present', startYear: 1965, endYear: null, status: 'active', source: 'gocomics', slug: 'thebornloser', rssUrl: 'https://www.comicsrss.com/rss/thebornloser.rss' },
+      { id: 'jumpstart', title: 'JumpStart', creator: 'Robb Armstrong', years: '1989–Present', startYear: 1989, endYear: null, status: 'active', source: 'gocomics', slug: 'jumpstart', rssUrl: 'https://www.comicsrss.com/rss/jumpstart.rss' },
+      { id: 'baldo', title: 'Baldo', creator: 'Hector Cantú & Carlos Castellanos', years: '2000–Present', startYear: 2000, endYear: null, status: 'active', source: 'gocomics', slug: 'baldo', rssUrl: 'https://www.comicsrss.com/rss/baldo.rss' },
+      { id: 'lio', title: 'Lio', creator: 'Mark Tatulli', years: '2006–Present', startYear: 2006, endYear: null, status: 'active', source: 'gocomics', slug: 'lio', rssUrl: 'https://www.comicsrss.com/rss/lio.rss' },
+      { id: 'heartofthecity', title: 'Heart of the City', creator: 'Steenz', years: '1998–Present', startYear: 1998, endYear: null, status: 'active', source: 'gocomics', slug: 'heartofthecity', rssUrl: 'https://www.comicsrss.com/rss/heartofthecity.rss' },
+      { id: 'phoebeandherunicorn', title: 'Phoebe and Her Unicorn', creator: 'Dana Simpson', years: '2012–Present', startYear: 2012, endYear: null, status: 'active', source: 'gocomics', slug: 'phoebe-and-her-unicorn', rssUrl: 'https://www.comicsrss.com/rss/phoebe-and-her-unicorn.rss' },
+      { id: 'wallacethebrave', title: 'Wallace the Brave', creator: 'Will Henry', years: '2015–Present', startYear: 2015, endYear: null, status: 'active', source: 'gocomics', slug: 'wallace-the-brave', rssUrl: 'https://www.comicsrss.com/rss/wallace-the-brave.rss' },
+      { id: 'offthemark', title: 'Off the Mark', creator: 'Mark Parisi', years: '1987–Present', startYear: 1987, endYear: null, status: 'active', source: 'gocomics', slug: 'offthemark', rssUrl: 'https://www.comicsrss.com/rss/offthemark.rss' },
+      { id: 'realitycheck', title: 'Reality Check', creator: 'Dave Whamond', years: '1995–Present', startYear: 1995, endYear: null, status: 'active', source: 'gocomics', slug: 'realitycheck', rssUrl: 'https://www.comicsrss.com/rss/realitycheck.rss' },
+      { id: 'speedbump', title: 'Speed Bump', creator: 'Dave Coverly', years: '1994–Present', startYear: 1994, endYear: null, status: 'active', source: 'gocomics', slug: 'speedbump', rssUrl: 'https://www.comicsrss.com/rss/speedbump.rss' },
+      { id: 'rubes', title: 'Rubes', creator: 'Leigh Rubin', years: '1984–Present', startYear: 1984, endYear: null, status: 'active', source: 'gocomics', slug: 'rubes', rssUrl: 'https://www.comicsrss.com/rss/rubes.rss' },
+      { id: 'mothergooseandgrimm', title: 'Mother Goose and Grimm', creator: 'Mike Peters', years: '1984–Present', startYear: 1984, endYear: null, status: 'active', source: 'comicskingdom', slug: 'mother-goose-and-grimm', rssUrl: 'https://www.comicsrss.com/rss/mother-goose-and-grimm.rss' },
+      { id: 'marvin', title: 'Marvin', creator: 'Tom Armstrong', years: '1982–Present', startYear: 1982, endYear: null, status: 'active', source: 'comicskingdom', slug: 'marvin', rssUrl: 'https://www.comicsrss.com/rss/marvin.rss' },
+      { id: 'hiandlois', title: 'Hi and Lois', creator: 'Brian & Greg Walker, Chance Browne', years: '1954–Present', startYear: 1954, endYear: null, status: 'active', source: 'comicskingdom', slug: 'hi-and-lois', rssUrl: 'https://www.comicsrss.com/rss/hi-and-lois.rss' },
+      { id: 'sallyforth', title: 'Sally Forth', creator: 'Francesco Marciuliano & Jim Keefe', years: '1982–Present', startYear: 1982, endYear: null, status: 'active', source: 'comicskingdom', slug: 'sally-forth', rssUrl: 'https://www.comicsrss.com/rss/sally-forth.rss' },
+      { id: 'sixchix', title: 'Six Chix', creator: 'Six Chix Collective', years: '2000–Present', startYear: 2000, endYear: null, status: 'active', source: 'comicskingdom', slug: 'six-chix', rssUrl: 'https://www.comicsrss.com/rss/six-chix.rss' },
+      { id: 'barneygoogle', title: 'Barney Google and Snuffy Smith', creator: 'John Rose', years: '1919–Present', startYear: 1919, endYear: null, status: 'active', source: 'comicskingdom', slug: 'barney-google-and-snuffy-smith', rssUrl: 'https://www.comicsrss.com/rss/barney-google-and-snuffy-smith.rss' },
+      { id: 'crock', title: 'Crock', creator: 'Bill Rechin & Don Wilder', years: '1975–Present', startYear: 1975, endYear: null, status: 'active', source: 'comicskingdom', slug: 'crock', rssUrl: 'https://www.comicsrss.com/rss/crock.rss' },
+      { id: 'curtis', title: 'Curtis', creator: 'Ray Billingsley', years: '1988–Present', startYear: 1988, endYear: null, status: 'active', source: 'comicskingdom', slug: 'curtis', rssUrl: 'https://www.comicsrss.com/rss/curtis.rss' },
+      { id: 'dustin', title: 'Dustin', creator: 'Steve Kelley & Jeff Parker', years: '2010–Present', startYear: 2010, endYear: null, status: 'active', source: 'comicskingdom', slug: 'dustin', rssUrl: 'https://www.comicsrss.com/rss/dustin.rss' },
+      { id: 'pardonmyplanet', title: 'Pardon My Planet', creator: 'Vic Lee', years: '2000–Present', startYear: 2000, endYear: null, status: 'active', source: 'comicskingdom', slug: 'pardon-my-planet', rssUrl: 'https://www.comicsrss.com/rss/pardon-my-planet.rss' },
+      { id: 'retail', title: 'Retail', creator: 'Norm Feuti', years: '2006–Present', startYear: 2006, endYear: null, status: 'active', source: 'comicskingdom', slug: 'retail', rssUrl: 'https://www.comicsrss.com/rss/retail.rss' },
+      { id: 'tina', title: "Tina's Groove", creator: 'Rina Piccolo', years: '2002–Present', startYear: 2002, endYear: null, status: 'active', source: 'comicskingdom', slug: 'tinas-groove', rssUrl: 'https://www.comicsrss.com/rss/tinas-groove.rss' },
+      { id: 'marktrail', title: 'Mark Trail', creator: 'Jules Rivera', years: '1946–Present', startYear: 1946, endYear: null, status: 'active', source: 'comicskingdom', slug: 'mark-trail', rssUrl: 'https://www.comicsrss.com/rss/mark-trail.rss' },
+      { id: 'maryworth', title: 'Mary Worth', creator: 'Karen Moy & June Brigman', years: '1938–Present', startYear: 1938, endYear: null, status: 'active', source: 'comicskingdom', slug: 'mary-worth', rssUrl: 'https://www.comicsrss.com/rss/mary-worth.rss' },
+      { id: 'rexmorgan', title: 'Rex Morgan, M.D.', creator: 'Terry Beatty', years: '1948–Present', startYear: 1948, endYear: null, status: 'active', source: 'comicskingdom', slug: 'rex-morgan-md', rssUrl: 'https://www.comicsrss.com/rss/rex-morgan-md.rss' },
+      { id: 'judgeparker', title: 'Judge Parker', creator: 'Francesco Marciuliano & Mike Manley', years: '1952–Present', startYear: 1952, endYear: null, status: 'active', source: 'comicskingdom', slug: 'judge-parker', rssUrl: 'https://www.comicsrss.com/rss/judge-parker.rss' },
+      { id: 'phantom', title: 'The Phantom', creator: 'Lee Falk / Tony DePaul', years: '1936–Present', startYear: 1936, endYear: null, status: 'active', source: 'comicskingdom', slug: 'phantom', rssUrl: 'https://www.comicsrss.com/rss/phantom.rss' },
+      { id: 'princevaliant', title: 'Prince Valiant', creator: 'Hal Foster / Mark Schultz', years: '1937–Present', startYear: 1937, endYear: null, status: 'active', source: 'comicskingdom', slug: 'prince-valiant', rssUrl: 'https://www.comicsrss.com/rss/prince-valiant.rss' },
+      { id: 'slylockfox', title: 'Slylock Fox', creator: 'Bob Weber Jr.', years: '1987–Present', startYear: 1987, endYear: null, status: 'active', source: 'comicskingdom', slug: 'slylock-fox-and-comics-for-kids', rssUrl: 'https://www.comicsrss.com/rss/slylock-fox-and-comics-for-kids.rss' },
+      { id: 'sixchix2', title: 'Between Friends', creator: 'Sandra Bell-Lundy', years: '1994–Present', startYear: 1994, endYear: null, status: 'active', source: 'comicskingdom', slug: 'between-friends', rssUrl: 'https://www.comicsrss.com/rss/between-friends.rss' },
+      { id: 'lockhorns', title: 'The Lockhorns', creator: 'Bunny Hoest & John Reiner', years: '1968–Present', startYear: 1968, endYear: null, status: 'active', source: 'comicskingdom', slug: 'lockhorns', rssUrl: 'https://www.comicsrss.com/rss/lockhorns.rss' },
+      { id: 'pajama', title: 'Pajama Diaries', creator: 'Terri Libenson', years: '2006–Present', startYear: 2006, endYear: null, status: 'active', source: 'comicskingdom', slug: 'pajama-diaries', rssUrl: 'https://www.comicsrss.com/rss/pajama-diaries.rss' },
+      { id: 'nonsequitur2', title: 'Monty', creator: 'Jim Meddick', years: '1985–Present', startYear: 1985, endYear: null, status: 'active', source: 'gocomics', slug: 'monty', rssUrl: 'https://www.comicsrss.com/rss/monty.rss' },
+      { id: 'duplex', title: 'The Duplex', creator: 'Glenn McCoy', years: '1993–Present', startYear: 1993, endYear: null, status: 'active', source: 'gocomics', slug: 'duplex', rssUrl: 'https://www.comicsrss.com/rss/duplex.rss' },
+      { id: 'flyingmccoys', title: 'The Flying McCoys', creator: 'Glenn & Gary McCoy', years: '2005–Present', startYear: 2005, endYear: null, status: 'active', source: 'gocomics', slug: 'theflyingmccoys', rssUrl: 'https://www.comicsrss.com/rss/theflyingmccoys.rss' },
+      { id: 'real', title: 'Real Life Adventures', creator: 'Lance Aldrich & Gary Wise', years: '1991–Present', startYear: 1991, endYear: null, status: 'active', source: 'gocomics', slug: 'reallifeadventures', rssUrl: 'https://www.comicsrss.com/rss/reallifeadventures.rss' },
+      { id: 'ziggy', title: 'Ziggy', creator: 'Tom Wilson & Tom II', years: '1971–Present', startYear: 1971, endYear: null, status: 'active', source: 'gocomics', slug: 'ziggy', rssUrl: 'https://www.comicsrss.com/rss/ziggy.rss' },
+      { id: 'heathcliff', title: 'Heathcliff', creator: 'George Gately / Peter Gallagher', years: '1973–Present', startYear: 1973, endYear: null, status: 'active', source: 'gocomics', slug: 'heathcliff', rssUrl: 'https://www.comicsrss.com/rss/heathcliff.rss' },
+
+      // --- MODERN WEBCOMICS IN SYNDICATION ---
+      { id: 'xkcd', title: 'xkcd', creator: 'Randall Munroe', years: '2005–Present', startYear: 2005, endYear: null, status: 'webcomic', source: 'xkcd', slug: 'xkcd', rssUrl: 'https://xkcd.com/rss.xml' },
+      { id: 'poorlydrawnlines', title: 'Poorly Drawn Lines', creator: 'Reza Farazmand', years: '2009–Present', startYear: 2009, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'poorlydrawnlines', rssUrl: 'https://poorlydrawnlines.com/feed/' },
+      { id: 'sarahsscribbles', title: "Sarah's Scribbles", creator: 'Sarah Andersen', years: '2011–Present', startYear: 2011, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'sarahs-scribbles', rssUrl: 'https://www.comicsrss.com/rss/sarahs-scribbles.rss' },
+      { id: 'cyanideandhappiness', title: 'Cyanide & Happiness', creator: 'Explosm Collective', years: '2005–Present', startYear: 2005, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'cyanide-and-happiness', rssUrl: 'https://www.comicsrss.com/rss/cyanide-and-happiness.rss' },
+      { id: 'lunarbaboon', title: 'Lunarbaboon', creator: 'Christopher Grady', years: '2012–Present', startYear: 2012, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'lunarbaboon', rssUrl: 'https://www.comicsrss.com/rss/lunarbaboon.rss' },
+      { id: 'fowllanguage', title: 'Fowl Language', creator: 'Brian Gordon', years: '2013–Present', startYear: 2013, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'fowl-language', rssUrl: 'https://www.comicsrss.com/rss/fowl-language.rss' },
+      { id: 'dinosaursandrobots', title: 'Dinosaurs and Robots', creator: 'Jason & Team', years: '2015–Present', startYear: 2015, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'dinosaurs-and-robots', rssUrl: 'https://www.comicsrss.com/rss/dinosaurs-and-robots.rss' },
+      { id: 'breakofday', title: 'Break of Day', creator: 'Nate Fakes', years: '2011–Present', startYear: 2011, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'break-of-day', rssUrl: 'https://www.comicsrss.com/rss/break-of-day.rss' },
+      { id: 'wumo', title: 'Wumo', creator: 'Mikael Wulff & Anders Morgenthaler', years: '2001–Present', startYear: 2001, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'wumo', rssUrl: 'https://www.comicsrss.com/rss/wumo.rss' },
+      { id: 'buni', title: 'Buni', creator: 'Ryan Pagelow', years: '2009–Present', startYear: 2009, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'buni', rssUrl: 'https://www.comicsrss.com/rss/buni.rss' },
+      { id: 'loadingartist', title: 'Loading Artist', creator: 'Gregor Czaykowski', years: '2011–Present', startYear: 2011, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'loading-artist', rssUrl: 'https://www.comicsrss.com/rss/loading-artist.rss' },
+      { id: 'falseknees', title: 'False Knees', creator: 'Joshua Barkman', years: '2012–Present', startYear: 2012, endYear: null, status: 'webcomic', source: 'gocomics', slug: 'false-knees', rssUrl: 'https://www.comicsrss.com/rss/false-knees.rss' },
+
+      // --- LEGACY RERUNS & CLASSIC ARCHIVE STRIPS ---
+      { id: 'calvinandhobbes', title: 'Calvin and Hobbes', creator: 'Bill Watterson', years: '1985–1995', startYear: 1985, endYear: 1995, status: 'reruns', source: 'gocomics', slug: 'calvinandhobbes', rssUrl: 'https://www.comicsrss.com/rss/calvinandhobbes.rss' },
+      { id: 'peanuts', title: 'Peanuts', creator: 'Charles M. Schulz', years: '1950–2000', startYear: 1950, endYear: 2000, status: 'reruns', source: 'gocomics', slug: 'peanuts', rssUrl: 'https://www.comicsrss.com/rss/peanuts.rss' },
+      { id: 'farside', title: 'The Far Side', creator: 'Gary Larson', years: '1980–1995', startYear: 1980, endYear: 1995, status: 'reruns', source: 'farside', slug: 'thefarside', rssUrl: '' },
+      { id: 'dilbert', title: 'Dilbert Classics', creator: 'Scott Adams', years: '1989–2023', startYear: 1989, endYear: 2023, status: 'reruns', source: 'gocomics', slug: 'dilbert-classics', rssUrl: 'https://www.comicsrss.com/rss/dilbert-classics.rss' },
+      { id: 'forbetterorforworse', title: 'For Better or For Worse', creator: 'Lynn Johnston', years: '1979–2008', startYear: 1979, endYear: 2008, status: 'reruns', source: 'gocomics', slug: 'forbetterorforworse', rssUrl: 'https://www.comicsrss.com/rss/forbetterorforworse.rss' },
+      { id: 'cathy', title: 'Cathy', creator: 'Cathy Guisewite', years: '1976–2010', startYear: 1976, endYear: 2010, status: 'reruns', source: 'gocomics', slug: 'cathy', rssUrl: 'https://www.comicsrss.com/rss/cathy.rss' },
+      { id: 'boondocks', title: 'The Boondocks', creator: 'Aaron McGruder', years: '1999–2006', startYear: 1999, endYear: 2006, status: 'reruns', source: 'gocomics', slug: 'boondocks', rssUrl: 'https://www.comicsrss.com/rss/boondocks.rss' },
+      { id: 'nemi', title: 'Nemi', creator: 'Lise Myhre', years: '1997–2020', startYear: 1997, endYear: 2020, status: 'reruns', source: 'gocomics', slug: 'nemi', rssUrl: 'https://www.comicsrss.com/rss/nemi.rss' },
+      { id: 'bloomcounty', title: 'Bloom County', creator: 'Berkeley Breathed', years: '1980–1989', startYear: 1980, endYear: 1989, status: 'retired', source: 'gocomics', slug: 'bloomcounty', rssUrl: 'https://www.comicsrss.com/rss/bloomcounty.rss' },
+      { id: 'opus', title: 'Opus', creator: 'Berkeley Breathed', years: '2003–2008', startYear: 2003, endYear: 2008, status: 'retired', source: 'gocomics', slug: 'opus', rssUrl: 'https://www.comicsrss.com/rss/opus.rss' },
+      { id: 'outland', title: 'Outland', creator: 'Berkeley Breathed', years: '1989–1995', startYear: 1989, endYear: 1995, status: 'retired', source: 'gocomics', slug: 'outland', rssUrl: 'https://www.comicsrss.com/rss/outland.rss' },
+      { id: 'doonesbury', title: 'Doonesbury (Classic)', creator: 'Garry Trudeau', years: '1970–2014', startYear: 1970, endYear: 2014, status: 'retired', source: 'gocomics', slug: 'doonesbury', rssUrl: 'https://www.comicsrss.com/rss/doonesbury.rss' },
+      { id: 'culdesac', title: 'Cul de Sac', creator: 'Richard Thompson', years: '2004–2012', startYear: 2004, endYear: 2012, status: 'retired', source: 'gocomics', slug: 'culdesac', rssUrl: 'https://www.comicsrss.com/rss/culdesac.rss' },
+      { id: 'lilabner', title: "Li'l Abner", creator: 'Al Capp', years: '1934–1977', startYear: 1934, endYear: 1977, status: 'retired', source: 'gocomics', slug: 'lil-abner', rssUrl: 'https://www.comicsrss.com/rss/lil-abner.rss' },
+      { id: 'pogo', title: 'Pogo', creator: 'Walt Kelly', years: '1948–1975', startYear: 1948, endYear: 1975, status: 'retired', source: 'gocomics', slug: 'pogo', rssUrl: 'https://www.comicsrss.com/rss/pogo.rss' },
+      { id: 'krazykat', title: 'Krazy Kat', creator: 'George Herriman', years: '1913–1944', startYear: 1913, endYear: 1944, status: 'retired', source: 'comicskingdom', slug: 'krazy-kat', rssUrl: 'https://www.comicsrss.com/rss/krazy-kat.rss' },
+      { id: 'littlenemo', title: 'Little Nemo in Slumberland', creator: 'Winsor McCay', years: '1905–1926', startYear: 1905, endYear: 1926, status: 'retired', source: 'gocomics', slug: 'little-nemo', rssUrl: 'https://www.comicsrss.com/rss/little-nemo.rss' },
+      { id: 'barnaby', title: 'Barnaby', creator: 'Crockett Johnson', years: '1942–1952', startYear: 1942, endYear: 1952, status: 'retired', source: 'gocomics', slug: 'barnaby', rssUrl: 'https://www.comicsrss.com/rss/barnaby.rss' },
+      { id: 'terryandthepirates', title: 'Terry and the Pirates', creator: 'Milton Caniff', years: '1934–1973', startYear: 1934, endYear: 1973, status: 'retired', source: 'comicskingdom', slug: 'terry-and-the-pirates', rssUrl: 'https://www.comicsrss.com/rss/terry-and-the-pirates.rss' },
+      { id: 'dicktracy', title: 'Dick Tracy (Classic)', creator: 'Chester Gould', years: '1931–1977', startYear: 1931, endYear: 1977, status: 'retired', source: 'gocomics', slug: 'dicktracy', rssUrl: 'https://www.comicsrss.com/rss/dicktracy.rss' },
+      { id: 'flashgordon', title: 'Flash Gordon (Classic)', creator: 'Alex Raymond', years: '1934–1992', startYear: 1934, endYear: 1992, status: 'retired', source: 'comicskingdom', slug: 'flash-gordon', rssUrl: 'https://www.comicsrss.com/rss/flash-gordon.rss' },
+      { id: 'popeye', title: 'Popeye / Thimble Theatre', creator: 'E.C. Segar / Bud Sagendorf', years: '1929–1994', startYear: 1929, endYear: 1994, status: 'retired', source: 'comicskingdom', slug: 'popeye', rssUrl: 'https://www.comicsrss.com/rss/popeye.rss' },
+      { id: 'mandrake', title: 'Mandrake the Magician', creator: 'Lee Falk & Phil Davis', years: '1934–2013', startYear: 1934, endYear: 2013, status: 'retired', source: 'comicskingdom', slug: 'mandrake-the-magician', rssUrl: 'https://www.comicsrss.com/rss/mandrake-the-magician.rss' },
+      { id: 'ripkirby', title: 'Rip Kirby', creator: 'Alex Raymond & John Prentice', years: '1946–1999', startYear: 1946, endYear: 1999, status: 'retired', source: 'comicskingdom', slug: 'rip-kirby', rssUrl: 'https://www.comicsrss.com/rss/rip-kirby.rss' },
+      { id: 'buzsawyer', title: 'Buz Sawyer', creator: 'Roy Crane', years: '1943–1989', startYear: 1943, endYear: 1989, status: 'retired', source: 'comicskingdom', slug: 'buz-sawyer', rssUrl: 'https://www.comicsrss.com/rss/buz-sawyer.rss' },
+      { id: 'bringingupfather', title: 'Bringing Up Father (Jiggs & Maggie)', creator: 'George McManus', years: '1913–2000', startYear: 1913, endYear: 2000, status: 'retired', source: 'comicskingdom', slug: 'bringing-up-father', rssUrl: 'https://www.comicsrss.com/rss/bringing-up-father.rss' },
+      { id: 'katzenjammer', title: 'The Katzenjammer Kids', creator: 'Rudolph Dirks / Harold Knerr', years: '1897–2006', startYear: 1897, endYear: 2006, status: 'retired', source: 'comicskingdom', slug: 'katzenjammer-kids', rssUrl: 'https://www.comicsrss.com/rss/katzenjammer-kids.rss' },
+      { id: 'nancy', title: 'Nancy Classics', creator: 'Ernie Bushmiller', years: '1938–1982', startYear: 1938, endYear: 1982, status: 'reruns', source: 'gocomics', slug: 'nancy-classics', rssUrl: 'https://www.comicsrss.com/rss/nancy-classics.rss' },
+      { id: 'marmadukeclassic', title: 'Alley Oop', creator: 'V.T. Hamlin', years: '1932–Present', startYear: 1932, endYear: null, status: 'active', source: 'gocomics', slug: 'alley-oop', rssUrl: 'https://www.comicsrss.com/rss/alley-oop.rss' },
+      { id: 'shoe', title: 'Shoe', creator: 'Jeff MacNelly / Gary Brookins', years: '1977–Present', startYear: 1977, endYear: null, status: 'active', source: 'comicskingdom', slug: 'shoe', rssUrl: 'https://www.comicsrss.com/rss/shoe.rss' },
+      { id: 'pluggers', title: 'Pluggers', creator: 'Gary Brookins & Rick McKee', years: '1993–Present', startYear: 1993, endYear: null, status: 'active', source: 'gocomics', slug: 'pluggers', rssUrl: 'https://www.comicsrss.com/rss/pluggers.rss' },
+      { id: 'moth', title: 'Broom-Hilda', creator: 'Russell Myers', years: '1970–Present', startYear: 1970, endYear: null, status: 'active', source: 'gocomics', slug: 'broomhilda', rssUrl: 'https://www.comicsrss.com/rss/broomhilda.rss' },
+      { id: 'animalcrackers', title: 'Animal Crackers', creator: 'Rog Bollen / Mike Osbun', years: '1967–Present', startYear: 1967, endYear: null, status: 'active', source: 'gocomics', slug: 'animalcrackers', rssUrl: 'https://www.comicsrss.com/rss/animalcrackers.rss' },
+      { id: 'gasolinealley', title: 'Gasoline Alley', creator: 'Frank King / Jim Scancarelli', years: '1918–Present', startYear: 1918, endYear: null, status: 'active', source: 'gocomics', slug: 'gasolinealley', rssUrl: 'https://www.comicsrss.com/rss/gasolinealley.rss' },
+      { id: 'brenda', title: 'Brenda Starr', creator: 'Dale Messick', years: '1940–2011', startYear: 1940, endYear: 2011, status: 'retired', source: 'gocomics', slug: 'brenda-starr', rssUrl: 'https://www.comicsrss.com/rss/brenda-starr.rss' },
+      { id: 'annie', title: 'Little Orphan Annie', creator: 'Harold Gray', years: '1924–2010', startYear: 1924, endYear: 2010, status: 'retired', source: 'gocomics', slug: 'annie', rssUrl: 'https://www.comicsrss.com/rss/annie.rss' },
+      { id: 'dondi', title: 'Lio / Little Iodine', creator: 'Jimmy Hatlo', years: '1943–1983', startYear: 1943, endYear: 1983, status: 'retired', source: 'comicskingdom', slug: 'little-iodine', rssUrl: 'https://www.comicsrss.com/rss/little-iodine.rss' },
+      { id: 'steve', title: 'Steve Canyon', creator: 'Milton Caniff', years: '1947–1988', startYear: 1947, endYear: 1988, status: 'retired', source: 'comicskingdom', slug: 'steve-canyon', rssUrl: 'https://www.comicsrss.com/rss/steve-canyon.rss' },
+      { id: 'secret', title: 'Secret Agent X-9', creator: 'Dashiell Hammett & Alex Raymond', years: '1934–1996', startYear: 1934, endYear: 1996, status: 'retired', source: 'comicskingdom', slug: 'secret-agent-x-9', rssUrl: 'https://www.comicsrss.com/rss/secret-agent-x-9.rss' }
+    ];
+
+    // =========================================================================
+    // STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'dcc_chronicle_state_v6';
+    const fetchCache = new Map();
+
+    function getLocalTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    const TODAY_ISO = getLocalTodayISO();
+
+    const state = {
+      activeSection: 'daily', // 'daily' | 'legacy' | 'all'
+      selectedDate: TODAY_ISO,
+      disabledIds: new Set(), // Everything enabled by default unless user disables
+      customStrips: [],
+      hideUnavailable: false,
+      searchQuery: '',
+      columns: '3',
+      theme: 'dark',
+      results: new Map(),
+      modalIndex: -1,
+      renderGeneration: 0
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.activeSection) state.activeSection = parsed.activeSection;
+        if (Array.isArray(parsed.disabledIds)) state.disabledIds = new Set(parsed.disabledIds);
+        if (Array.isArray(parsed.customStrips)) state.customStrips = parsed.customStrips;
+        if (typeof parsed.hideUnavailable === 'boolean') state.hideUnavailable = parsed.hideUnavailable;
+        if (parsed.columns) state.columns = parsed.columns;
+        if (parsed.theme === 'light' || parsed.theme === 'dark') state.theme = parsed.theme;
+      } catch (e) {
+        console.warn('Preferences load skipped:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeSection: state.activeSection,
+          disabledIds: Array.from(state.disabledIds),
+          customStrips: state.customStrips,
+          hideUnavailable: state.hideUnavailable,
+          columns: state.columns,
+          theme: state.theme
+        }));
+      } catch (e) {
+        console.warn('Preferences save skipped:', e);
+      }
+    }
+
+    function getAllStrips() {
+      return COMICS_CATALOG.concat(state.customStrips);
+    }
+
+    // =========================================================================
+    // DATE & ERA MAPPING HELPERS
+    // =========================================================================
+    function parseISODate(isoStr) {
+      const parts = (isoStr || TODAY_ISO).split('-').map(Number);
+      return new Date(Date.UTC(parts[0], (parts[1] || 1) - 1, parts[2] || 1));
+    }
+
+    function formatISODate(dateObj) {
+      const y = dateObj.getUTCFullYear();
+      const m = String(dateObj.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getUTCDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function shiftISODate(isoStr, days) {
+      const dt = parseISODate(isoStr);
+      dt.setUTCDate(dt.getUTCDate() + days);
+      return formatISODate(dt);
+    }
+
+    function formatDisplayDate(isoStr) {
+      return parseISODate(isoStr).toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC'
+      });
+    }
+
+    function formatShortDate(isoStr) {
+      return parseISODate(isoStr).toLocaleDateString('en-US', {
+        year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
+      });
+    }
+
+    function resolveEffectiveDate(strip, requestedIso) {
+      const parts = requestedIso.split('-').map(Number);
+      const reqY = parts[0], reqM = parts[1], reqD = parts[2];
+      const startY = strip.startYear || 1950;
+      const endY = strip.endYear || new Date().getFullYear();
+
+      if (reqY >= startY && reqY <= endY) {
+        return { effectiveDate: requestedIso, isArchiveMapped: false };
+      }
+
+      const span = Math.max(1, endY - startY + 1);
+      const mappedYear = startY + (((reqY % span) + span) % span);
+      const isLeap = (mappedYear % 4 === 0 && mappedYear % 100 !== 0) || (mappedYear % 400 === 0);
+      const safeDay = (reqM === 2 && reqD === 29 && !isLeap) ? 28 : reqD;
+      const effectiveDate = `${mappedYear}-${String(reqM).padStart(2, '0')}-${String(safeDay).padStart(2, '0')}`;
+      return { effectiveDate, isArchiveMapped: true };
+    }
+
+    function buildDirectSourceUrl(strip, effectiveDate) {
+      if (strip.customUrl) return strip.customUrl;
+      const [y, m, d] = effectiveDate.split('-');
+      if (strip.source === 'xkcd') return 'https://xkcd.com/';
+      if (strip.source === 'farside') return `https://www.thefarside.com/${y}/${m}/${d}`;
+      if (strip.source === 'comicskingdom') return `https://comicskingdom.com/${strip.slug}/${y}-${m}-${d}`;
+      return `https://www.gocomics.com/${strip.slug}/${y}/${m}/${d}`;
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    // =========================================================================
+    // PROMISE RACE HELPER (COMPATIBLE WITH ALL BROWSERS — NO Promise.any NEEDED)
+    // =========================================================================
+    function raceFirstSuccess(promises) {
+      return new Promise((resolve, reject) => {
+        let pending = promises.length;
+        if (pending === 0) {
+          reject(new Error('No promises'));
+          return;
+        }
+        promises.forEach(p => {
+          Promise.resolve(p).then(
+            val => resolve(val),
+            () => {
+              pending -= 1;
+              if (pending === 0) reject(new Error('All promises failed'));
+            }
+          );
+        });
+      });
+    }
+
+    async function fetchWithTimeout(url, timeoutMs) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res;
+      } finally {
+        clearTimeout(id);
+      }
+    }
+
+    async function fetchTextViaProxies(targetUrl, timeoutMs = 6000) {
+      const racers = [
+        fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`, timeoutMs)
+          .then(r => r.json())
+          .then(d => {
+            if (!d || !d.contents || d.contents.length < 60) throw new Error('Empty');
+            return d.contents;
+          }),
+        fetchWithTimeout(`https://corsproxy.io/?url=${encodeURIComponent(targetUrl)}`, timeoutMs)
+          .then(r => r.text())
+          .then(t => {
+            if (!t || t.length < 60) throw new Error('Empty');
+            return t;
+          }),
+        fetchWithTimeout(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, timeoutMs)
+          .then(r => r.text())
+          .then(t => {
+            if (!t || t.length < 60) throw new Error('Empty');
+            return t;
+          })
+      ];
+
+      try {
+        return await raceFirstSuccess(racers);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // MULTI-SOURCE FEED PARSERS (RSS, COMICS KINGDOM API, XKCD, GOCOMICS HTML)
+    // =========================================================================
+    function extractImageFromRssXml(xmlText, strip, effectiveDate) {
+      if (!xmlText || xmlText.length < 120) return null;
+      const parser = new DOMParser();
+      const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+      if (xmlDoc.querySelector('parsererror')) return null;
+
+      const items = Array.from(xmlDoc.querySelectorAll('item, entry'));
+      if (!items.length) return null;
+
+      const [y, m, d] = effectiveDate.split('-');
+      const targetIso = `${y}-${m}-${d}`;
+      const targetSlash = `${y}/${m}/${d}`;
+      const yesterdayIso = shiftISODate(effectiveDate, -1);
+
+      let matched = items.find(item => {
+        const pubDate = item.querySelector('pubDate, published, updated')?.textContent || '';
+        const link = item.querySelector('link')?.textContent || item.querySelector('link')?.getAttribute('href') || '';
+        const title = item.querySelector('title')?.textContent || '';
+        if (link.includes(targetIso) || link.includes(targetSlash) || title.includes(targetIso)) return true;
+        if (pubDate) {
+          const dt = new Date(pubDate);
+          if (!Number.isNaN(dt.getTime())) {
+            const iso = formatISODate(dt);
+            if (iso === targetIso || (effectiveDate === TODAY_ISO && iso === yesterdayIso)) return true;
+          }
+        }
+        return false;
+      });
+
+      if (!matched && effectiveDate === TODAY_ISO) {
+        matched = items[0];
+      }
+      if (!matched) return null;
+
+      const enc = matched.querySelector('enclosure')?.getAttribute('url');
+      if (enc && /^https?:\/\//i.test(enc)) {
+        return { imageUrl: enc.replace(/&amp;/g, '&'), altTitle: matched.querySelector('title')?.textContent?.trim() || strip.title };
+      }
+
+      const media = matched.getElementsByTagName('media:content')[0]?.getAttribute('url');
+      if (media && /^https?:\/\//i.test(media)) {
+        return { imageUrl: media.replace(/&amp;/g, '&'), altTitle: matched.querySelector('title')?.textContent?.trim() || strip.title };
+      }
+
+      const desc = matched.querySelector('description, content')?.textContent || '';
+      if (desc) {
+        const htmlDoc = parser.parseFromString(desc, 'text/html');
+        const img = htmlDoc.querySelector('img');
+        const src = img?.getAttribute('src');
+        if (src && /^https?:\/\//i.test(src) && !/pixel|tracker|feedburner/i.test(src)) {
+          return {
+            imageUrl: src.replace(/&amp;/g, '&'),
+            altTitle: img.getAttribute('alt') || img.getAttribute('title') || matched.querySelector('title')?.textContent?.trim() || strip.title
+          };
+        }
+      }
+
+      return null;
+    }
+
+    async function fetchFromComicsKingdomApi(strip, effectiveDate) {
+      const apiUrl = `https://wp.comicskingdom.com/wp-json/wp/v2/comics?slug=${encodeURIComponent(strip.slug)}&date=${effectiveDate}`;
+      const raw = await fetchTextViaProxies(apiUrl, 5500);
+      if (!raw) return null;
+
+      try {
+        const data = JSON.parse(raw);
+        const entry = Array.isArray(data) ? data[0] : data;
+        if (!entry) return null;
+
+        const candidates = [
+          entry.comic_url,
+          entry.image_url,
+          entry.acf && entry.acf.comic_image,
+          entry.acf && entry.acf.image,
+          entry.yoast_head_json && entry.yoast_head_json.og_image && entry.yoast_head_json.og_image[0] && entry.yoast_head_json.og_image[0].url
+        ];
+
+        for (const c of candidates) {
+          if (typeof c === 'string' && /^https?:\/\//i.test(c)) {
+            return { imageUrl: c.replace(/&amp;/g, '&'), altTitle: (entry.title && entry.title.rendered) || strip.title };
+          }
+        }
+
+        const rendered = (entry.content && entry.content.rendered) || '';
+        const m = rendered.match(/<img[^>]+src=["']([^"']+)["']/i);
+        if (m && /^https?:\/\//i.test(m[1])) {
+          return { imageUrl: m[1].replace(/&amp;/g, '&'), altTitle: (entry.title && entry.title.rendered) || strip.title };
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function extractVerifiedHtmlImage(htmlText, strip) {
+      if (!htmlText || htmlText.length < 300) return null;
+      if (/cf-browser-verification|Just a moment\.\.\.|challenge-platform/i.test(htmlText)) return null;
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(htmlText, 'text/html');
+      const expectedSlug = strip.slug.toLowerCase();
+      const normTitle = strip.title.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+      const canonical = (
+        doc.querySelector('link[rel="canonical"]')?.getAttribute('href') ||
+        doc.querySelector('meta[property="og:url"]')?.getAttribute('content') || ''
+      ).toLowerCase();
+
+      const pageTitle = (
+        doc.querySelector('meta[property="og:title"]')?.getAttribute('content') ||
+        doc.querySelector('title')?.textContent || ''
+      ).toLowerCase().replace(/[^a-z0-9]/g, '');
+
+      const slugOk = canonical.includes(`/${expectedSlug}/`) || canonical.endsWith(`/${expectedSlug}`);
+      const titleOk = normTitle.length >= 3 && pageTitle.includes(normTitle.slice(0, Math.min(8, normTitle.length)));
+      if (!slugOk && !titleOk) return null;
+
+      const isValidAsset = (u) => {
+        if (!u || typeof u !== 'string') return false;
+        const l = u.toLowerCase();
+        if (l.startsWith('data:') || l.includes('logo') || l.includes('avatar') || l.includes('icon') || l.includes('badge') || l.includes('social')) return false;
+        return /^https?:\/\//i.test(u);
+      };
+
+      const selectors = [
+        `div[data-feature-code="${expectedSlug}"] img`,
+        '.item-comic-image img',
+        'picture.item-comic-image img',
+        '.comic__image img',
+        '.comic-strip img',
+        'article.comic img'
+      ];
+
+      for (const sel of selectors) {
+        const img = doc.querySelector(sel);
+        if (img) {
+          const srcsetFirst = (img.getAttribute('srcset') || img.getAttribute('data-srcset') || '').split(',')[0].trim().split(/\s+/)[0];
+          const candidates = [img.getAttribute('src'), img.getAttribute('data-src'), srcsetFirst];
+          for (const c of candidates) {
+            if (isValidAsset(c)) return c.replace(/&amp;/g, '&');
+          }
+        }
+      }
+
+      const cdnMatch = htmlText.match(/https:\/\/(?:assets\.amuniversal\.com|safr\.kingfeatures\.com|wp\.comicskingdom\.com\/wp-content\/uploads)\/[a-zA-Z0-9_./-]+/i);
+      if (cdnMatch && isValidAsset(cdnMatch[0])) return cdnMatch[0].replace(/&amp;/g, '&');
+
+      const og = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
+      if (isValidAsset(og)) return og.replace(/&amp;/g, '&');
+
+      return null;
+    }
+
+    function mapDateToXkcdIssue(effectiveDate, latestNum) {
+      const startMs = Date.UTC(2005, 8, 30);
+      const endMs = parseISODate(TODAY_ISO).getTime();
+      const targetMs = Math.max(startMs, Math.min(endMs, parseISODate(effectiveDate).getTime()));
+      const ratio = (targetMs - startMs) / Math.max(1, endMs - startMs);
+      return Math.max(1, Math.min(latestNum, Math.round(1 + ratio * (latestNum - 1))));
+    }
+
+    async function fetchComicStrip(strip, requestedIso, forceRefresh = false) {
+      const { effectiveDate, isArchiveMapped } = resolveEffectiveDate(strip, requestedIso);
+      const directUrl = buildDirectSourceUrl(strip, effectiveDate);
+      const cacheKey = `${strip.id}:${effectiveDate}`;
+
+      if (!forceRefresh && fetchCache.has(cacheKey)) {
+        return fetchCache.get(cacheKey);
+      }
+
+      const finish = (obj) => {
+        fetchCache.set(cacheKey, obj);
+        return obj;
+      };
+
+      if (strip.customUrl && /\.(png|jpe?g|gif|webp)(\?.*)?$/i.test(strip.customUrl)) {
+        return finish({ imageUrl: strip.customUrl, effectiveDate, isArchiveMapped, sourceUrl: directUrl, isUnavailable: false, statusReason: 'Direct Image' });
+      }
+
+      const [y, m, d] = effectiveDate.split('-');
+
+      try {
+        // 1. xkcd JSON API
+        if (strip.source === 'xkcd') {
+          const raw = await fetchTextViaProxies('https://xkcd.com/info.0.json', 5500);
+          if (raw) {
+            const latest = JSON.parse(raw);
+            if (latest && latest.img && latest.num) {
+              let target = latest;
+              if (effectiveDate !== TODAY_ISO) {
+                const num = mapDateToXkcdIssue(effectiveDate, latest.num);
+                const issueRaw = await fetchTextViaProxies(`https://xkcd.com/${num}/info.0.json`, 5500);
+                if (issueRaw) {
+                  const parsed = JSON.parse(issueRaw);
+                  if (parsed && parsed.img) target = parsed;
+                }
+              }
+              return finish({
+                imageUrl: target.img,
+                altTitle: `${target.title} (#${target.num}) — ${target.alt}`,
+                effectiveDate,
+                isArchiveMapped: effectiveDate !== TODAY_ISO,
+                sourceUrl: `https://xkcd.com/${target.num}/`,
+                isUnavailable: false,
+                statusReason: `xkcd #${target.num}`
+              });
+            }
+          }
+        }
+
+        // 2. Comics Kingdom REST API
+        if (strip.source === 'comicskingdom') {
+          const ck = await fetchFromComicsKingdomApi(strip, effectiveDate);
+          if (ck && ck.imageUrl) {
+            return finish({
+              imageUrl: ck.imageUrl,
+              altTitle: ck.altTitle,
+              effectiveDate,
+              isArchiveMapped,
+              sourceUrl: directUrl,
+              isUnavailable: false,
+              statusReason: 'Comics Kingdom API'
+            });
+          }
+        }
+
+        // 3. RSS Feed (Proxy XML + rss2json race)
+        const rssTarget = strip.customUrl || strip.rssUrl;
+        if (rssTarget) {
+          const rssRacers = [
+            fetchTextViaProxies(rssTarget, 6000).then(xml => {
+              const res = extractImageFromRssXml(xml, strip, effectiveDate);
+              if (!res || !res.imageUrl) throw new Error('No XML match');
+              return { imageUrl: res.imageUrl, altTitle: res.altTitle, via: 'Live RSS Feed' };
+            }),
+            fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssTarget)}`, 5500)
+              .then(r => r.json())
+              .then(data => {
+                if (data.status !== 'ok' || !Array.isArray(data.items) || !data.items.length) throw new Error('Empty');
+                const yesterdayIso = shiftISODate(effectiveDate, -1);
+                const matched = data.items.find(it =>
+                  (it.link || '').includes(effectiveDate) ||
+                  (it.pubDate || '').startsWith(effectiveDate) ||
+                  (effectiveDate === TODAY_ISO && (it.pubDate || '').startsWith(yesterdayIso))
+                ) || (effectiveDate === TODAY_ISO ? data.items[0] : null);
+                if (!matched) throw new Error('No date match');
+                const imgMatch = (matched.content || matched.description || '').match(/<img[^>]+src=["']([^"']+)["']/i);
+                const img = (matched.enclosure && matched.enclosure.link) || matched.thumbnail || (imgMatch && imgMatch[1]);
+                if (!img || !/^https?:\/\//i.test(img)) throw new Error('No image');
+                return { imageUrl: img.replace(/&amp;/g, '&'), altTitle: matched.title || strip.title, sourceLink: matched.link, via: 'Live RSS Feed' };
+              })
+          ];
+
+          try {
+            const win = await raceFirstSuccess(rssRacers);
+            if (win && win.imageUrl) {
+              return finish({
+                imageUrl: win.imageUrl,
+                altTitle: win.altTitle,
+                effectiveDate,
+                isArchiveMapped,
+                sourceUrl: win.sourceLink || directUrl,
+                isUnavailable: false,
+                statusReason: win.via
+              });
+            }
+          } catch (_) {}
+        }
+
+        // 4. Verified Syndicate HTML Archive
+        const pageUrl = strip.source === 'comicskingdom'
+          ? `https://comicskingdom.com/${strip.slug}/${y}-${m}-${d}`
+          : strip.source === 'farside'
+            ? `https://www.thefarside.com/${y}/${m}/${d}`
+            : `https://www.gocomics.com/${strip.slug}/${y}/${m}/${d}`;
+
+        const html = await fetchTextViaProxies(pageUrl, 6000);
+        const verifiedImg = extractVerifiedHtmlImage(html, strip);
+        if (verifiedImg) {
+          return finish({
+            imageUrl: verifiedImg,
+            effectiveDate,
+            isArchiveMapped,
+            sourceUrl: directUrl,
+            isUnavailable: false,
+            statusReason: 'Verified Archive'
+          });
+        }
+      } catch (_) {}
+
+      return finish({
+        imageUrl: null,
+        effectiveDate,
+        isArchiveMapped,
+        sourceUrl: directUrl,
+        isUnavailable: true,
+        statusReason: 'Not Available'
+      });
+    }
+
+    // =========================================================================
+    // UI RENDERING
+    // =========================================================================
+    function applyTheme() {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      if (state.theme === 'dark') {
+        htmlEl.classList.add('dark');
+        btn.textContent = '☀️ Classic Newsprint';
+      } else {
+        htmlEl.classList.remove('dark');
+        btn.textContent = '🌙 Dark Ink Mode';
+      }
+    }
+
+    function getFilteredStrips() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return getAllStrips().filter(strip => {
+        if (state.disabledIds.has(strip.id)) return false;
+        if (state.activeSection === 'daily' && strip.status !== 'active' && strip.status !== 'webcomic') return false;
+        if (state.activeSection === 'legacy' && strip.status !== 'reruns' && strip.status !== 'retired') return false;
+        if (q && !strip.title.toLowerCase().includes(q) && !strip.creator.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function updateHeaderAndTabs(visibleCount) {
+      const all = getAllStrips().filter(s => !state.disabledIds.has(s.id));
+      const dailyCount = all.filter(s => s.status === 'active' || s.status === 'webcomic').length;
+      const legacyCount = all.filter(s => s.status === 'reruns' || s.status === 'retired').length;
+
+      document.getElementById('dailyCountPill').textContent = dailyCount;
+      document.getElementById('legacyCountPill').textContent = legacyCount;
+      document.getElementById('allCountPill').textContent = all.length;
+
+      document.getElementById('tabDailyBtn').classList.toggle('active', state.activeSection === 'daily');
+      document.getElementById('tabLegacyBtn').classList.toggle('active', state.activeSection === 'legacy');
+      document.getElementById('tabAllBtn').classList.toggle('active', state.activeSection === 'all');
+
+      document.getElementById('mastheadDateDisplay').textContent = formatDisplayDate(state.selectedDate).toUpperCase();
+      document.getElementById('datePicker').value = state.selectedDate;
+      document.getElementById('activeCountBadge').textContent = `Showing ${visibleCount} Strips (${getAllStrips().length} Indexed)`;
+
+      const base = Date.UTC(1895, 0, 1);
+      const curr = parseISODate(state.selectedDate).getTime();
+      const edNum = Math.max(1, Math.floor((curr - base) / 86400000));
+      document.getElementById('editionVolText').textContent = `VOL. CXLII ... NO. ${edNum.toLocaleString()}`;
+
+      const info = document.getElementById('sectionInfoText');
+      if (state.activeSection === 'daily') {
+        info.innerHTML = `<strong style="color:var(--text-ink)">Daily Syndicated Edition:</strong> Fetching all <strong>${dailyCount}</strong> currently syndicated newspaper strips and webcomics.`;
+      } else if (state.activeSection === 'legacy') {
+        info.innerHTML = `<strong style="color:var(--text-ink)">Legacy &amp; Classic Archives:</strong> Browsing <strong>${legacyCount}</strong> classic reruns and Golden/Silver Age retired strips (auto-mapped to their original run years).`;
+      } else {
+        info.innerHTML = `<strong style="color:var(--text-ink)">Complete Broadsheet Edition:</strong> Displaying all <strong>${all.length}</strong> daily syndicated and legacy archive strips together.`;
+      }
+    }
+
+    function applyGridColumns() {
+      const grid = document.getElementById('comicsGrid');
+      grid.className = 'comics-grid' + (state.columns === '2' ? ' cols-2' : state.columns === '1' ? ' cols-1' : '');
+      document.querySelectorAll('.col-btn').forEach(btn => {
+        btn.classList.toggle('btn-elevated', btn.dataset.cols === state.columns);
+      });
+    }
+
+    function getStatusBadge(strip) {
+      if (strip.status === 'retired') return '<span class="status-badge badge-retired">Legacy Archive</span>';
+      if (strip.status === 'reruns') return '<span class="status-badge badge-reruns">Classic Rerun</span>';
+      if (strip.status === 'webcomic') return '<span class="status-badge badge-webcomic">Webcomic</span>';
+      return '<span class="status-badge badge-daily">Daily</span>';
+    }
+
+    function renderUnavailableHTML(strip, effectiveDate, sourceUrl) {
+      return `
+        <div class="unavailable-box">
+          <div style="font-size:22px;margin-bottom:4px;">🗞️</div>
+          <div class="unavailable-title">COMIC NOT AVAILABLE</div>
+          <p style="margin:6px 0 2px;font-size:12px;font-weight:600;color:var(--text-ink);">${strip.title} — ${formatShortDate(effectiveDate)}</p>
+          <p style="margin:0 0 10px;font-size:11px;color:var(--text-muted);">No image returned by syndicate feed for this date.</p>
+          <a href="${sourceUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="btn">Open Official Archive ↗</a>
+        </div>
+      `;
+    }
+
+    function paintCardResult(strip, res) {
+      const card = document.getElementById(`card-${strip.id}`);
+      const body = document.getElementById(`body-${strip.id}`);
+      const pill = document.getElementById(`pill-${strip.id}`);
+      if (!card || !body) return;
+
+      card.classList.toggle('hidden', state.hideUnavailable && res.isUnavailable);
+
+      if (pill) {
+        if (!res.isUnavailable && res.imageUrl) {
+          pill.textContent = `✓ ${res.statusReason}`;
+          pill.className = 'feed-pill ok';
+        } else {
+          pill.textContent = '✕ Unavailable';
+          pill.className = 'feed-pill err';
+        }
+      }
+
+      if (!res.isUnavailable && res.imageUrl) {
+        const img = document.createElement('img');
+        img.src = res.imageUrl;
+        img.alt = res.altTitle || strip.title;
+        img.title = res.altTitle || strip.title;
+        img.className = 'comic-img';
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.onerror = () => {
+          res.imageUrl = null;
+          res.isUnavailable = true;
+          card.classList.toggle('hidden', state.hideUnavailable);
+          body.innerHTML = renderUnavailableHTML(strip, res.effectiveDate, res.sourceUrl);
+          if (pill) {
+            pill.textContent = '✕ Hotlink Blocked';
+            pill.className = 'feed-pill err';
+          }
+        };
+        body.innerHTML = '';
+        body.appendChild(img);
+      } else {
+        body.innerHTML = renderUnavailableHTML(strip, res.effectiveDate, res.sourceUrl);
+      }
+    }
+
+    async function renderEdition(forceRefresh = false) {
+      const gen = ++state.renderGeneration;
+      const strips = getFilteredStrips();
+      updateHeaderAndTabs(strips.length);
+      applyGridColumns();
+
+      const grid = document.getElementById('comicsGrid');
+      const wireText = document.getElementById('wireStatusText');
+
+      if (strips.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px 16px;border:1px solid var(--border-subtle);border-radius:8px;background:var(--bg-card);"><h3>No Strips Match Current Filter</h3><p style="color:var(--text-muted);font-size:13px;">Clear your search filter or enable strips in the Lineup Manager.</p></div>';
+        wireText.textContent = '0 strips displayed';
+        return;
+      }
+
+      wireText.textContent = `Press Wire — Fetching ${strips.length} strips for ${formatShortDate(state.selectedDate)}...`;
+
+      grid.innerHTML = strips.map((strip, idx) => {
+        const { effectiveDate, isArchiveMapped } = resolveEffectiveDate(strip, state.selectedDate);
+        const eraHtml = isArchiveMapped
+          ? `<div class="era-bar"><span>📜 Reprint from Original Run: <strong>${formatShortDate(effectiveDate)}</strong></span><button type="button" class="btn jump-btn" data-date="${effectiveDate}" style="padding:2px 6px;font-size:10px;">Jump</button></div>`
+          : '';
+        return `
+          <article id="card-${strip.id}" class="comic-card" data-idx="${idx}">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">${strip.title}</h3>
+                <p class="card-meta">${strip.creator} • ${strip.years}</p>
+              </div>
+              ${getStatusBadge(strip)}
+            </div>
+            ${eraHtml}
+            <div id="body-${strip.id}" class="card-body">
+              <div class="skeleton">Setting type for ${strip.title}...</div>
+            </div>
+            <div class="card-footer">
+              <span id="pill-${strip.id}" class="feed-pill">Fetching...</span>
+              <div class="toolbar-group">
+                <button type="button" class="btn retry-btn" data-id="${strip.id}" style="padding:2px 7px;font-size:11px;">↻ Retry</button>
+                <a href="${buildDirectSourceUrl(strip, effectiveDate)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="color:var(--text-muted);text-decoration:underline;">Source ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      strips.forEach((strip, idx) => {
+        const card = document.getElementById(`card-${strip.id}`);
+        if (card) card.addEventListener('click', () => openModal(idx));
+      });
+
+      document.querySelectorAll('.jump-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.selectedDate = btn.dataset.date;
+          renderEdition();
+        });
+      });
+
+      document.querySelectorAll('.retry-btn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const strip = getAllStrips().find(s => s.id === btn.dataset.id);
+          if (!strip) return;
+          const body = document.getElementById(`body-${strip.id}`);
+          if (body) body.innerHTML = `<div class="skeleton">Retrying ${strip.title}...</div>`;
+          const res = await fetchComicStrip(strip, state.selectedDate, true);
+          state.results.set(strip.id, res);
+          paintCardResult(strip, res);
+        });
+      });
+
+      let checked = 0;
+      let loaded = 0;
+      const BATCH_SIZE = 3;
+
+      for (let i = 0; i < strips.length; i += BATCH_SIZE) {
+        if (state.renderGeneration !== gen) return;
+        const batch = strips.slice(i, i + BATCH_SIZE);
+
+        await Promise.all(batch.map(async (strip) => {
+          const res = await fetchComicStrip(strip, state.selectedDate, forceRefresh);
+          if (state.renderGeneration !== gen) return;
+          state.results.set(strip.id, res);
+          checked++;
+          if (!res.isUnavailable) loaded++;
+          paintCardResult(strip, res);
+          wireText.textContent = `Press Wire — Checked ${checked}/${strips.length} (${loaded} loaded, ${checked - loaded} unavailable)`;
+        }));
+
+        if (i + BATCH_SIZE < strips.length) {
+          await sleep(300);
+        }
+      }
+    }
+
+    // =========================================================================
+    // LIGHTBOX & LINEUP MANAGER MODALS
+    // =========================================================================
+    function openModal(idx) {
+      const strips = getFilteredStrips();
+      if (idx < 0 || idx >= strips.length) return;
+      state.modalIndex = idx;
+      const strip = strips[idx];
+      const res = state.results.get(strip.id) || {
+        imageUrl: null,
+        effectiveDate: state.selectedDate,
+        sourceUrl: buildDirectSourceUrl(strip, state.selectedDate),
+        isUnavailable: true
+      };
+
+      document.getElementById('modalTitle').textContent = strip.title;
+      document.getElementById('modalMeta').textContent = `${strip.creator} (${strip.years}) • Edition: ${formatShortDate(res.effectiveDate)}`;
+      document.getElementById('modalSourceLink').href = res.sourceUrl;
+
+      const content = document.getElementById('modalContent');
+      if (!res.isUnavailable && res.imageUrl) {
+        const cap = res.altTitle ? `<p style="margin-top:10px;font-size:13px;color:var(--text-muted);font-style:italic;">${res.altTitle}</p>` : '';
+        content.innerHTML = `<img src="${res.imageUrl}" alt="${strip.title}" referrerpolicy="no-referrer" style="max-width:100%;height:auto;border-radius:6px;background:#fff;" />${cap}`;
+      } else {
+        content.innerHTML = `<div style="width:620px;max-width:100%;">${renderUnavailableHTML(strip, res.effectiveDate, res.sourceUrl)}</div>`;
+      }
+
+      document.getElementById('readerModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('readerModal').classList.remove('open');
+      state.modalIndex = -1;
+    }
+
+    function renderManageList() {
+      const q = document.getElementById('manageSearchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('manageCategorySelect').value;
+      const list = document.getElementById('manageList');
+
+      const filtered = getAllStrips().filter(s => {
+        if (q && !s.title.toLowerCase().includes(q) && !s.creator.toLowerCase().includes(q)) return false;
+        if (cat !== 'all' && s.status !== cat) return false;
+        return true;
+      });
+
+      list.innerHTML = filtered.map(s => {
+        const checked = !state.disabledIds.has(s.id) ? 'checked' : '';
+        return `
+          <label class="manage-item">
+            <input type="checkbox" data-id="${s.id}" ${checked} style="margin-top:3px;" />
+            <div>
+              <div style="font-weight:700;font-size:13px;">${s.title}</div>
+              <div style="font-size:11px;color:var(--text-muted);">${s.creator} (${s.years})</div>
+              <div style="margin-top:4px;">${getStatusBadge(s)}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      list.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          if (e.target.checked) state.disabledIds.delete(e.target.dataset.id);
+          else state.disabledIds.add(e.target.dataset.id);
+          saveState();
+        });
+      });
+    }
+
+    // =========================================================================
+    // BOOTSTRAP EVENT LISTENERS
+    // =========================================================================
+    function init() {
+      loadState();
+      applyTheme();
+      document.getElementById('hideUnavailableToggle').checked = state.hideUnavailable;
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme();
+        saveState();
+      });
+
+      document.getElementById('refreshWireBtn').addEventListener('click', () => {
+        fetchCache.clear();
+        renderEdition(true);
+      });
+
+      document.getElementById('tabDailyBtn').addEventListener('click', () => {
+        state.activeSection = 'daily';
+        saveState();
+        renderEdition();
+      });
+
+      document.getElementById('tabLegacyBtn').addEventListener('click', () => {
+        state.activeSection = 'legacy';
+        saveState();
+        renderEdition();
+      });
+
+      document.getElementById('tabAllBtn').addEventListener('click', () => {
+        state.activeSection = 'all';
+        saveState();
+        renderEdition();
+      });
+
+      document.getElementById('hideUnavailableToggle').addEventListener('change', (e) => {
+        state.hideUnavailable = e.target.checked;
+        saveState();
+        getFilteredStrips().forEach(s => {
+          const res = state.results.get(s.id);
+          if (res) paintCardResult(s, res);
+        });
+      });
+
+      document.getElementById('datePicker').addEventListener('change', (e) => {
+        if (e.target.value) {
+          state.selectedDate = e.target.value;
+          renderEdition();
+        }
+      });
+
+      document.getElementById('prevDayBtn').addEventListener('click', () => {
+        state.selectedDate = shiftISODate(state.selectedDate, -1);
+        renderEdition();
+      });
+
+      document.getElementById('nextDayBtn').addEventListener('click', () => {
+        state.selectedDate = shiftISODate(state.selectedDate, 1);
+        renderEdition();
+      });
+
+      document.getElementById('todayBtn').addEventListener('click', () => {
+        state.selectedDate = TODAY_ISO;
+        renderEdition();
+      });
+
+      document.getElementById('randomDateBtn').addEventListener('click', () => {
+        const start = Date.UTC(1985, 0, 1);
+        const end = parseISODate(TODAY_ISO).getTime();
+        state.selectedDate = formatISODate(new Date(start + Math.floor(Math.random() * (end - start))));
+        renderEdition();
+      });
+
+      document.getElementById('quickSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderEdition();
+      });
+
+      document.querySelectorAll('.col-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.columns = btn.dataset.cols;
+          saveState();
+          applyGridColumns();
+        });
+      });
+
+      // Lightbox controls
+      document.getElementById('closeReaderBtn').addEventListener('click', closeModal);
+      document.getElementById('readerModal').addEventListener('click', (e) => {
+        if (e.target.id === 'readerModal') closeModal();
+      });
+
+      document.getElementById('modalRetryBtn').addEventListener('click', async () => {
+        const strips = getFilteredStrips();
+        const strip = strips[state.modalIndex];
+        if (!strip) return;
+        document.getElementById('modalContent').innerHTML = `<div class="skeleton" style="width:520px;max-width:100%;">Retrying ${strip.title}...</div>`;
+        const res = await fetchComicStrip(strip, state.selectedDate, true);
+        state.results.set(strip.id, res);
+        paintCardResult(strip, res);
+        openModal(state.modalIndex);
+      });
+
+      document.getElementById('modalPrevStripBtn').addEventListener('click', () => {
+        const strips = getFilteredStrips();
+        if (!strips.length) return;
+        openModal((state.modalIndex - 1 + strips.length) % strips.length);
+      });
+
+      document.getElementById('modalNextStripBtn').addEventListener('click', () => {
+        const strips = getFilteredStrips();
+        if (!strips.length) return;
+        openModal((state.modalIndex + 1) % strips.length);
+      });
+
+      document.getElementById('modalPrevDayBtn').addEventListener('click', async () => {
+        const idx = state.modalIndex;
+        state.selectedDate = shiftISODate(state.selectedDate, -1);
+        await renderEdition();
+        if (idx >= 0) openModal(idx);
+      });
+
+      document.getElementById('modalNextDayBtn').addEventListener('click', async () => {
+        const idx = state.modalIndex;
+        state.selectedDate = shiftISODate(state.selectedDate, 1);
+        await renderEdition();
+        if (idx >= 0) openModal(idx);
+      });
+
+      // Lineup Manager controls
+      document.getElementById('openManageBtn').addEventListener('click', () => {
+        renderManageList();
+        document.getElementById('manageModal').classList.add('open');
+      });
+
+      document.getElementById('closeManageBtn').addEventListener('click', () => {
+        document.getElementById('manageModal').classList.remove('open');
+        renderEdition();
+      });
+
+      document.getElementById('manageSearchInput').addEventListener('input', renderManageList);
+      document.getElementById('manageCategorySelect').addEventListener('change', renderManageList);
+
+      document.getElementById('selectAllBtn').addEventListener('click', () => {
+        state.disabledIds.clear();
+        saveState();
+        renderManageList();
+      });
+
+      document.getElementById('deselectAllBtn').addEventListener('click', () => {
+        getAllStrips().forEach(s => state.disabledIds.add(s.id));
+        saveState();
+        renderManageList();
+      });
+
+      document.getElementById('addCustomForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const titleEl = document.getElementById('customTitleInput');
+        const slugEl = document.getElementById('customSlugInput');
+        const title = titleEl.value.trim();
+        const raw = slugEl.value.trim();
+        if (!title || !raw) return;
+
+        const isUrl = /^https?:\/\//i.test(raw);
+        const slug = raw.toLowerCase().replace(/[^a-z0-9-]/g, '');
+        state.customStrips.push({
+          id: 'custom-' + Date.now(),
+          title,
+          creator: 'Custom Feed',
+          years: 'Custom Lineup',
+          startYear: 1990,
+          endYear: null,
+          status: 'active',
+          source: 'gocomics',
+          slug: slug || 'garfield',
+          customUrl: isUrl ? raw : null,
+          rssUrl: !isUrl && slug ? `https://www.comicsrss.com/rss/${slug}.rss` : ''
+        });
+        saveState();
+        titleEl.value = '';
+        slugEl.value = '';
+        renderManageList();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeModal();
+          document.getElementById('manageModal').classList.remove('open');
+        } else if (document.getElementById('readerModal').classList.contains('open')) {
+          if (e.key === 'ArrowLeft') document.getElementById('modalPrevStripBtn').click();
+          if (e.key === 'ArrowRight') document.getElementById('modalNextStripBtn').click();
+        }
+      });
+
+      renderEdition();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>

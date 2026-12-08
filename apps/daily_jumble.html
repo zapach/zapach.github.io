@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE DAILY JUMBLE — Newspaper Word &amp; Joke Puzzle Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #f4f1ea;
+      --paper-card: #faf8f2;
+      --paper-elevated: #ede8dc;
+      --ink-primary: #181816;
+      --ink-secondary: #4a473f;
+      --ink-muted: #757063;
+      --border-ink: #181816;
+      --accent-red: #b91c1c;
+      --accent-gold: #b45309;
+      --accent-green: #15803d;
+      --circle-highlight: #fef08a;
+      --tile-bg: #ffffff;
+      --tile-shadow: #181816;
+    }
+
+    html.dark {
+      --paper-bg: #141413;
+      --paper-card: #1d1c1a;
+      --paper-elevated: #272522;
+      --ink-primary: #f2efe9;
+      --ink-secondary: #c7c2b6;
+      --ink-muted: #8c877c;
+      --border-ink: #d6d1c4;
+      --accent-red: #f87171;
+      --accent-gold: #fbbf24;
+      --accent-green: #4ade80;
+      --circle-highlight: #423815;
+      --tile-bg: #292724;
+      --tile-shadow: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-primary);
+      font-family: Georgia, 'Times New Roman', serif;
+      background-image: radial-gradient(rgba(120, 113, 108, 0.14) 1px, transparent 0);
+      background-size: 18px 18px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-masthead {
+      font-family: 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif;
+    }
+
+    .font-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-typewriter {
+      font-family: 'Courier Prime', 'Courier New', monospace;
+    }
+
+    .broadsheet-frame {
+      background-color: var(--paper-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .double-rule-top {
+      border-top: 4px double var(--border-ink);
+    }
+
+    .double-rule-bottom {
+      border-bottom: 4px double var(--border-ink);
+    }
+
+    .double-rule-y {
+      border-top: 4px double var(--border-ink);
+      border-bottom: 4px double var(--border-ink);
+    }
+
+    /* Halftone comic panel pattern */
+    .halftone-panel {
+      background-color: var(--paper-elevated);
+      background-image: radial-gradient(var(--ink-muted) 0.75px, transparent 0.75px);
+      background-size: 8px 8px;
+      border: 2px solid var(--border-ink);
+    }
+
+    /* Scrambled Letter Tile */
+    .letter-tile {
+      background-color: var(--tile-bg);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: 2px 2px 0px var(--tile-shadow);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      user-select: none;
+      transition: transform 0.1s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .letter-tile:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      background-color: var(--circle-highlight);
+    }
+
+    .letter-tile:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 0px 0px 0px var(--tile-shadow);
+    }
+
+    .letter-tile.used {
+      opacity: 0.35;
+      transform: translate(1px, 1px);
+      box-shadow: none;
+      text-decoration: line-through;
+    }
+
+    /* Answer Input Slots (Square vs Circled) */
+    .slot-input {
+      background-color: var(--tile-bg);
+      color: var(--ink-primary);
+      border: 2px solid var(--border-ink);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      caret-color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .slot-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--accent-gold);
+      transform: scale(1.05);
+    }
+
+    .slot-input.circled {
+      border-radius: 9999px !important;
+      border-width: 2.5px;
+      background-color: var(--circle-highlight);
+      box-shadow: inset 0 0 0 1.5px var(--border-ink);
+    }
+
+    .slot-input.square {
+      border-radius: 4px;
+    }
+
+    .slot-input.solved {
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .slot-input.solved.circled {
+      background-color: rgba(21, 128, 61, 0.15);
+      box-shadow: inset 0 0 0 1.5px var(--accent-green);
+    }
+
+    /* Newsprint Buttons */
+    .press-btn {
+      background-color: var(--paper-elevated);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: 2px 2px 0px var(--tile-shadow);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      transition: all 0.1s ease;
+    }
+
+    .press-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      background-color: var(--circle-highlight);
+    }
+
+    .press-btn:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+
+    .press-btn-primary {
+      background-color: var(--ink-primary);
+      color: var(--paper-card);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: 2px 2px 0px var(--accent-gold);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      transition: all 0.1s ease;
+    }
+
+    .press-btn-primary:hover:not(:disabled) {
+      opacity: 0.92;
+      transform: translate(-1px, -1px);
+    }
+
+    .press-btn-primary:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+
+    .press-btn.active-tab {
+      background-color: var(--ink-primary);
+      color: var(--paper-card);
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-2 sm:px-6 lg:px-8">
+
+  <!-- Main Broadsheet Container -->
+  <div class="max-w-5xl mx-auto broadsheet-frame rounded-sm p-4 sm:p-8">
+
+    <!-- Top Edition Banner & Built By Gemini Header -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 text-xs font-typewriter uppercase tracking-wider" style="color: var(--ink-secondary);">
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 border border-current rounded-sm font-bold">Built By Gemini</span>
+        <span class="hidden sm:inline">|</span>
+        <span id="editionDate" class="hidden sm:inline">Late City Edition</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <!-- Audio Toggle -->
+        <button id="soundToggleBtn" class="press-btn px-2.5 py-1 rounded-sm text-xs flex items-center gap-1.5" title="Toggle Typewriter Audio">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Sound: ON</span>
+        </button>
+        <!-- Dark Mode Toggle -->
+        <button id="themeToggleBtn" class="press-btn px-2.5 py-1 rounded-sm text-xs flex items-center gap-1.5" title="Toggle Midnight Newsprint Theme">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark Ink</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Newspaper Masthead -->
+    <header class="text-center py-3 double-rule-y my-1">
+      <div class="text-[11px] sm:text-xs font-typewriter uppercase tracking-[0.25em] mb-1" style="color: var(--ink-muted);">
+        That Scrambled Word &amp; Comic Punchline Game
+      </div>
+      <h1 class="font-masthead text-4xl sm:text-6xl md:text-7xl tracking-tight leading-none my-1">
+        The Daily Jumble
+      </h1>
+      <p class="font-headline italic text-xs sm:text-sm mt-1.5" style="color: var(--ink-secondary);">
+        “Unscramble the four clue words, collect the circled letters, and solve the press-wire joke!”
+      </p>
+    </header>
+
+    <!-- Sub-Header Strip: Live Joke Source Status, Stats & Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-3 py-2.5 border-b border-current text-xs font-typewriter">
+      <!-- Joke API Status Badge -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="apiStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-current font-bold">
+          <span id="apiStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="apiStatusText">Connecting to Joke Wire...</span>
+        </span>
+        <span id="wordPoolBadge" class="px-2 py-1 rounded-sm border border-current opacity-85">
+          Dictionary: 840+ Words
+        </span>
+      </div>
+
+      <!-- Player Stats -->
+      <div class="flex items-center gap-4 font-bold">
+        <div>SOLVED: <span id="statSolved" class="text-sm underline">0</span></div>
+        <div>STREAK: <span id="statStreak" class="text-sm underline">0</span> 🔥</div>
+      </div>
+    </div>
+
+    <!-- Control Bar: Difficulty Selector + Joke Topic + New Puzzle -->
+    <section class="py-4 border-b-2 border-current">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+        
+        <!-- Difficulty Selector (4 to 7 Letters + Mixed) -->
+        <div class="lg:col-span-6">
+          <label class="block text-xs font-typewriter font-bold uppercase tracking-wider mb-1.5" style="color: var(--ink-secondary);">
+            1. Select Clue Word Length (Difficulty):
+          </label>
+          <div class="grid grid-cols-5 gap-1.5" id="difficultyGroup">
+            <button data-diff="4" class="diff-btn press-btn py-2 px-1 rounded-sm text-xs text-center">
+              <div class="font-bold">4-LET</div>
+              <div class="text-[10px] opacity-75">Easy</div>
+            </button>
+            <button data-diff="5" class="diff-btn press-btn active-tab py-2 px-1 rounded-sm text-xs text-center">
+              <div class="font-bold">5-LET</div>
+              <div class="text-[10px] opacity-75">Standard</div>
+            </button>
+            <button data-diff="6" class="diff-btn press-btn py-2 px-1 rounded-sm text-xs text-center">
+              <div class="font-bold">6-LET</div>
+              <div class="text-[10px] opacity-75">Hard</div>
+            </button>
+            <button data-diff="7" class="diff-btn press-btn py-2 px-1 rounded-sm text-xs text-center">
+              <div class="font-bold">7-LET</div>
+              <div class="text-[10px] opacity-75">Master</div>
+            </button>
+            <button data-diff="mixed" class="diff-btn press-btn py-2 px-1 rounded-sm text-xs text-center">
+              <div class="font-bold">MIXED</div>
+              <div class="text-[10px] opacity-75">4–7 Let</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Joke Category / Topic Selector -->
+        <div class="lg:col-span-3">
+          <label for="topicSelect" class="block text-xs font-typewriter font-bold uppercase tracking-wider mb-1.5" style="color: var(--ink-secondary);">
+            2. Online Joke Wire:
+          </label>
+          <select id="topicSelect" class="w-full py-2 px-2.5 rounded-sm text-xs font-typewriter font-bold border-2 border-current" style="background-color: var(--tile-bg); color: var(--ink-primary);">
+            <option value="any">All Topics (Mixed)</option>
+            <option value="general">General Humor</option>
+            <option value="dad">Classic Dad Jokes</option>
+            <option value="programming">Tech &amp; Programming</option>
+            <option value="knock-knock">Knock-Knock &amp; Puns</option>
+          </select>
+        </div>
+
+        <!-- Fetch / Generate New Puzzle Button -->
+        <div class="lg:col-span-3">
+          <button id="newPuzzleBtn" class="w-full press-btn-primary py-2.5 px-3 rounded-sm text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+            <span>📰</span>
+            <span>New Puzzle / Fetch</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Notification / Status Banner (Replaces alert) -->
+    <div id="messageBanner" class="hidden mt-4 p-3 rounded-sm border-2 border-current font-typewriter text-xs sm:text-sm flex items-center justify-between gap-2" style="background-color: var(--circle-highlight);">
+      <span id="messageText" class="font-bold"></span>
+      <button id="closeMessageBtn" class="px-2 py-0.5 border border-current rounded-sm text-xs font-bold">✕</button>
+    </div>
+
+    <!-- Main Broadsheet 2-Column Layout -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-5">
+
+      <!-- LEFT COLUMN (7 cols): 4 Scrambled Clue Words -->
+      <section class="lg:col-span-7 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b-2 border-current pb-1.5 mb-3">
+            <h2 class="font-headline font-bold text-lg sm:text-xl uppercase tracking-tight">
+              Part I: Unscramble the Jumbles
+            </h2>
+            <span class="text-xs font-typewriter" style="color: var(--ink-muted);">
+              <span id="wordsSolvedCount">0</span>/4 Solved
+            </span>
+          </div>
+
+          <p class="text-xs mb-4 leading-relaxed" style="color: var(--ink-secondary);">
+            Type directly into the boxes or tap the scrambled tiles. Letters inside the <strong>circles (◯)</strong> will drop down to form the joke's punchline!
+          </p>
+
+          <!-- 4 Clue Word Rows Container -->
+          <div id="clueWordsContainer" class="space-y-3.5">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+
+        <!-- Clue Helpers Bar -->
+        <div class="mt-5 pt-3 border-t border-current flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button id="hintBtn" class="press-btn px-3 py-1.5 rounded-sm text-xs flex items-center gap-1.5">
+              <span>💡</span>
+              <span>Hint (Reveal 1 Letter)</span>
+            </button>
+            <button id="clearInputsBtn" class="press-btn px-3 py-1.5 rounded-sm text-xs">
+              Clear Unsolved
+            </button>
+          </div>
+          <button id="revealAllBtn" class="press-btn px-3 py-1.5 rounded-sm text-xs" style="color: var(--accent-red);">
+            Reveal Solution
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (5 cols): Newspaper Cartoon Panel & Final Punchline -->
+      <section class="lg:col-span-5 flex flex-col">
+        <div class="flex items-center justify-between border-b-2 border-current pb-1.5 mb-3">
+          <h2 class="font-headline font-bold text-lg sm:text-xl uppercase tracking-tight">
+            Part II: The Funny Papers
+          </h2>
+          <span id="jokeCategoryTag" class="text-[11px] font-typewriter uppercase px-2 py-0.5 border border-current rounded-sm">
+            SUNDAY COMICS
+          </span>
+        </div>
+
+        <!-- Halftone Comic Illustration Box -->
+        <div class="halftone-panel p-4 rounded-sm mb-4 flex flex-col justify-between relative">
+          <!-- Decorative Newspaper Comic Illustration SVG -->
+          <div class="flex items-start gap-3 mb-3">
+            <div class="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-sm border-2 border-current flex items-center justify-center overflow-hidden" style="background-color: var(--paper-card);">
+              <!-- Vintage Editorial Cartoonist SVG -->
+              <svg viewBox="0 0 100 100" class="w-full h-full" fill="none" stroke="currentColor" stroke-width="2.5">
+                <!-- Speech / Thought lines -->
+                <path d="M18 22 L26 28 M82 22 L74 28 M50 10 L50 19" stroke-linecap="round"/>
+                <!-- Press Hat -->
+                <path d="M26 42 C26 28, 74 28, 74 42 Z" fill="var(--circle-highlight)"/>
+                <path d="M20 42 L80 42" stroke-width="3"/>
+                <rect x="40" y="31" width="20" height="8" rx="1" fill="var(--paper-card)" stroke-width="1.5"/>
+                <text x="50" y="37" font-size="6" font-family="monospace" font-weight="bold" text-anchor="middle" fill="currentColor" stroke="none">PRESS</text>
+                <!-- Face -->
+                <circle cx="50" cy="58" r="18" fill="var(--paper-card)"/>
+                <!-- Glasses & Eyes -->
+                <circle cx="43" cy="55" r="4.5"/>
+                <circle cx="57" cy="55" r="4.5"/>
+                <line x1="47.5" y1="55" x2="52.5" y2="55"/>
+                <circle cx="43" cy="55" r="1.2" fill="currentColor"/>
+                <circle cx="57" cy="55" r="1.2" fill="currentColor"/>
+                <!-- Grin -->
+                <path d="M42 65 Q50 72 58 65" stroke-linecap="round"/>
+                <!-- Bowtie & Collar -->
+                <path d="M32 88 C35 78, 65 78, 68 88" fill="var(--paper-elevated)"/>
+                <polygon points="50,79 42,75 42,83" fill="currentColor"/>
+                <polygon points="50,79 58,75 58,83" fill="currentColor"/>
+              </svg>
+            </div>
+
+            <!-- Joke Setup Speech Bubble -->
+            <div class="flex-1 p-3 rounded-sm border-2 border-current relative shadow-sm" style="background-color: var(--paper-card);">
+              <div class="text-[10px] font-typewriter uppercase tracking-wider mb-1 font-bold" style="color: var(--ink-muted);">
+                THE SETUP:
+              </div>
+              <p id="jokeSetupText" class="font-headline font-bold text-sm sm:text-base leading-snug">
+                Loading today's comic setup from the wire...
+              </p>
+            </div>
+          </div>
+
+          <div class="text-right text-[10px] font-typewriter italic" style="color: var(--ink-muted);">
+            — Syndicated Jumble Press Features
+          </div>
+        </div>
+
+        <!-- Circled Letters Tray -->
+        <div class="p-3 rounded-sm border-2 border-current mb-4" style="background-color: var(--paper-elevated);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-typewriter font-bold uppercase tracking-wider">
+              Circled Letters Pool (<span id="circledUnlockedCount">0</span>/<span id="circledTotalCount">0</span>):
+            </span>
+            <button id="shuffleCircledBtn" class="press-btn px-2 py-0.5 rounded-sm text-[11px]" title="Shuffle unlocked circled letters">
+              🔀 Shuffle Pool
+            </button>
+          </div>
+          <div id="circledPoolContainer" class="flex flex-wrap gap-1.5 min-h-[38px] items-center">
+            <!-- Circled tiles populate here -->
+          </div>
+        </div>
+
+        <!-- Final Punchline Answer Box -->
+        <div class="p-4 rounded-sm border-2 border-current flex-1 flex flex-col justify-between" style="background-color: var(--paper-card);">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-typewriter font-bold uppercase tracking-wider" style="color: var(--accent-red);">
+                FINAL PUNCHLINE ANSWER:
+              </span>
+              <button id="clearPunchlineBtn" class="text-[11px] font-typewriter underline opacity-80 hover:opacity-100">
+                Clear Punchline
+              </button>
+            </div>
+
+            <!-- Punchline Character Slots -->
+            <div id="punchlineSlotsContainer" class="flex flex-wrap items-center justify-center gap-1.5 my-3">
+              <!-- Punchline input slots populate here -->
+            </div>
+          </div>
+
+          <div class="mt-3 pt-3 border-t border-current flex items-center gap-2">
+            <button id="checkPunchlineBtn" class="w-full press-btn-primary py-2.5 px-4 rounded-sm text-xs sm:text-sm uppercase tracking-wider">
+              ✔ Check Final Punchline
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Victory Celebration Modal / Overlay Banner -->
+    <div id="victoryCard" class="hidden mt-6 p-5 rounded-sm border-4 border-double border-current text-center animate-pop" style="background-color: var(--circle-highlight);">
+      <div class="text-xs font-typewriter uppercase tracking-[0.2em] font-bold mb-1" style="color: var(--accent-green);">
+        ★ EXTRA! EXTRA! PUZZLE SOLVED! ★
+      </div>
+      <h3 class="font-headline font-black text-2xl sm:text-3xl mb-2" id="victoryJokeSetup"></h3>
+      <p class="font-typewriter font-bold text-lg sm:text-xl px-4 py-2 inline-block border-2 border-current rounded-sm mb-4" style="background-color: var(--paper-card); color: var(--accent-green);" id="victoryJokePunchline"></p>
+      <div>
+        <button id="victoryNextBtn" class="press-btn-primary px-6 py-2.5 rounded-sm text-sm uppercase tracking-wider">
+          Play Next Jumble ➔
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-3 border-t-2 border-current flex flex-wrap items-center justify-between gap-2 text-[11px] font-typewriter" style="color: var(--ink-muted);">
+      <div>THE DAILY JUMBLE SIMULATOR • BUILT BY GEMINI</div>
+      <div>POWERED BY LIVE ONLINE JOKE APIS &amp; 840-WORD CURATED LEXICON</div>
+    </footer>
+
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. CURATED 840+ WORD DICTIONARY POOL (ORGANIZED BY 4, 5, 6, AND 7 LETTERS)
+     * ============================================================================
+     * Rich, common English words chosen for clean letter distributions and zero
+     * profanity, ensuring every generated Jumble clue feels authentic.
+     */
+    const WORD_POOL = {
+      4: [
+        "ABLE","ACID","AGED","ALSO","AREA","ARMY","ATOM","AUNT","AUTO","AWAY",
+        "BABY","BACK","BAKE","BALL","BAND","BANK","BARK","BARN","BASE","BATH",
+        "BEAR","BEAT","BELL","BELT","BEND","BEST","BIKE","BIRD","BITE","BLOW",
+        "BLUE","BOAT","BODY","BOLD","BONE","BOOK","BOOT","BORN","BOSS","BOWL",
+        "CAFE","CAGE","CAKE","CALL","CALM","CAMP","CARD","CARE","CART","CASE",
+        "CASH","CAST","CAVE","CHEF","CHIN","CHIP","CITY","CLAP","CLAY","CLIP",
+        "CLUB","COAT","CODE","COIN","COLD","COMB","COME","COOK","COOL","COPY",
+        "CORD","CORN","COST","COZY","CRAB","CREW","CROP","CROW","CUBE","CURE",
+        "DARK","DASH","DATA","DATE","DAWN","DEAL","DEAR","DECK","DEEP","DEER",
+        "DESK","DIAL","DICE","DIME","DINE","DIRT","DISH","DOCK","DOLL","DOME",
+        "DOOR","DOVE","DOWN","DRAW","DROP","DRUM","DUCK","DUST","DUTY","EACH",
+        "EARN","EAST","EASY","ECHO","EDGE","EVEN","EVER","EXIT","FACE","FACT",
+        "FAIR","FALL","FAME","FARM","FAST","FEAR","FEED","FEEL","FEET","FILE",
+        "FILL","FILM","FIND","FINE","FIRE","FIRM","FISH","FLAG","FLAT","FLIP",
+        "FLOW","FOAM","FOLD","FOLK","FOOD","FOOT","FORD","FORK","FORM","FORT",
+        "FOUR","FREE","FROG","FROM","FUEL","FULL","FUND","GAIN","GAME","GATE",
+        "GIFT","GIRL","GIVE","GLAD","GLOW","GLUE","GOAL","GOAT","GOLD","GOLF",
+        "GOOD","GRAB","GRAY","GREW","GRID","GRIN","GRIP","GROW","HALF","HALL",
+        "HAND","HANG","HARD","HARM","HATE","HAVE","HEAD","HEAR","HEAT","HEEL",
+        "HELP","HERO","HIDE","HIGH","HIKE","HILL","HINT","HOLD","HOLE","HOME",
+        "HOPE","HORN","HOSE","HOST","HOUR","HUGE","HUNT","IDEA","INCH","INTO",
+        "IRON","ITEM","JAZZ","JOIN","JOKE","JUMP","JUNE","JURY","JUST","KEEN",
+        "KEEP","KICK","KIND","KING","KITE","KNEE","KNEW","KNOT","KNOW","LACE",
+        "LAKE","LAMB","LAMP","LAND","LANE","LAST","LATE","LAWN","LEAD","LEAF",
+        "LEAN","LEFT","LEND","LENS","LIFT","LIKE","LIME","LINE","LINK","LION",
+        "LIST","LIVE","LOAD","LOAF","LOCK","LONG","LOOK","LOOP","LOUD","LOVE",
+        "LUCK","MADE","MAIL","MAIN","MAKE","MALL","MANY","MARK","MASK","MATH",
+        "MEAL","MEAN","MEAT","MELT","MENU","MILE","MILK","MIND","MINE","MINT",
+        "MISS","MODE","MOON","MORE","MOST","MOVE","MUCH","NAME","NAVY","NEAT",
+        "NECK","NEED","NEST","NEWS","NEXT","NICE","NINE","NODE","NOON","NOSE",
+        "NOTE","OPEN","OVEN","OVER","PACE","PACK","PAGE","PAIN","PAIR","PALE",
+        "PALM","PARK","PART","PASS","PAST","PATH","PEAK","PEAR","PICK","PILE",
+        "PINE","PINK","PIPE","PLAN","PLAY","PLOT","PLUG","POEM","POET","POND",
+        "POOL","PORT","POST","POUR","PRAY","PURE","PUSH","QUIZ","RACE","RAIN",
+        "RAKE","RANG","RANK","RARE","RATE","READ","REAL","RENT","REST","RICE",
+        "RICH","RIDE","RING","RISE","ROAD","ROAR","ROCK","ROLE","ROLL","ROOF",
+        "ROOM","ROOT","ROPE","ROSE","RULE","RUSH","SAFE","SAIL","SALE","SALT",
+        "SAME","SAND","SAVE","SEAL","SEAT","SEED","SEEK","SEEM","SELF","SEND",
+        "SHIP","SHOE","SHOP","SHOW","SIDE","SIGN","SILK","SING","SINK","SITE",
+        "SIZE","SKIN","SKIP","SLIP","SLOW","SNOW","SOAP","SOCK","SOFT","SOIL",
+        "SONG","SOON","SORT","SOUP","SPIN","SPOT","STAR","STAY","STEP","STOP",
+        "SUIT","SURE","SWIM","TAIL","TAKE","TALE","TALK","TALL","TANK","TAPE",
+        "TASK","TEAM","TEAR","TELL","TENT","TERM","TEST","TEXT","THAN","THAT",
+        "THEM","THEN","THEY","THIN","THIS","TIDE","TILE","TIME","TINY","TIRE",
+        "TOAD","TONE","TOOL","TOUR","TOWN","TREE","TRIP","TRUE","TUNE","TURN",
+        "TWIN","TYPE","UNIT","UPON","USED","USER","VAST","VERY","VIEW","VOTE",
+        "WAIT","WAKE","WALK","WALL","WARM","WASH","WAVE","WEAR","WEEK","WELL",
+        "WEST","WHAT","WHEN","WIDE","WILD","WILL","WIND","WINE","WING","WIRE",
+        "WISE","WISH","WOOD","WORD","WORK","YARD","YEAR","ZERO","ZONE","ZOOM"
+      ],
+      5: [
+        "ABOUT","ABOVE","ACTOR","ACUTE","ADMIT","ADOPT","ADULT","AFTER","AGAIN","AGENT",
+        "AGREE","AHEAD","ALARM","ALBUM","ALERT","ALIEN","ALIGN","ALIVE","ALLOW","ALONE",
+        "ALONG","ALTER","ANGEL","ANGER","ANGLE","APPLE","APPLY","ARENA","ARGUE","ARISE",
+        "ARRAY","ASIDE","ASSET","AUDIO","AUDIT","AVOID","AWARD","AWARE","BADGE","BAKER",
+        "BASIC","BEACH","BEARD","BEAST","BEGIN","BEING","BENCH","BIRTH","BLACK","BLADE",
+        "BLAME","BLANK","BLAST","BLEND","BLESS","BLIND","BLOCK","BLOOD","BOARD","BOOST",
+        "BOUND","BRAIN","BRAND","BRAVE","BREAD","BREAK","BRICK","BRIDE","BRIEF","BRING",
+        "BROAD","BROWN","BRUSH","BUILD","BUNCH","CABIN","CABLE","CAMEL","CANDY","CARRY",
+        "CATCH","CAUSE","CHAIN","CHAIR","CHALK","CHARM","CHART","CHASE","CHEAP","CHECK",
+        "CHEEK","CHESS","CHEST","CHIEF","CHILD","CHILL","CHINA","CHOIR","CHUNK","CIVIL",
+        "CLAIM","CLASS","CLEAN","CLEAR","CLERK","CLICK","CLIFF","CLIMB","CLOCK","CLOSE",
+        "CLOTH","CLOUD","CLOWN","COACH","COAST","COLOR","COMIC","CORAL","COUCH","COUGH",
+        "COUNT","COURT","COVER","CRACK","CRAFT","CRANE","CRASH","CRAZY","CREAM","CREEK",
+        "CRISP","CROSS","CROWD","CROWN","CRUSH","CURVE","CYCLE","DAILY","DANCE","DEALT",
+        "DELAY","DEPTH","DIARY","DINER","DOUBT","DOZEN","DRAFT","DRAIN","DRAMA","DREAM",
+        "DRESS","DRIFT","DRINK","DRIVE","EAGER","EARLY","EARTH","EIGHT","ELBOW","ELDER",
+        "EMPTY","ENJOY","ENTER","ENTRY","EQUAL","ERROR","EVENT","EVERY","EXACT","EXTRA",
+        "FAITH","FALSE","FANCY","FAULT","FEAST","FENCE","FERRY","FEVER","FIELD","FIFTH",
+        "FIFTY","FINAL","FIRST","FLAME","FLASH","FLEET","FLESH","FLOAT","FLOCK","FLOOD",
+        "FLOOR","FLOUR","FLUID","FOCUS","FORCE","FORTH","FOUND","FRAME","FRESH","FRONT",
+        "FROST","FRUIT","FUNNY","GHOST","GIANT","GLASS","GLOBE","GLOVE","GRACE","GRADE",
+        "GRAIN","GRAND","GRANT","GRAPE","GRAPH","GRASS","GREAT","GREEN","GREET","GROUP",
+        "GUARD","GUESS","GUEST","GUIDE","HABIT","HAPPY","HEART","HEAVY","HOBBY","HONEY",
+        "HORSE","HOTEL","HOUSE","HUMAN","HUMOR","IDEAL","IMAGE","INDEX","INNER","INPUT",
+        "ISSUE","JELLY","JEWEL","JOINT","JUDGE","JUICE","KNIFE","KNOCK","LABEL","LABOR",
+        "LARGE","LASER","LATER","LAUGH","LAYER","LEARN","LEAST","LEMON","LEVEL","LIGHT",
+        "LIMIT","LOCAL","LOGIC","LOOSE","LUCKY","LUNCH","MAGIC","MAJOR","MAKER","MARCH",
+        "MATCH","MAYOR","MEDAL","METAL","METER","MIGHT","MINOR","MODEL","MONEY","MONTH",
+        "MORAL","MOTOR","MOUNT","MOUSE","MOUTH","MOVIE","MUSIC","NERVE","NEVER","NIGHT",
+        "NOISE","NORTH","NOVEL","NURSE","OCEAN","OFFER","OFTEN","OLIVE","ONION","OPERA",
+        "ORBIT","ORDER","OTHER","OUGHT","OUTER","OWNER","PAINT","PANEL","PAPER","PARTY",
+        "PASTA","PATCH","PAUSE","PEACE","PEACH","PEARL","PEDAL","PHONE","PHOTO","PIANO",
+        "PIECE","PILOT","PITCH","PIZZA","PLACE","PLAIN","PLANE","PLANT","PLATE","POINT",
+        "POUND","POWER","PRESS","PRICE","PRIDE","PRIME","PRINT","PRIZE","PROOF","PROUD",
+        "QUEEN","QUICK","QUIET","QUILT","RADIO","RAISE","RANCH","RANGE","RAPID","REACH",
+        "READY","REALM","RELAX","REPLY","RIDER","RIDGE","RIGHT","RIVER","ROAST","ROBOT",
+        "ROCKY","ROUND","ROUTE","ROYAL","RULER","SALAD","SAUCE","SCALE","SCARE","SCENE",
+        "SCOPE","SCORE","SCOUT","SENSE","SERVE","SEVEN","SHADE","SHAKE","SHAPE","SHARE",
+        "SHARK","SHARP","SHEEP","SHEET","SHELF","SHELL","SHIFT","SHINE","SHIRT","SHOCK",
+        "SHORE","SHORT","SHOUT","SIGHT","SILLY","SINCE","SKILL","SLEEP","SLICE","SLIDE",
+        "SMALL","SMART","SMILE","SMOKE","SNAKE","SOLID","SOLVE","SOUND","SOUTH","SPACE",
+        "SPARE","SPARK","SPEAK","SPEED","SPELL","SPEND","SPICE","SPOON","SPORT","STAGE",
+        "STAMP","STAND","START","STATE","STEAM","STEEL","STEEP","STICK","STILL","STONE",
+        "STORE","STORM","STORY","STOVE","STUDY","STYLE","SUGAR","SUNNY","SUPER","SWEET",
+        "SWING","TABLE","TASTE","TEACH","THANK","THEME","THERE","THICK","THING","THINK",
+        "THIRD","THREE","THROW","TIGER","TIGHT","TITLE","TODAY","TOPIC","TOTAL","TOUCH",
+        "TOUGH","TOWER","TRACE","TRACK","TRADE","TRAIL","TRAIN","TREAT","TREND","TRIAL",
+        "TRICK","TRUCK","TRULY","TRUST","TRUTH","TWICE","UNCLE","UNDER","UNION","UNTIL",
+        "UPPER","URBAN","USUAL","VALID","VALUE","VIDEO","VISIT","VOICE","WAGON","WATCH",
+        "WATER","WHEEL","WHERE","WHICH","WHILE","WHITE","WHOLE","WHOSE","WOMAN","WORLD",
+        "WORRY","WORTH","WOULD","WRITE","WRONG","YACHT","YIELD","YOUNG","YOUTH","ZEBRA"
+      ],
+      6: [
+        "ABSORB","ACCENT","ACCEPT","ACCESS","ACROSS","ACTION","ACTIVE","ACTUAL","ADVICE","AFFORD",
+        "AGENCY","AGENDA","ALMOST","ALWAYS","AMOUNT","ANCHOR","ANIMAL","ANNUAL","ANSWER","ANYONE",
+        "APPEAL","APPEAR","AROUND","ARRIVE","ARTIST","ASPECT","ASSIST","ASSUME","ATTACH","AUTHOR",
+        "AUTUMN","AVENUE","BACKED","BAKERY","BALLOT","BANANA","BANKER","BARREL","BASKET","BATTLE",
+        "BEAUTY","BECOME","BEFORE","BEHALF","BEHIND","BELIEF","BELONG","BESIDE","BETTER","BEYOND",
+        "BISHOP","BORDER","BOTTLE","BOTTOM","BRANCH","BREATH","BRIDGE","BRIGHT","BROKEN","BRONZE",
+        "BUBBLE","BUCKET","BUDGET","BUFFER","BUNDLE","BUTTER","BUTTON","CAMERA","CAMPUS","CANCEL",
+        "CANDLE","CANYON","CARBON","CAREER","CARPET","CASTLE","CASUAL","CENTER","CHANCE","CHANGE",
+        "CHARGE","CHEESE","CHERRY","CHOICE","CHOOSE","CHORUS","CHURCH","CIRCLE","CLIENT","CLOSER",
+        "COFFEE","COLUMN","COMEDY","COMMON","COOKIE","COPPER","CORNER","COTTON","COUNTY","COUPLE",
+        "COURSE","COUSIN","CREATE","CREDIT","CRISIS","CRITIC","CUSTOM","DANGER","DEALER","DEBATE",
+        "DECADE","DECIDE","DEFEAT","DEFEND","DEFINE","DEGREE","DEMAND","DEPEND","DESERT","DESIGN",
+        "DETAIL","DEVICE","DINNER","DIRECT","DOCTOR","DOLLAR","DOMAIN","DOUBLE","DRAGON","DRAWER",
+        "DRIVER","DURING","EASILY","EDITOR","EFFECT","EFFORT","EIGHTH","EITHER","EMERGE","EMPIRE",
+        "EMPLOY","ENABLE","ENDING","ENERGY","ENGINE","ENOUGH","ENSURE","ENTIRE","ESCAPE","ESTATE",
+        "ETHICS","EVENTS","EXCEPT","EXCESS","EXPAND","EXPECT","EXPERT","EXPORT","EXTEND","FABRIC",
+        "FACTOR","FAIRLY","FAMILY","FAMOUS","FATHER","FELLOW","FIGURE","FINGER","FINISH","FLIGHT",
+        "FLOWER","FLYING","FOLLOW","FOREST","FORGET","FORMAL","FORMAT","FORMER","FOSSIL","FOSTER",
+        "FOURTH","FREEZE","FRIEND","FUTURE","GALAXY","GARAGE","GARDEN","GATHER","GENTLE","GIFTED",
+        "GINGER","GLOBAL","GOLDEN","GROUND","GROWTH","GUITAR","HANDLE","HAPPEN","HARBOR","HEALTH",
+        "HELMET","HIDDEN","HOLDER","HONEST","HORROR","HUMBLE","HUNGRY","HUNTER","IGNORE","IMPACT",
+        "IMPORT","INCOME","INDEED","INDOOR","INFORM","INSECT","INSIDE","INSIST","INTEND","INVEST",
+        "ISLAND","JACKET","JUNGLE","JUNIOR","KEEPER","KETTLE","KIDNEY","KNIGHT","LADDER","LAUNCH",
+        "LAWYER","LEADER","LEAGUE","LEGACY","LEGEND","LENGTH","LESSON","LETTER","LIGHTS","LIKELY",
+        "LIQUID","LISTEN","LITTLE","LIVELY","LIVING","LOCKED","LONELY","LOVELY","LUXURY","MAGNET",
+        "MAKEUP","MANAGE","MANNER","MARBLE","MARGIN","MARKET","MASTER","MATTER","MEADOW","MEDIUM",
+        "MEMBER","MEMORY","MENTAL","MERELY","METHOD","MIDDLE","MILLION","MINING","MINUTE","MIRROR",
+        "MOBILE","MODERN","MODEST","MOMENT","MONKEY","MOTION","MOVING","MUSEUM","MUTUAL","MYSELF",
+        "NARROW","NATION","NATIVE","NATURE","NEARBY","NEEDLE","NEPHEW","NOBODY","NORMAL","NOTICE",
+        "NUMBER","OBJECT","OBTAIN","OFFICE","ONLINE","OPTION","ORANGE","ORIGIN","OUTFIT","OUTLET",
+        "OUTPUT","OXYGEN","PACKET","PALACE","PARADE","PARENT","PARTLY","PATENT","PATROL","PENCIL",
+        "PEOPLE","PEPPER","PERIOD","PERMIT","PERSON","PHRASE","PICKLE","PICNIC","PILLOW","PLANET",
+        "PLAYER","PLEASE","PLENTY","POCKET","POETRY","POLICE","POLICY","POLISH","PORTAL","POSTER",
+        "POTATO","POWDER","PRAISE","PRAYER","PREFER","PRETTY","PRINCE","PROFIT","PROPER","PUBLIC",
+        "PURPLE","PUZZLE","RABBIT","RADIUS","RANDOM","RATHER","READER","REALLY","REASON","RECALL",
+        "RECENT","RECIPE","RECORD","REDUCE","REFORM","REFUSE","REGARD","REGION","RELIEF","REMAIN",
+        "REMARK","REMEDY","REMIND","REMOTE","REMOVE","RENTAL","REPAIR","REPEAT","REPORT","RESCUE",
+        "RESORT","RESULT","RETAIL","RETIRE","RETURN","REVEAL","REVIEW","REWARD","RHYTHM","RIBBON",
+        "ROCKET","RUBBER","RULING","RUNNER","SAFETY","SALARY","SAMPLE","SAVING","SCHOOL","SCREEN",
+        "SCRIPT","SEARCH","SEASON","SECOND","SECRET","SECTOR","SECURE","SELECT","SELLER","SENIOR",
+        "SERIES","SERVER","SETTLE","SEVERE","SHADOW","SHIELD","SHOULD","SHOWER","SIGNAL","SILENT",
+        "SILVER","SIMPLE","SINGLE","SISTER","SKETCH","SMOOTH","SOCCER","SOCIAL","SOCKET","SOURCE",
+        "SPEECH","SPIRIT","SPREAD","SPRING","SQUARE","STABLE","STATUS","STEADY","STREAM","STREET",
+        "STRESS","STRICT","STRIKE","STRING","STRONG","STUDIO","SUBMIT","SUDDEN","SUMMER","SUMMIT",
+        "SUNDAY","SUPPLY","SURELY","SURVEY","SWITCH","SYMBOL","SYSTEM","TABLET","TAILOR","TALENT",
+        "TARGET","TEMPLE","TENNIS","THANKS","THEORY","THIRTY","THOUGH","THREAD","THROAT","TICKET",
+        "TIMBER","TISSUE","TOMATO","TONGUE","TOWARD","TRAVEL","TREATY","TUNNEL","TURKEY","TWELVE",
+        "TWENTY","UNIQUE","UNITED","UNLESS","UNLIKE","UPDATE","USEFUL","VALLEY","VARIETY","VECTOR",
+        "VELVET","VENDOR","VESSEL","VICTIM","VIEWER","VILLAGE","VIOLET","VISION","VISUAL","VOLUME",
+        "WAITER","WALKER","WALLET","WALNUT","WARMTH","WEALTH","WEAPON","WEEKLY","WEIGHT","WINDOW",
+        "WINNER","WINTER","WISDOM","WONDER","WOODEN","WORKER","WRITER","YELLOW","YOGURT","ZIPPER"
+      ],
+      7: [
+        "ABILITY","ABSENCE","ACADEMY","ACCOUNT","ACHIEVE","ACQUIRE","ADDRESS","ADVANCE","ADVISOR","AIRPORT",
+        "ALCOHOL","ALGEBRA","ALREADY","AMAZING","ANCIENT","ANOTHER","ANXIETY","ANYBODY","APOLOGY","APPROVE",
+        "ARRANGE","ARRIVAL","ARTICLE","ATHLETE","ATTEMPT","ATTRACT","AUCTION","AVERAGE","AWESOME","BALANCE",
+        "BALLOON","BANKING","BARRIER","BATTERY","BEARING","BECAUSE","BEDROOM","BENEFIT","BESIDES","BETWEEN",
+        "BICYCLE","BILLION","BLANKET","BLOSSOM","BOOKING","BROTHER","BUILDER","CABINET","CALCIUM","CAPABLE",
+        "CAPITAL","CAPTAIN","CAPTURE","CAREFUL","CARRIER","CARTOON","CEILING","CENTRAL","CENTURY","CERTAIN",
+        "CHAMBER","CHANNEL","CHAPTER","CHARITY","CHICKEN","CHIMNEY","CIRCUIT","CITIZEN","CLASSIC","CLIMATE",
+        "CLOTHES","COACHES","COASTAL","COLLECT","COLLEGE","COMBINE","COMFORT","COMMAND","COMMENT","COMPACT",
+        "COMPANY","COMPARE","COMPETE","COMPLEX","CONCEPT","CONCERN","CONCERT","CONDUCT","CONFIRM","CONNECT",
+        "CONSIST","CONTACT","CONTAIN","CONTENT","CONTEST","CONTEXT","CONTROL","CONVERT","COOKING","CORRECT",
+        "COSTUME","COTTAGE","COUNCIL","COUNTER","COUNTRY","COURAGE","COVERED","CREATOR","CRICKET","CRYSTAL",
+        "CULTURE","CURIOUS","CURRENT","CURTAIN","CUSHION","CUSTOMS","DANCING","DEALING","DECIDED","DECLINE",
+        "DEFAULT","DEFENSE","DELIVER","DENSITY","DEPOSIT","DESKTOP","DESPITE","DESTROY","DEVELOP","DIAMOND",
+        "DIGITAL","DIPLOMA","DISCUSS","DISPLAY","DISTANT","DOLPHIN","DRAWING","DRIVING","DYNAMIC","EASTERN",
+        "ECONOMY","EDITION","ELDERLY","ELEMENT","EMBASSY","EMOTION","ENDLESS","ENHANCE","EVENING","EVIDENCE",
+        "EXACTLY","EXAMINE","EXAMPLE","EXCITED","EXCLUDE","EXHIBIT","EXPENSE","EXPLAIN","EXPLORE","EXPRESS",
+        "EXTREME","FACTORY","FACULTY","FAILURE","FASHION","FEATURE","FEDERAL","FEELING","FICTION","FIFTEEN",
+        "FINALLY","FINANCE","FINDING","FISHING","FITNESS","FOREIGN","FOREVER","FORMULA","FORTUNE","FORWARD",
+        "FOUNDER","FREEDOM","GALLERY","GARBAGE","GENERAL","GENETIC","GENUINE","GIRAFFE","GLASSES","GOODBYE",
+        "GRAMMAR","GRANITE","GRAPHIC","GRAVITY","GROCERY","HABITAT","HALFWAY","HALLWAY","HANDFUL","HARMONY",
+        "HARVEST","HEADING","HEALTHY","HEARING","HELPFUL","HIGHWAY","HISTORY","HOLIDAY","HORIZON","HOUSING",
+        "HUNDRED","HUNTING","HUSBAND","ICEBERG","IMAGINE","IMPROVE","INCLUDE","INITIAL","INQUIRY","INSIGHT",
+        "INSPIRE","INSTALL","INSTANT","INSTEAD","JASMINE","JEWELRY","JOURNAL","JOURNEY","JUSTICE","KITCHEN",
+        "LANDING","LANTERN","LEADING","LEARNED","LEATHER","LECTURE","LEISURE","LENDING","LIBERTY","LIBRARY",
+        "LICENSE","LIMITED","LINKING","LOBSTER","LOGICAL","LOYALTY","LUGGAGE","MACHINE","MANAGER","MANSION",
+        "MARRIED","MASSIVE","MAXIMUM","MEANING","MEASURE","MEDICAL","MEETING","MESSAGE","MINERAL","MINIMUM",
+        "MIRACLE","MISSION","MISTAKE","MIXTURE","MONITOR","MONSTER","MORNING","MOUNTAIN","MUSICAL","MYSTERY",
+        "NATURAL","NEITHER","NETWORK","NEUTRAL","NOTHING","NUCLEAR","NURSERY","OBVIOUS","OCTOBER","OFFENSE",
+        "OFFICER","OPENING","OPERATE","OPINION","ORGANIC","OUTCOME","OUTDOOR","OUTLINE","OUTSIDE","OVERALL",
+        "PACKAGE","PAINTER","PARKING","PARTIAL","PARTNER","PASSAGE","PASSION","PATIENT","PATTERN","PAYMENT",
+        "PENALTY","PENGUIN","PERCENT","PERFECT","PERFORM","PERHAPS","PICTURE","PIONEER","PLASTIC","POPULAR",
+        "PORTION","POVERTY","PREDICT","PREMIER","PREMIUM","PREPARE","PRESENT","PREVENT","PRIMARY","PRINTER",
+        "PRIVACY","PRIVATE","PROBLEM","PROCEED","PROCESS","PRODUCE","PRODUCT","PROFILE","PROGRAM","PROJECT",
+        "PROMISE","PROTECT","PROTEIN","PROTEST","PROVIDE","PUBLISH","PURPOSE","QUALIFY","QUALITY","QUARTER",
+        "QUICKLY","RAILWAY","RAINBOW","READILY","READING","REALITY","REALIZE","RECEIPT","RECEIVE","RECOVER",
+        "REFLECT","REGULAR","RELATED","RELEASE","REMAINS","REMOVAL","REPLACE","REQUEST","REQUIRE","RESERVE",
+        "RESOLVE","RESPECT","RESPOND","RESTORE","REVENUE","REVERSE","ROUTINE","RUNNING","SAILING","SATISFY",
+        "SCENERY","SCIENCE","SCRATCH","SECTION","SEGMENT","SERIOUS","SERVICE","SESSION","SETTING","SEVENTH",
+        "SEVERAL","SHELTER","SHOWING","SILENCE","SIMILAR","SINCERE","SKATING","SOCIETY","SOLDIER","SOMEHOW",
+        "SOMEONE","SPEAKER","SPECIAL","SPECIES","SPONSOR","STADIUM","STATION","STORAGE","STRANGE","STRETCH",
+        "STUDENT","SUBJECT","SUCCESS","SUGGEST","SUMMARY","SUPPORT","SUPREME","SURFACE","SURGERY","SURVIVE",
+        "SWEATER","SYMPTOM","TEACHER","THEATER","THERAPY","THOUGHT","THROUGH","THUNDER","TONIGHT","TOURISM",
+        "TRAFFIC","TRAINER","TRANSIT","TROUBLE","TYPICAL","UNIFORM","UNKNOWN","UNUSUAL","UPGRADE","UTILITY",
+        "VARIETY","VARIOUS","VEHICLE","VERSION","VETERAN","VICTORY","VILLAGE","VINTAGE","VISIBLE","VISITOR",
+        "VOLCANO","WAITING","WALKING","WARNING","WEATHER","WEBSITE","WEDDING","WEEKEND","WELCOME","WESTERN",
+        "WHETHER","WHISPER","WILLING","WINNING","WITHOUT","WITNESS","WORKING","WRITING","YOUNGER"
+      ]
+    };
+
+    /**
+     * ============================================================================
+     * 2. CURATED OFFLINE PRESS WIRE JOKE BANK (45+ JOKES WITH CLEAN PUNCHLINES)
+     * ============================================================================
+     * Every joke has a setup, a punchline whose letters (6–14 letters) fit cleanly
+     * into 4 Jumble clue words, and a category tag.
+     */
+    const OFFLINE_JOKES = [
+      { setup: "What do you call a fake noodle?", punchline: "AN IMPASTA!", category: "dad" },
+      { setup: "Why don't scientists trust atoms?", punchline: "THEY MAKE UP EVERYTHING", category: "general" },
+      { setup: "What do you call a bear with no teeth?", punchline: "A GUMMY BEAR!", category: "dad" },
+      { setup: "Why did the scarecrow win an award?", punchline: "OUTSTANDING IN HIS FIELD", category: "general" },
+      { setup: "What do you call a sleeping dinosaur?", punchline: "A DINO-SNORE!", category: "dad" },
+      { setup: "Why do programmers prefer dark mode?", punchline: "LIGHT ATTRACTS BUGS", category: "programming" },
+      { setup: "What do you call cheese that isn't yours?", punchline: "NACHO CHEESE!", category: "dad" },
+      { setup: "Why did the bicycle fall over?", punchline: "IT WAS TWO-TIRED!", category: "dad" },
+      { setup: "What do you call a fish wearing a bowtie?", punchline: "SOFIST-ICATED!", category: "general" },
+      { setup: "How do you organize a space party?", punchline: "YOU PLANET!", category: "general" },
+      { setup: "What do you call a snowman with a six-pack?", punchline: "AN ABDOMINAL SNOWMAN", category: "general" },
+      { setup: "Why couldn't the leopard play hide and seek?", punchline: "HE WAS ALWAYS SPOTTED", category: "general" },
+      { setup: "What kind of tree fits in your hand?", punchline: "A PALM TREE!", category: "dad" },
+      { setup: "Why did the coffee file a police report?", punchline: "IT GOT MUGGED!", category: "general" },
+      { setup: "What do you call a factory that makes okay products?", punchline: "A SATISFACTORY!", category: "general" },
+      { setup: "Why do bees have sticky hair?", punchline: "THEY USE HONEYCOMBS!", category: "dad" },
+      { setup: "What did the ocean say to the beach?", punchline: "NOTHING, IT WAVED!", category: "dad" },
+      { setup: "Why did the math book look so sad?", punchline: "TOO MANY PROBLEMS!", category: "general" },
+      { setup: "What do you call a belt made of watches?", punchline: "A WAIST OF TIME!", category: "dad" },
+      { setup: "How does a penguin build its house?", punchline: "IGLOOS IT TOGETHER!", category: "dad" },
+      { setup: "Why did the golfer bring two pairs of pants?", punchline: "IN CASE HE GOT A HOLE", category: "general" },
+      { setup: "What do you call a boomerang that won't come back?", punchline: "A STICK!", category: "dad" },
+      { setup: "What do you call an alligator in a vest?", punchline: "AN INVESTIGATOR!", category: "dad" },
+      { setup: "Why did the tomato turn red?", punchline: "IT SAW THE SALAD DRESSING", category: "general" },
+      { setup: "What do you call a pig that does karate?", punchline: "A PORK CHOP!", category: "dad" },
+      { setup: "Why are ghosts such bad liars?", punchline: "YOU SEE RIGHT THROUGH THEM", category: "general" },
+      { setup: "What do you call a magic dog?", punchline: "A LABRACADABRADOR!", category: "dad" },
+      { setup: "Why did the cookie go to the hospital?", punchline: "HE FELT CRUMMY!", category: "dad" },
+      { setup: "What do you call a dinosaur that crashes his car?", punchline: "TYRANNOSAURUS WRECKS!", category: "general" },
+      { setup: "Why do Java developers wear glasses?", punchline: "THEY DON'T C SHARP!", category: "programming" },
+      { setup: "What is a computer's favorite snack?", punchline: "MICROCHIPS!", category: "programming" },
+      { setup: "How many programmers does it take to change a light bulb?", punchline: "HARDWARE PROBLEM!", category: "programming" },
+      { setup: "Knock, knock! Who's there? Lettuce. Lettuce who?", punchline: "LETTUCE IN, IT'S COLD!", category: "knock-knock" },
+      { setup: "Knock, knock! Who's there? Tank. Tank who?", punchline: "YOU'RE WELCOME!", category: "knock-knock" },
+      { setup: "Knock, knock! Who's there? Cow says. Cow says who?", punchline: "NO, A COW SAYS MOO!", category: "knock-knock" },
+      { setup: "What do you call a pile of cats?", punchline: "A MEOWTAIN!", category: "dad" },
+      { setup: "Why did the stadium get hot after the game?", punchline: "ALL THE FANS LEFT!", category: "general" },
+      { setup: "What do you call a cow with no legs?", punchline: "GROUND BEEF!", category: "dad" },
+      { setup: "What do you call a pony with a cough?", punchline: "A LITTLE HORSE!", category: "dad" },
+      { setup: "Why did the picture go to jail?", punchline: "IT WAS FRAMED!", category: "general" },
+      { setup: "What kind of shoes do ninjas wear?", punchline: "SNEAKERS!", category: "dad" },
+      { setup: "What do you call a sad cup of coffee?", punchline: "DEPRESSO!", category: "dad" },
+      { setup: "Why did the banana go to the doctor?", punchline: "IT WASN'T PEELING WELL", category: "dad" },
+      { setup: "What do you call a lazy kangaroo?", punchline: "A POUCH POTATO!", category: "dad" },
+      { setup: "Why don't eggs tell jokes?", punchline: "THEY'D CRACK EACH OTHER UP", category: "general" }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. WEB AUDIO API SYNTHESIZER (TACTILE TYPEWRITER CLICKS & CHIMES)
+     * ============================================================================
+     */
+    class SoundEngine {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            this.ctx = new AudioContext();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playKeyClick() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(320 + Math.random() * 90, now);
+          osc.frequency.exponentialRampToValueAtTime(90, now + 0.045);
+
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } catch (e) {}
+      }
+
+      playWordSolved() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+            gain.gain.setValueAtTime(0.12, now + idx * 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.25);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + idx * 0.06);
+            osc.stop(now + idx * 0.06 + 0.26);
+          });
+        } catch (e) {}
+      }
+
+      playError() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.linearRampToValueAtTime(100, now + 0.18);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } catch (e) {}
+      }
+
+      playVictory() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const fanfare = [523.25, 659.25, 783.99, 1046.50];
+          fanfare.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.16, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.45);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.46);
+          });
+        } catch (e) {}
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    /**
+     * ============================================================================
+     * 4. APPLICATION STATE & LIVE ONLINE JOKE DATABASE FETCHER
+     * ============================================================================
+     */
+    const state = {
+      difficulty: '5',        // '4', '5', '6', '7', or 'mixed'
+      topic: 'any',           // 'any', 'general', 'dad', 'programming', 'knock-knock'
+      onlineJokesCache: [],   // Fetched from Official Joke API & icanhazdadjoke
+      usedJokeSetups: new Set(),
+      apiSourceMode: 'connecting', // 'online', 'offline'
+      solvedCount: parseInt(localStorage.getItem('jumble_solved') || '0', 10),
+      streakCount: parseInt(localStorage.getItem('jumble_streak') || '0', 10),
+
+      // Current Puzzle Data
+      puzzle: {
+        joke: null,
+        sourceLabel: '',
+        targetLetters: [],     // Exact uppercase A-Z letters needed for punchline
+        punchlineTemplate: [], // Array of { char, isLetter, letterIdx }
+        clues: [],             // 4 objects: { word, scrambled, circledIndices, userGuess, solved, tileUsed }
+        circledPool: [],       // { id, char, clueIdx, posInWord, unlocked, usedInPunchline }
+        punchlineGuess: [],    // Array matching targetLetters.length, stores circledPool id or null
+        puzzleCompleted: false
+      }
+    };
+
+    /**
+     * Fetches jokes from multiple live online APIs with timeout & clean sanitization.
+     */
+    async function fetchOnlineJokes(topic = 'any') {
+      const fetched = [];
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5500);
+
+      try {
+        // Endpoint 1: Official Joke API
+        let officialUrl = 'https://official-joke-api.appspot.com/jokes/random/25';
+        if (topic === 'programming') {
+          officialUrl = 'https://official-joke-api.appspot.com/jokes/programming/ten';
+        } else if (topic === 'general') {
+          officialUrl = 'https://official-joke-api.appspot.com/jokes/general/ten';
+        } else if (topic === 'knock-knock') {
+          officialUrl = 'https://official-joke-api.appspot.com/jokes/knock-knock/ten';
+        }
+
+        const promises = [
+          fetch(officialUrl, { signal: controller.signal })
+            .then(r => r.ok ? r.json() : [])
+            .catch(() => [])
+        ];
+
+        // Endpoint 2: icanhazdadjoke (if topic is 'any' or 'dad')
+        if (topic === 'any' || topic === 'dad') {
+          for (let i = 0; i < 4; i++) {
+            promises.push(
+              fetch('https://icanhazdadjoke.com/', {
+                headers: { 'Accept': 'application/json' },
+                signal: controller.signal
+              })
+                .then(r => r.ok ? r.json() : null)
+                .catch(() => null)
+            );
+          }
+        }
+
+        const results = await Promise.all(promises);
+        clearTimeout(timeoutId);
+
+        // Parse Official Joke API results
+        const officialList = Array.isArray(results[0]) ? results[0] : [];
+        officialList.forEach(item => {
+          if (item && item.setup && item.punchline) {
+            fetched.push({
+              setup: item.setup.trim(),
+              punchline: item.punchline.trim(),
+              category: (item.type || 'general').toLowerCase(),
+              source: 'Official Joke API'
+            });
+          }
+        });
+
+        // Parse icanhazdadjoke results (split setup & punchline on '?' or '.')
+        for (let i = 1; i < results.length; i++) {
+          const dadItem = results[i];
+          if (dadItem && dadItem.joke) {
+            const raw = dadItem.joke.trim();
+            const qMarkIdx = raw.indexOf('?');
+            if (qMarkIdx !== -1 && qMarkIdx < raw.length - 3) {
+              const setupPart = raw.slice(0, qMarkIdx + 1).trim();
+              const punchPart = raw.slice(qMarkIdx + 1).trim();
+              fetched.push({
+                setup: setupPart,
+                punchline: punchPart,
+                category: 'dad',
+                source: 'icanhazdadjoke API'
+              });
+            }
+          }
+        }
+      } catch (err) {
+        clearTimeout(timeoutId);
+      }
+
+      // Filter jokes so their punchline letters fit Jumble rules (6 to 14 letters)
+      const validOnline = fetched.filter(j => isJokeSuitableForJumble(j));
+      if (validOnline.length > 0) {
+        // Merge into cache avoiding duplicates
+        validOnline.forEach(vj => {
+          if (!state.onlineJokesCache.some(existing => existing.setup === vj.setup)) {
+            state.onlineJokesCache.push(vj);
+          }
+        });
+        updateApiBadge('online', `Online Joke Wire (${state.onlineJokesCache.length} Live)`);
+      } else if (state.onlineJokesCache.length === 0) {
+        updateApiBadge('offline', 'Offline Press Wire (45+ Classics)');
+      }
+    }
+
+    /**
+     * Checks if a joke's punchline can be cleanly extracted into 6–14 A-Z letters
+     * without excessively rare letters (Q, Z, X) that might lack dictionary coverage.
+     */
+    function isJokeSuitableForJumble(joke) {
+      if (!joke || !joke.setup || !joke.punchline) return false;
+      if (joke.setup.length > 140) return false;
+      const extracted = extractPunchlineLetters(joke.punchline);
+      if (extracted.letters.length < 6 || extracted.letters.length > 14) return false;
+      // Ensure no Q, Z, X which might fail 4-word matching
+      if (/[QZX]/.test(extracted.letters.join(''))) return false;
+      return true;
+    }
+
+    /**
+     * Extracts target punchline letters (6–14 letters). If a joke's punchline is
+     * slightly longer than 14 letters, extracts the core punchline phrase/words
+     * up to 14 letters so it remains 100% authentic and solvable.
+     */
+    function extractPunchlineLetters(rawPunchline) {
+      let cleaned = rawPunchline.toUpperCase().replace(/["“”]/g, '').trim();
+      const allLetters = cleaned.replace(/[^A-Z]/g, '');
+
+      // If punchline has > 14 letters, trim trailing words until <= 14 letters
+      if (allLetters.length > 14) {
+        const words = cleaned.split(/\s+/);
+        let acc = [];
+        let count = 0;
+        for (const w of words) {
+          const wLetters = w.replace(/[^A-Z]/g, '').length;
+          if (count + wLetters <= 14 && wLetters > 0) {
+            acc.push(w);
+            count += wLetters;
+          } else if (count >= 6) {
+            break;
+          }
+        }
+        if (acc.length > 0) {
+          cleaned = acc.join(' ');
+        }
+      }
+
+      const template = [];
+      const letters = [];
+      for (let i = 0; i < cleaned.length; i++) {
+        const ch = cleaned[i];
+        if (/[A-Z]/.test(ch)) {
+          template.push({ char: ch, isLetter: true, letterIdx: letters.length });
+          letters.push(ch);
+        } else {
+          template.push({ char: ch, isLetter: false, letterIdx: -1 });
+        }
+      }
+
+      return { letters, template };
+    }
+
+    function updateApiBadge(mode, text) {
+      state.apiSourceMode = mode;
+      const dot = document.getElementById('apiStatusDot');
+      const label = document.getElementById('apiStatusText');
+      label.textContent = text;
+      if (mode === 'online') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 5. REVERSE-ENGINEERED PUZZLE GENERATOR ENGINE
+     * ============================================================================
+     * Given a joke's required punchline letters (e.g., 10 letters), selects 4 words
+     * from the curated dictionary matching the chosen difficulty (4, 5, 6, 7, or Mixed)
+     * that collectively contain all required letters, marks the exact circled positions,
+     * and thoroughly scrambles each clue word.
+     */
+    function generatePuzzle() {
+      hideMessage();
+      document.getElementById('victoryCard').classList.add('hidden');
+
+      // 1. Pick a candidate joke matching the selected topic
+      const candidatePool = getCandidateJokesForTopic(state.topic);
+      shuffleArray(candidatePool);
+
+      let chosenJoke = null;
+      let chosenClues = null;
+      let extractedData = null;
+
+      // Try candidate jokes until one successfully matches 4 words from the lexicon
+      for (const joke of candidatePool) {
+        if (!isJokeSuitableForJumble(joke)) continue;
+        const ext = extractPunchlineLetters(joke.punchline);
+        const clueMatch = findFourClueWordsForLetters(ext.letters, state.difficulty);
+        if (clueMatch) {
+          chosenJoke = joke;
+          extractedData = ext;
+          chosenClues = clueMatch;
+          break;
+        }
+      }
+
+      // Ultimate fallback if topic filter was too narrow
+      if (!chosenJoke) {
+        for (const joke of OFFLINE_JOKES) {
+          if (!isJokeSuitableForJumble(joke)) continue;
+          const ext = extractPunchlineLetters(joke.punchline);
+          const clueMatch = findFourClueWordsForLetters(ext.letters, state.difficulty);
+          if (clueMatch) {
+            chosenJoke = joke;
+            extractedData = ext;
+            chosenClues = clueMatch;
+            break;
+          }
+        }
+      }
+
+      state.usedJokeSetups.add(chosenJoke.setup);
+      if (state.usedJokeSetups.size > 35) {
+        state.usedJokeSetups.clear();
+      }
+
+      // 2. Build Circled Letters Pool from the 4 matched clue words
+      const circledPool = [];
+      let poolIdCounter = 0;
+
+      chosenClues.forEach((clue, clueIdx) => {
+        // Sort circled indices left-to-right just like the newspaper Jumble
+        clue.circledIndices.sort((a, b) => a - b);
+        clue.circledIndices.forEach(posIdx => {
+          circledPool.push({
+            id: poolIdCounter++,
+            char: clue.word[posIdx],
+            clueIdx: clueIdx,
+            posInWord: posIdx,
+            unlocked: false,
+            usedInPunchline: false
+          });
+        });
+      });
+
+      // Shuffle the initial visual order of the circled pool slightly
+      shuffleArray(circledPool);
+
+      // 3. Save to state
+      state.puzzle = {
+        joke: chosenJoke,
+        sourceLabel: chosenJoke.source || 'Offline Press Wire',
+        targetLetters: extractedData.letters,
+        punchlineTemplate: extractedData.template,
+        clues: chosenClues.map(c => ({
+          word: c.word,
+          scrambled: scrambleWordThoroughly(c.word),
+          circledIndices: c.circledIndices,
+          userGuess: Array(c.word.length).fill(''),
+          solved: false,
+          tileUsed: Array(c.word.length).fill(false)
+        })),
+        circledPool: circledPool,
+        punchlineGuess: Array(extractedData.letters.length).fill(null),
+        puzzleCompleted: false
+      };
+
+      renderAll();
+    }
+
+    function getCandidateJokesForTopic(topic) {
+      // Combine online cache + offline jokes
+      const combined = [...state.onlineJokesCache, ...OFFLINE_JOKES];
+      let filtered = combined;
+      if (topic !== 'any') {
+        const topicMatches = combined.filter(j => (j.category || '').includes(topic));
+        if (topicMatches.length >= 3) {
+          filtered = topicMatches;
+        }
+      }
+      // Prefer jokes not seen recently
+      const unseen = filtered.filter(j => !state.usedJokeSetups.has(j.setup));
+      return unseen.length > 0 ? unseen : filtered;
+    }
+
+    /**
+     * Core Reverse-Engineering Algorithm:
+     * Distributes `targetLetters` (length 6..14) into 4 buckets (each bucket size 1..4)
+     * and finds 4 distinct words from the chosen length dictionary that contain
+     * those exact multiset letters.
+     */
+    function findFourClueWordsForLetters(targetLetters, difficulty) {
+      const lengths = difficulty === 'mixed'
+        ? [4, 5, 6, 7]
+        : [parseInt(difficulty, 10), parseInt(difficulty, 10), parseInt(difficulty, 10), parseInt(difficulty, 10)];
+
+      if (difficulty === 'mixed') {
+        shuffleArray(lengths);
+      }
+
+      // Attempt up to 40 randomized partition attempts for speed and variety
+      for (let attempt = 0; attempt < 40; attempt++) {
+        const shuffledTargets = [...targetLetters];
+        shuffleArray(shuffledTargets);
+
+        // Partition target letters across 4 clue words (at least 1 letter per word, at most wordLength - 1)
+        const buckets = [[], [], [], []];
+        let validPartition = true;
+
+        // First give each of the 4 clue words 1 guaranteed circled letter
+        for (let i = 0; i < 4; i++) {
+          if (shuffledTargets.length > 0) {
+            buckets[i].push(shuffledTargets.pop());
+          }
+        }
+
+        // Distribute remaining letters across the 4 buckets
+        while (shuffledTargets.length > 0) {
+          const letter = shuffledTargets.pop();
+          const eligibleIndices = [0, 1, 2, 3].filter(idx => buckets[idx].length < Math.min(4, lengths[idx] - 1));
+          if (eligibleIndices.length === 0) {
+            validPartition = false;
+            break;
+          }
+          const chosenBucket = eligibleIndices[Math.floor(Math.random() * eligibleIndices.length)];
+          buckets[chosenBucket].push(letter);
+        }
+
+        if (!validPartition) continue;
+
+        // Now find 4 distinct words matching each bucket's required multiset
+        const selectedWords = [];
+        const usedWordsSet = new Set();
+        let allFourMatched = true;
+
+        for (let i = 0; i < 4; i++) {
+          const wordLen = lengths[i];
+          const reqLetters = buckets[i];
+          const dict = WORD_POOL[wordLen];
+
+          // Pick a random starting offset in dictionary so words are super varied
+          const startIdx = Math.floor(Math.random() * dict.length);
+          let matchedWordObj = null;
+
+          for (let step = 0; step < dict.length; step++) {
+            const candidateWord = dict[(startIdx + step) % dict.length];
+            if (usedWordsSet.has(candidateWord)) continue;
+
+            const indices = matchLettersInWord(candidateWord, reqLetters);
+            if (indices) {
+              matchedWordObj = {
+                word: candidateWord,
+                circledIndices: indices
+              };
+              usedWordsSet.add(candidateWord);
+              break;
+            }
+          }
+
+          if (!matchedWordObj) {
+            allFourMatched = false;
+            break;
+          }
+          selectedWords.push(matchedWordObj);
+        }
+
+        if (allFourMatched && selectedWords.length === 4) {
+          return selectedWords;
+        }
+      }
+
+      return null;
+    }
+
+    /**
+     * Checks if `word` contains every letter in `reqLetters` (respecting multiplicity)
+     * and returns the character indices to circle.
+     */
+    function matchLettersInWord(word, reqLetters) {
+      const availableIndices = word.split('').map((_, idx) => idx);
+      // Shuffle available indices so duplicate letters (e.g. two E's) get circled at varied spots
+      shuffleArray(availableIndices);
+
+      const chosenIndices = [];
+      for (const reqChar of reqLetters) {
+        const foundPos = availableIndices.findIndex(idx => word[idx] === reqChar);
+        if (foundPos === -1) return null;
+        chosenIndices.push(availableIndices[foundPos]);
+        availableIndices.splice(foundPos, 1);
+      }
+      return chosenIndices;
+    }
+
+    /**
+     * Scrambles a word thoroughly so it never equals the unscrambled solution
+     * and avoids leaving too many letters in their original spots.
+     */
+    function scrambleWordThoroughly(word) {
+      const chars = word.split('');
+      let best = chars.join('');
+      for (let i = 0; i < 20; i++) {
+        const copy = [...chars];
+        shuffleArray(copy);
+        const candidate = copy.join('');
+        if (candidate !== word) {
+          best = candidate;
+          // Prefer permutations where fewer than half the letters match original position
+          let samePos = 0;
+          for (let j = 0; j < word.length; j++) {
+            if (candidate[j] === word[j]) samePos++;
+          }
+          if (samePos <= 1) return candidate;
+        }
+      }
+      return best;
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    /**
+     * ============================================================================
+     * 6. UI RENDERING & INTERACTIVE GAMEPLAY HANDLERS
+     * ============================================================================
+     */
+    function renderAll() {
+      const p = state.puzzle;
+      if (!p.joke) return;
+
+      // Update Joke Setup & Category Tag
+      document.getElementById('jokeSetupText').textContent = p.joke.setup;
+      document.getElementById('jokeCategoryTag').textContent = `${(p.joke.category || 'COMIC').toUpperCase()} • ${p.sourceLabel.toUpperCase()}`;
+
+      // Update Stats
+      document.getElementById('statSolved').textContent = state.solvedCount;
+      document.getElementById('statStreak').textContent = state.streakCount;
+
+      renderClueRows();
+      renderCircledPool();
+      renderPunchlineSlots();
+    }
+
+    function renderClueRows() {
+      const container = document.getElementById('clueWordsContainer');
+      container.innerHTML = '';
+
+      let solvedTotal = 0;
+      state.puzzle.clues.forEach((clue, clueIdx) => {
+        if (clue.solved) solvedTotal++;
+
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-sm border border-current flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors';
+        row.style.backgroundColor = clue.solved ? 'rgba(21, 128, 61, 0.08)' : 'var(--paper-elevated)';
+        row.id = `clue-row-${clueIdx}`;
+
+        // Left Side: Clue Number + Scrambled Letter Tiles + Re-scramble button
+        const leftGroup = document.createElement('div');
+        leftGroup.className = 'flex items-center gap-1.5 flex-wrap';
+
+        const numBadge = document.createElement('span');
+        numBadge.className = 'font-typewriter font-bold text-xs w-5 text-center opacity-70';
+        numBadge.textContent = `${clueIdx + 1}.`;
+        leftGroup.appendChild(numBadge);
+
+        clue.scrambled.split('').forEach((char, tileIdx) => {
+          const tileBtn = document.createElement('button');
+          tileBtn.type = 'button';
+          const isUsed = clue.tileUsed[tileIdx] || clue.solved;
+          tileBtn.className = `letter-tile w-8 h-9 sm:w-9 sm:h-10 rounded-sm text-base sm:text-lg flex items-center justify-center ${isUsed ? 'used' : ''}`;
+          tileBtn.textContent = char;
+          tileBtn.disabled = clue.solved;
+          tileBtn.title = 'Click to place letter in next empty slot';
+          tileBtn.addEventListener('click', () => handleScrambledTileClick(clueIdx, tileIdx));
+          leftGroup.appendChild(tileBtn);
+        });
+
+        // Re-scramble icon button
+        if (!clue.solved) {
+          const reshuffleBtn = document.createElement('button');
+          reshuffleBtn.type = 'button';
+          reshuffleBtn.className = 'ml-1 px-1.5 py-1 text-xs font-typewriter border border-current rounded-sm opacity-75 hover:opacity-100';
+          reshuffleBtn.innerHTML = '↻';
+          reshuffleBtn.title = 'Re-scramble clue letters';
+          reshuffleBtn.addEventListener('click', () => {
+            sound.playKeyClick();
+            clue.scrambled = scrambleWordThoroughly(clue.word);
+            recomputeTileUsage(clueIdx);
+            renderClueRows();
+          });
+          leftGroup.appendChild(reshuffleBtn);
+        }
+
+        // Right Side: Answer Slots (Square or Circled)
+        const rightGroup = document.createElement('div');
+        rightGroup.className = 'flex items-center gap-1.5 self-end sm:self-auto';
+
+        for (let pos = 0; pos < clue.word.length; pos++) {
+          const isCircled = clue.circledIndices.includes(pos);
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.maxLength = 1;
+          input.autocomplete = 'off';
+          input.spellcheck = false;
+          input.setAttribute('aria-label', `Word ${clueIdx + 1} letter ${pos + 1}${isCircled ? ' (circled)' : ''}`);
+          input.className = `slot-input w-8 h-9 sm:w-9 sm:h-10 text-base sm:text-lg ${isCircled ? 'circled' : 'square'} ${clue.solved ? 'solved' : ''}`;
+          input.value = clue.userGuess[pos] || '';
+          input.disabled = clue.solved;
+          input.dataset.clueIdx = clueIdx;
+          input.dataset.pos = pos;
+
+          input.addEventListener('keydown', (e) => handleClueInputKeydown(e, clueIdx, pos));
+          input.addEventListener('input', (e) => handleClueInputType(e, clueIdx, pos));
+
+          rightGroup.appendChild(input);
+        }
+
+        // Solved Checkmark Indicator
+        const statusIcon = document.createElement('span');
+        statusIcon.className = 'w-5 text-center font-bold text-sm';
+        statusIcon.style.color = 'var(--accent-green)';
+        statusIcon.textContent = clue.solved ? '✔' : '';
+        rightGroup.appendChild(statusIcon);
+
+        row.appendChild(leftGroup);
+        row.appendChild(rightGroup);
+        container.appendChild(row);
+      });
+
+      document.getElementById('wordsSolvedCount').textContent = solvedTotal;
+    }
+
+    function handleScrambledTileClick(clueIdx, tileIdx) {
+      const clue = state.puzzle.clues[clueIdx];
+      if (clue.solved) return;
+      sound.playKeyClick();
+
+      const char = clue.scrambled[tileIdx];
+      // If tile already marked used, clear its matching letter from userGuess
+      if (clue.tileUsed[tileIdx]) {
+        const removePos = clue.userGuess.lastIndexOf(char);
+        if (removePos !== -1) {
+          clue.userGuess[removePos] = '';
+        }
+      } else {
+        // Place in first empty slot
+        const emptyPos = clue.userGuess.findIndex(v => v === '');
+        if (emptyPos !== -1) {
+          clue.userGuess[emptyPos] = char;
+        }
+      }
+
+      recomputeTileUsage(clueIdx);
+      validateClueWord(clueIdx);
+      renderClueRows();
+      renderCircledPool();
+    }
+
+    function handleClueInputKeydown(e, clueIdx, pos) {
+      const clue = state.puzzle.clues[clueIdx];
+      if (clue.solved) return;
+
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        sound.playKeyClick();
+        if (clue.userGuess[pos] !== '') {
+          clue.userGuess[pos] = '';
+          recomputeTileUsage(clueIdx);
+          renderClueRows();
+          focusClueSlot(clueIdx, pos);
+        } else if (pos > 0) {
+          clue.userGuess[pos - 1] = '';
+          recomputeTileUsage(clueIdx);
+          renderClueRows();
+          focusClueSlot(clueIdx, pos - 1);
+        }
+      } else if (e.key === 'ArrowLeft' && pos > 0) {
+        e.preventDefault();
+        focusClueSlot(clueIdx, pos - 1);
+      } else if (e.key === 'ArrowRight' && pos < clue.word.length - 1) {
+        e.preventDefault();
+        focusClueSlot(clueIdx, pos + 1);
+      }
+    }
+
+    function handleClueInputType(e, clueIdx, pos) {
+      const clue = state.puzzle.clues[clueIdx];
+      if (clue.solved) return;
+
+      const rawVal = (e.target.value || '').toUpperCase().replace(/[^A-Z]/g, '');
+      if (!rawVal) {
+        clue.userGuess[pos] = '';
+        recomputeTileUsage(clueIdx);
+        renderClueRows();
+        focusClueSlot(clueIdx, pos);
+        return;
+      }
+
+      const typedChar = rawVal[rawVal.length - 1];
+      sound.playKeyClick();
+      clue.userGuess[pos] = typedChar;
+      recomputeTileUsage(clueIdx);
+
+      const justSolved = validateClueWord(clueIdx);
+      renderClueRows();
+      renderCircledPool();
+
+      if (justSolved) {
+        // Auto-focus next unsolved clue row
+        const nextUnsolved = state.puzzle.clues.findIndex(c => !c.solved);
+        if (nextUnsolved !== -1) {
+          focusClueSlot(nextUnsolved, 0);
+        }
+      } else if (pos < clue.word.length - 1) {
+        focusClueSlot(clueIdx, pos + 1);
+      }
+    }
+
+    function focusClueSlot(clueIdx, pos) {
+      requestAnimationFrame(() => {
+        const el = document.querySelector(`input[data-clue-idx="${clueIdx}"][data-pos="${pos}"]`);
+        if (el && !el.disabled) el.focus();
+      });
+    }
+
+    function recomputeTileUsage(clueIdx) {
+      const clue = state.puzzle.clues[clueIdx];
+      const used = Array(clue.scrambled.length).fill(false);
+      clue.userGuess.forEach(gChar => {
+        if (!gChar) return;
+        const idx = clue.scrambled.split('').findIndex((sChar, i) => sChar === gChar && !used[i]);
+        if (idx !== -1) used[idx] = true;
+      });
+      clue.tileUsed = used;
+    }
+
+    function validateClueWord(clueIdx) {
+      const clue = state.puzzle.clues[clueIdx];
+      if (clue.solved) return false;
+
+      const guessStr = clue.userGuess.join('');
+      if (guessStr.length === clue.word.length && !clue.userGuess.includes('')) {
+        if (guessStr === clue.word) {
+          clue.solved = true;
+          sound.playWordSolved();
+          // Unlock corresponding circled letters in the pool
+          state.puzzle.circledPool.forEach(item => {
+            if (item.clueIdx === clueIdx) {
+              item.unlocked = true;
+            }
+          });
+          return true;
+        } else {
+          // Shake row gently if all letters entered but incorrect
+          sound.playError();
+          requestAnimationFrame(() => {
+            const rowEl = document.getElementById(`clue-row-${clueIdx}`);
+            if (rowEl) {
+              rowEl.classList.add('animate-shake');
+              setTimeout(() => rowEl.classList.remove('animate-shake'), 400);
+            }
+          });
+        }
+      }
+      return false;
+    }
+
+    /**
+     * ============================================================================
+     * 7. CIRCLED LETTERS POOL & FINAL PUNCHLINE INTERACTION
+     * ============================================================================
+     */
+    function renderCircledPool() {
+      const container = document.getElementById('circledPoolContainer');
+      container.innerHTML = '';
+
+      const pool = state.puzzle.circledPool;
+      const unlockedCount = pool.filter(p => p.unlocked).length;
+      document.getElementById('circledUnlockedCount').textContent = unlockedCount;
+      document.getElementById('circledTotalCount').textContent = pool.length;
+
+      pool.forEach(item => {
+        const badge = document.createElement('button');
+        badge.type = 'button';
+
+        if (!item.unlocked) {
+          badge.className = 'w-8 h-8 rounded-full border-2 border-dashed border-current flex items-center justify-center text-xs font-typewriter opacity-40 cursor-not-allowed';
+          badge.textContent = '?';
+          badge.disabled = true;
+          badge.title = `Solve Clue #${item.clueIdx + 1} to unlock this circled letter`;
+        } else {
+          badge.className = `letter-tile w-8 h-8 rounded-full text-sm flex items-center justify-center ${item.usedInPunchline ? 'used' : 'animate-pop'}`;
+          badge.style.backgroundColor = item.usedInPunchline ? '' : 'var(--circle-highlight)';
+          badge.textContent = item.char;
+          badge.disabled = state.puzzle.puzzleCompleted;
+          badge.title = item.usedInPunchline ? 'Click to return letter from punchline' : 'Click to place into final punchline';
+          badge.addEventListener('click', () => handleCircledPoolClick(item.id));
+        }
+
+        container.appendChild(badge);
+      });
+    }
+
+    function handleCircledPoolClick(poolId) {
+      if (state.puzzle.puzzleCompleted) return;
+      const item = state.puzzle.circledPool.find(p => p.id === poolId);
+      if (!item || !item.unlocked) return;
+
+      sound.playKeyClick();
+
+      if (item.usedInPunchline) {
+        // Remove from punchlineGuess
+        const slotIdx = state.puzzle.punchlineGuess.indexOf(poolId);
+        if (slotIdx !== -1) {
+          state.puzzle.punchlineGuess[slotIdx] = null;
+        }
+        item.usedInPunchline = false;
+      } else {
+        // Place in first empty punchline slot
+        const emptySlot = state.puzzle.punchlineGuess.findIndex(v => v === null);
+        if (emptySlot !== -1) {
+          state.puzzle.punchlineGuess[emptySlot] = poolId;
+          item.usedInPunchline = true;
+        }
+      }
+
+      renderCircledPool();
+      renderPunchlineSlots();
+      autoCheckPunchlineIfFull();
+    }
+
+    function renderPunchlineSlots() {
+      const container = document.getElementById('punchlineSlotsContainer');
+      container.innerHTML = '';
+
+      // Group punchline template tokens by words so words don't wrap mid-word awkwardly
+      const wordsTokens = [];
+      let currentWord = [];
+
+      state.puzzle.punchlineTemplate.forEach(tok => {
+        if (tok.char === ' ') {
+          if (currentWord.length > 0) {
+            wordsTokens.push(currentWord);
+            currentWord = [];
+          }
+        } else {
+          currentWord.push(tok);
+        }
+      });
+      if (currentWord.length > 0) wordsTokens.push(currentWord);
+
+      wordsTokens.forEach(wordGroup => {
+        const wordWrap = document.createElement('div');
+        wordWrap.className = 'inline-flex items-center gap-1 mx-1.5 my-1';
+
+        wordGroup.forEach(tok => {
+          if (!tok.isLetter) {
+            // Punctuation mark (apostrophe, comma, exclamation, hyphen)
+            const punct = document.createElement('span');
+            punct.className = 'font-headline font-black text-lg sm:text-xl px-0.5';
+            punct.textContent = tok.char;
+            wordWrap.appendChild(punct);
+          } else {
+            const lIdx = tok.letterIdx;
+            const assignedPoolId = state.puzzle.punchlineGuess[lIdx];
+            const poolObj = assignedPoolId !== null
+              ? state.puzzle.circledPool.find(p => p.id === assignedPoolId)
+              : null;
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.maxLength = 1;
+            input.autocomplete = 'off';
+            input.spellcheck = false;
+            input.dataset.punchIdx = lIdx;
+            input.className = `slot-input circled w-8 h-9 sm:w-9 sm:h-10 text-base sm:text-lg ${state.puzzle.puzzleCompleted ? 'solved' : ''}`;
+            input.value = poolObj ? poolObj.char : '';
+            input.disabled = state.puzzle.puzzleCompleted;
+
+            // Clicking a filled punchline slot returns its letter to the circled pool
+            input.addEventListener('click', () => {
+              if (!state.puzzle.puzzleCompleted && assignedPoolId !== null) {
+                handleCircledPoolClick(assignedPoolId);
+              }
+            });
+
+            input.addEventListener('keydown', (e) => handlePunchlineKeydown(e, lIdx));
+            input.addEventListener('input', (e) => handlePunchlineType(e, lIdx));
+
+            wordWrap.appendChild(input);
+          }
+        });
+
+        container.appendChild(wordWrap);
+      });
+    }
+
+    function handlePunchlineKeydown(e, lIdx) {
+      if (state.puzzle.puzzleCompleted) return;
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+        sound.playKeyClick();
+        const currentId = state.puzzle.punchlineGuess[lIdx];
+        if (currentId !== null) {
+          const item = state.puzzle.circledPool.find(p => p.id === currentId);
+          if (item) item.usedInPunchline = false;
+          state.puzzle.punchlineGuess[lIdx] = null;
+          renderCircledPool();
+          renderPunchlineSlots();
+          focusPunchlineSlot(lIdx);
+        } else if (lIdx > 0) {
+          const prevId = state.puzzle.punchlineGuess[lIdx - 1];
+          if (prevId !== null) {
+            const item = state.puzzle.circledPool.find(p => p.id === prevId);
+            if (item) item.usedInPunchline = false;
+            state.puzzle.punchlineGuess[lIdx - 1] = null;
+          }
+          renderCircledPool();
+          renderPunchlineSlots();
+          focusPunchlineSlot(lIdx - 1);
+        }
+      } else if (e.key === 'ArrowLeft' && lIdx > 0) {
+        e.preventDefault();
+        focusPunchlineSlot(lIdx - 1);
+      } else if (e.key === 'ArrowRight' && lIdx < state.puzzle.targetLetters.length - 1) {
+        e.preventDefault();
+        focusPunchlineSlot(lIdx + 1);
+      }
+    }
+
+    function handlePunchlineType(e, lIdx) {
+      if (state.puzzle.puzzleCompleted) return;
+      const raw = (e.target.value || '').toUpperCase().replace(/[^A-Z]/g, '');
+      if (!raw) {
+        renderPunchlineSlots();
+        return;
+      }
+
+      const typedChar = raw[raw.length - 1];
+      // Find an available (unlocked & unused) tile in circledPool matching typedChar
+      const matchingTile = state.puzzle.circledPool.find(
+        p => p.unlocked && !p.usedInPunchline && p.char === typedChar
+      );
+
+      if (!matchingTile) {
+        sound.playError();
+        showMessage(`"${typedChar}" is not available in your unlocked circled letters pool!`);
+        renderPunchlineSlots();
+        focusPunchlineSlot(lIdx);
+        return;
+      }
+
+      sound.playKeyClick();
+      // Free existing tile in this slot if present
+      const existingId = state.puzzle.punchlineGuess[lIdx];
+      if (existingId !== null) {
+        const oldItem = state.puzzle.circledPool.find(p => p.id === existingId);
+        if (oldItem) oldItem.usedInPunchline = false;
+      }
+
+      matchingTile.usedInPunchline = true;
+      state.puzzle.punchlineGuess[lIdx] = matchingTile.id;
+
+      renderCircledPool();
+      renderPunchlineSlots();
+
+      if (lIdx < state.puzzle.targetLetters.length - 1) {
+        focusPunchlineSlot(lIdx + 1);
+      }
+      autoCheckPunchlineIfFull();
+    }
+
+    function focusPunchlineSlot(lIdx) {
+      requestAnimationFrame(() => {
+        const el = document.querySelector(`input[data-punch-idx="${lIdx}"]`);
+        if (el && !el.disabled) el.focus();
+      });
+    }
+
+    function autoCheckPunchlineIfFull() {
+      if (state.puzzle.puzzleCompleted) return;
+      if (!state.puzzle.punchlineGuess.includes(null)) {
+        checkFinalPunchline(true);
+      }
+    }
+
+    function checkFinalPunchline(silentIfIncomplete = false) {
+      if (state.puzzle.puzzleCompleted) return;
+      const guessLetters = state.puzzle.punchlineGuess.map(id => {
+        if (id === null) return '';
+        const item = state.puzzle.circledPool.find(p => p.id === id);
+        return item ? item.char : '';
+      });
+
+      if (guessLetters.includes('')) {
+        if (!silentIfIncomplete) {
+          sound.playError();
+          showMessage('Fill all the circled punchline slots before checking!');
+        }
+        return;
+      }
+
+      const assembled = guessLetters.join('');
+      const target = state.puzzle.targetLetters.join('');
+
+      if (assembled === target) {
+        completePuzzleVictory();
+      } else {
+        sound.playError();
+        showMessage('Not quite! Rearrange the circled letters to form the punchline.');
+        const container = document.getElementById('punchlineSlotsContainer');
+        container.classList.add('animate-shake');
+        setTimeout(() => container.classList.remove('animate-shake'), 400);
+      }
+    }
+
+    function completePuzzleVictory() {
+      state.puzzle.puzzleCompleted = true;
+      // Ensure all clues are marked solved
+      state.puzzle.clues.forEach((c, idx) => {
+        c.solved = true;
+        c.userGuess = c.word.split('');
+        recomputeTileUsage(idx);
+      });
+      state.puzzle.circledPool.forEach(p => {
+        p.unlocked = true;
+        p.usedInPunchline = true;
+      });
+
+      state.solvedCount += 1;
+      state.streakCount += 1;
+      localStorage.setItem('jumble_solved', String(state.solvedCount));
+      localStorage.setItem('jumble_streak', String(state.streakCount));
+
+      sound.playVictory();
+      hideMessage();
+      renderAll();
+
+      // Show Victory Broadsheet Banner
+      document.getElementById('victoryJokeSetup').textContent = state.puzzle.joke.setup;
+      document.getElementById('victoryJokePunchline').textContent = state.puzzle.joke.punchline.toUpperCase();
+      document.getElementById('victoryCard').classList.remove('hidden');
+    }
+
+    /**
+     * ============================================================================
+     * 8. HINT, REVEAL, CLEAR & TOOLBAR CONTROLS
+     * ============================================================================
+     */
+    function giveHint() {
+      if (state.puzzle.puzzleCompleted) return;
+
+      // Priority 1: Reveal 1 letter in the first unsolved clue word
+      const unsolvedClueIdx = state.puzzle.clues.findIndex(c => !c.solved);
+      if (unsolvedClueIdx !== -1) {
+        const clue = state.puzzle.clues[unsolvedClueIdx];
+        const mismatchPos = clue.word.split('').findIndex((ch, i) => clue.userGuess[i] !== ch);
+        if (mismatchPos !== -1) {
+          sound.playKeyClick();
+          clue.userGuess[mismatchPos] = clue.word[mismatchPos];
+          recomputeTileUsage(unsolvedClueIdx);
+          validateClueWord(unsolvedClueIdx);
+          renderClueRows();
+          renderCircledPool();
+          showMessage(`Hint: Placed "${clue.word[mismatchPos]}" in Clue #${unsolvedClueIdx + 1}!`);
+          return;
+        }
+      }
+
+      // Priority 2: Place 1 correct letter in the final punchline
+      for (let i = 0; i < state.puzzle.targetLetters.length; i++) {
+        const neededChar = state.puzzle.targetLetters[i];
+        const currentId = state.puzzle.punchlineGuess[i];
+        const currentItem = currentId !== null ? state.puzzle.circledPool.find(p => p.id === currentId) : null;
+
+        if (!currentItem || currentItem.char !== neededChar) {
+          // Free current slot if occupied by wrong letter
+          if (currentItem) currentItem.usedInPunchline = false;
+
+          // Find an unused tile with neededChar (or free one from a wrong slot)
+          let candidateTile = state.puzzle.circledPool.find(p => p.unlocked && !p.usedInPunchline && p.char === neededChar);
+          if (!candidateTile) {
+            const wrongSlotIdx = state.puzzle.punchlineGuess.findIndex((id, sIdx) => {
+              if (id === null) return false;
+              const obj = state.puzzle.circledPool.find(p => p.id === id);
+              return obj && obj.char === neededChar && state.puzzle.targetLetters[sIdx] !== neededChar;
+            });
+            if (wrongSlotIdx !== -1) {
+              const freedId = state.puzzle.punchlineGuess[wrongSlotIdx];
+              state.puzzle.punchlineGuess[wrongSlotIdx] = null;
+              candidateTile = state.puzzle.circledPool.find(p => p.id === freedId);
+            }
+          }
+
+          if (candidateTile) {
+            sound.playKeyClick();
+            candidateTile.usedInPunchline = true;
+            state.puzzle.punchlineGuess[i] = candidateTile.id;
+            renderCircledPool();
+            renderPunchlineSlots();
+            showMessage(`Hint: Placed "${neededChar}" into the final punchline!`);
+            autoCheckPunchlineIfFull();
+            return;
+          }
+        }
+      }
+    }
+
+    function revealFullSolution() {
+      if (state.puzzle.puzzleCompleted) return;
+      sound.playWordSolved();
+
+      // Solve all 4 clue words
+      state.puzzle.clues.forEach((clue, idx) => {
+        clue.solved = true;
+        clue.userGuess = clue.word.split('');
+        recomputeTileUsage(idx);
+      });
+
+      // Reset pool usage and map exact target letters
+      state.puzzle.circledPool.forEach(p => {
+        p.unlocked = true;
+        p.usedInPunchline = false;
+      });
+
+      state.puzzle.targetLetters.forEach((char, idx) => {
+        const tile = state.puzzle.circledPool.find(p => !p.usedInPunchline && p.char === char);
+        if (tile) {
+          tile.usedInPunchline = true;
+          state.puzzle.punchlineGuess[idx] = tile.id;
+        }
+      });
+
+      state.puzzle.puzzleCompleted = true;
+      state.streakCount = 0; // Reset streak on reveal
+      localStorage.setItem('jumble_streak', '0');
+
+      renderAll();
+      document.getElementById('victoryJokeSetup').textContent = state.puzzle.joke.setup;
+      document.getElementById('victoryJokePunchline').textContent = state.puzzle.joke.punchline.toUpperCase();
+      document.getElementById('victoryCard').classList.remove('hidden');
+      showMessage('Solution revealed! Click "Play Next Jumble" to start a fresh puzzle.');
+    }
+
+    function showMessage(msg) {
+      const banner = document.getElementById('messageBanner');
+      document.getElementById('messageText').textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function hideMessage() {
+      document.getElementById('messageBanner').classList.add('hidden');
+    }
+
+    /**
+     * ============================================================================
+     * 9. INITIALIZATION & EVENT LISTENERS
+     * ============================================================================
+     */
+    window.addEventListener('DOMContentLoaded', async () => {
+      // Set current newspaper edition date
+      const now = new Date();
+      document.getElementById('editionDate').textContent = now.toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      // Dark Mode Initialization
+      const savedTheme = localStorage.getItem('jumble_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeLabel').textContent = 'Newsprint';
+      }
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('jumble_theme', isDark ? 'dark' : 'light');
+        document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+        document.getElementById('themeLabel').textContent = isDark ? 'Newsprint' : 'Dark Ink';
+        sound.playKeyClick();
+      });
+
+      // Sound Toggle
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        sound.enabled = !sound.enabled;
+        document.getElementById('soundIcon').textContent = sound.enabled ? '🔊' : '🔇';
+        document.getElementById('soundLabel').textContent = sound.enabled ? 'Sound: ON' : 'Sound: OFF';
+        if (sound.enabled) sound.playKeyClick();
+      });
+
+      // Difficulty Selector Buttons
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sound.playKeyClick();
+          document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active-tab'));
+          btn.classList.add('active-tab');
+          state.difficulty = btn.dataset.diff;
+          generatePuzzle();
+        });
+      });
+
+      // Topic Selector
+      document.getElementById('topicSelect').addEventListener('change', async (e) => {
+        state.topic = e.target.value;
+        sound.playKeyClick();
+        updateApiBadge('connecting', 'Fetching Topic from Joke Wire...');
+        await fetchOnlineJokes(state.topic);
+        generatePuzzle();
+      });
+
+      // New Puzzle / Fetch Button
+      document.getElementById('newPuzzleBtn').addEventListener('click', async () => {
+        sound.playKeyClick();
+        if (state.onlineJokesCache.length < 5) {
+          fetchOnlineJokes(state.topic);
+        }
+        generatePuzzle();
+      });
+
+      // Victory Next Button
+      document.getElementById('victoryNextBtn').addEventListener('click', () => {
+        sound.playKeyClick();
+        generatePuzzle();
+      });
+
+      // Clue Helpers
+      document.getElementById('hintBtn').addEventListener('click', giveHint);
+      document.getElementById('revealAllBtn').addEventListener('click', revealFullSolution);
+
+      document.getElementById('clearInputsBtn').addEventListener('click', () => {
+        sound.playKeyClick();
+        state.puzzle.clues.forEach((clue, idx) => {
+          if (!clue.solved) {
+            clue.userGuess = Array(clue.word.length).fill('');
+            recomputeTileUsage(idx);
+          }
+        });
+        renderClueRows();
+      });
+
+      // Circled Pool & Punchline Controls
+      document.getElementById('shuffleCircledBtn').addEventListener('click', () => {
+        sound.playKeyClick();
+        shuffleArray(state.puzzle.circledPool);
+        renderCircledPool();
+      });
+
+      document.getElementById('clearPunchlineBtn').addEventListener('click', () => {
+        if (state.puzzle.puzzleCompleted) return;
+        sound.playKeyClick();
+        state.puzzle.punchlineGuess.fill(null);
+        state.puzzle.circledPool.forEach(p => { p.usedInPunchline = false; });
+        renderCircledPool();
+        renderPunchlineSlots();
+      });
+
+      document.getElementById('checkPunchlineBtn').addEventListener('click', () => checkFinalPunchline(false));
+      document.getElementById('closeMessageBtn').addEventListener('click', hideMessage);
+
+      // Generate immediate first puzzle while fetching live online jokes in parallel
+      generatePuzzle();
+      await fetchOnlineJokes(state.topic);
+      // If we just fetched live online jokes, switch the initial puzzle to a fresh online joke if user hasn't started typing yet
+      const userHasTyped = state.puzzle.clues.some(c => c.userGuess.some(ch => ch !== ''));
+      if (state.onlineJokesCache.length > 0 && !userHasTyped) {
+        generatePuzzle();
+      }
+    });
+  </script>
+</body>
+</html>

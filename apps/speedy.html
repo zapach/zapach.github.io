@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeedyRead — Sunny Speed Reading Trainer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            sunny: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              300: '#FCD34D',
+              400: '#FBBF24',
+              500: '#F59E0B',
+            },
+            coral: {
+              400: '#FB7185',
+              500: '#F43F5E',
+              600: '#E11D48',
+            },
+            mint: {
+              100: '#D1FAE5',
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            },
+            skybright: {
+              100: '#E0F2FE',
+              400: '#38BDF8',
+              500: '#0EA5E9',
+              600: '#0284C7',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle sunny polka/grid background & smooth range slider */
+    body {
+      background-color: #FFFBEB;
+      background-image: radial-gradient(#FDE68A 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34D399 0%, #38BDF8 45%, #FBBF24 75%, #F43F5E 100%);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 26px;
+      width: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #F43F5E;
+      margin-top: -7px;
+      box-shadow: 0 3px 8px rgba(244, 63, 94, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.5);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34D399 0%, #38BDF8 45%, #FBBF24 75%, #F43F5E 100%);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid #F43F5E;
+      box-shadow: 0 3px 8px rgba(244, 63, 94, 0.35);
+    }
+
+    /* RSVP Focal Alignment */
+    .orp-container {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      width: 100%;
+    }
+    .orp-left {
+      text-align: right;
+      white-space: pre;
+    }
+    .orp-pivot {
+      text-align: center;
+      color: #F43F5E;
+      font-weight: 800;
+    }
+    .orp-right {
+      text-align: left;
+      white-space: pre;
+    }
+
+    /* Sweep highlight mode smooth transitions */
+    .sweep-word {
+      transition: background-color 0.08s ease, color 0.08s ease, transform 0.08s ease;
+      border-radius: 6px;
+      padding: 1px 4px;
+      display: inline-block;
+    }
+    .sweep-word-active {
+      background-color: #FDE68A;
+      color: #9A3412;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+      transform: scale(1.06);
+    }
+    .sweep-word-past {
+      color: #94A3B8;
+    }
+
+    @keyframes pulsePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    .wpm-bump {
+      animation: pulsePop 0.25s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col text-slate-800 select-none">
+
+  <!-- TOP HEADER BAR -->
+  <header class="w-full max-w-7xl mx-auto px-4 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2 shrink-0">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sunny-400 to-coral-500 flex items-center justify-center text-white shadow-md shadow-amber-200">
+        <!-- Lightning Book SVG -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-display text-2xl font-bold tracking-tight text-slate-800 leading-none">
+          Speedy<span class="text-coral-500">Read</span>
+        </h1>
+        <p class="text-xs font-medium text-slate-500">Train your eyes &amp; brain to read up to 1,000 WPM</p>
+      </div>
+    </div>
+
+    <!-- Compact Quick-Tip Strip -->
+    <div class="hidden md:flex items-center gap-2 bg-white/90 border border-amber-200 px-3.5 py-1.5 rounded-2xl shadow-sm text-xs text-slate-600">
+      <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-sunny-200 text-amber-800 font-bold">💡</span>
+      <span id="liveTipText"><strong>Pro Tip:</strong> Keep your eyes locked on the <span class="text-coral-500 font-bold">coral center letter</span>—don't say the words in your head!</span>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex items-center gap-2">
+      <button id="openGuideBtn" class="px-3.5 py-2 rounded-xl bg-skybright-100 hover:bg-skybright-400 hover:text-white text-skybright-600 font-semibold text-xs transition flex items-center gap-1.5 shadow-sm">
+        <span>📘</span> How It Works
+      </button>
+      <button id="openCustomTextBtn" class="px-3.5 py-2 rounded-xl bg-mint-100 hover:bg-mint-500 hover:text-white text-mint-600 font-semibold text-xs transition flex items-center gap-1.5 shadow-sm">
+        <span>✏️</span> Paste Text
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN SINGLE-SCREEN DASHBOARD -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 pb-4 pt-1 grid grid-cols-1 lg:grid-cols-12 gap-4 overflow-y-auto lg:overflow-hidden">
+
+    <!-- LEFT / CENTER COLUMN: READING STAGE + TRANSPORT CONTROLS (8 cols on lg) -->
+    <section class="lg:col-span-8 flex flex-col gap-3 min-h-0">
+
+      <!-- TOP BAR INSIDE STAGE: PASSAGE SELECTOR & WPM COUNTER -->
+      <div class="bg-white rounded-3xl p-3.5 shadow-md shadow-amber-100/80 border-2 border-amber-200/80 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <!-- Passage / Lesson Picker -->
+        <div class="flex items-center gap-2 flex-1 min-w-[240px]">
+          <div class="flex-1">
+            <label for="passageSelect" class="block text-[10px] font-bold uppercase tracking-wider text-amber-600 mb-0.5">
+              Lesson &amp; Practice Text
+            </label>
+            <select id="passageSelect" class="w-full bg-sunny-50 border border-amber-300 text-slate-800 text-sm font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-coral-400 cursor-pointer">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <button id="generateBtn" title="Generate a fresh random practice paragraph" class="mt-4 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-sunny-500 hover:from-amber-500 hover:to-sunny-500 text-white font-bold text-xs shadow-sm hover:shadow transition flex items-center gap-1.5 shrink-0 active:scale-95">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+            </svg>
+            New Paragraph
+          </button>
+        </div>
+
+        <!-- LARGE LIVE WPM COUNTER -->
+        <div id="wpmCounterCard" class="flex items-center gap-3 bg-gradient-to-br from-sunny-100 via-amber-50 to-rose-50 border-2 border-amber-300 px-4 py-1.5 rounded-2xl shadow-inner">
+          <div class="text-right">
+            <div class="text-[10px] font-extrabold uppercase tracking-widest text-coral-500 flex items-center justify-end gap-1">
+              <span id="livePulseDot" class="w-2 h-2 rounded-full bg-slate-300 inline-block"></span>
+              Live Speed
+            </div>
+            <div class="flex items-baseline gap-1">
+              <span id="liveWpmDisplay" class="font-display text-3xl sm:text-4xl font-bold text-slate-800 tabular-nums leading-none">250</span>
+              <span class="text-xs font-extrabold text-slate-500">WPM</span>
+            </div>
+          </div>
+          <div class="h-9 w-[2px] bg-amber-200 rounded-full"></div>
+          <div class="text-left">
+            <div id="speedRankBadge" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-skybright-100 text-skybright-600">
+              Average Reader
+            </div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5 tabular-nums">
+              <span id="msPerWordDisplay">240</span> ms/word
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LARGE READING WINDOW STAGE -->
+      <div class="flex-1 bg-white rounded-3xl shadow-lg shadow-amber-200/60 border-2 border-amber-200 flex flex-col justify-between p-4 sm:p-6 relative overflow-hidden min-h-[250px]">
+
+        <!-- Top Stage Meta Info -->
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-400 z-10">
+          <div class="flex items-center gap-2">
+            <span id="activeModeBadge" class="px-2.5 py-1 rounded-full bg-mint-100 text-mint-600 font-bold">
+              🎯 Steady Pace
+            </span>
+            <span id="passageCategoryBadge" class="px-2.5 py-1 rounded-full bg-sunny-100 text-amber-700 font-semibold hidden sm:inline-block">
+              Lesson 1
+            </span>
+          </div>
+          <div class="tabular-nums font-mono text-slate-500">
+            Word <span id="currentWordIdxDisplay" class="font-bold text-slate-800">0</span> / <span id="totalWordsDisplay">0</span>
+            <span class="mx-1.5 text-slate-300">•</span>
+            <span id="timeRemainingDisplay">0:00</span> left
+          </div>
+        </div>
+
+        <!-- CENTER DISPLAY AREA (Switches between RSVP Stage, Sweep Paragraph Stage, and Comprehension Quiz) -->
+        <div class="flex-1 flex items-center justify-center my-2 relative">
+
+          <!-- 1. RSVP STAGE (Steady, Speed Up, Chunking) -->
+          <div id="rsvpStage" class="w-full max-w-2xl flex flex-col items-center justify-center">
+            <!-- Top Focal Guide -->
+            <div class="w-full flex items-center justify-center mb-2">
+              <div class="h-1 flex-1 bg-gradient-to-r from-transparent via-amber-200 to-amber-300 rounded-full"></div>
+              <div class="w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[10px] border-t-coral-500 mx-2"></div>
+              <div class="h-1 flex-1 bg-gradient-to-l from-transparent via-amber-200 to-amber-300 rounded-full"></div>
+            </div>
+
+            <!-- Word Box -->
+            <div class="w-full py-8 sm:py-10 px-4 rounded-2xl bg-sunny-50/70 border border-amber-200/80 flex items-center justify-center min-h-[140px] sm:min-h-[165px]">
+              <div id="wordDisplay" class="font-sans text-4xl sm:text-6xl font-bold tracking-tight text-slate-800 w-full text-center">
+                <span class="text-slate-400 text-2xl sm:text-3xl font-display">Press <span class="text-mint-600">Start</span> to begin!</span>
+              </div>
+            </div>
+
+            <!-- Bottom Focal Guide -->
+            <div class="w-full flex items-center justify-center mt-2">
+              <div class="h-1 flex-1 bg-gradient-to-r from-transparent via-amber-200 to-amber-300 rounded-full"></div>
+              <div class="w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-b-[10px] border-b-coral-500 mx-2"></div>
+              <div class="h-1 flex-1 bg-gradient-to-l from-transparent via-amber-200 to-amber-300 rounded-full"></div>
+            </div>
+          </div>
+
+          <!-- 2. HIGHLIGHT SWEEP STAGE (Full Paragraph Eye-Pacer) -->
+          <div id="sweepStage" class="hidden w-full h-full max-h-[230px] overflow-y-auto p-4 sm:p-5 rounded-2xl bg-sunny-50/70 border border-amber-200 text-lg sm:text-xl leading-relaxed text-slate-700 font-medium select-text">
+            <!-- Populated with word spans -->
+          </div>
+
+          <!-- 3. COMPLETION & QUICK COMPREHENSION CHECK -->
+          <div id="quizStage" class="hidden w-full max-w-xl bg-gradient-to-br from-mint-100/70 via-white to-sunny-50 border-2 border-mint-400 rounded-2xl p-4 sm:p-5 shadow-md">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-mint-500 text-white text-xs font-bold">🎉 Passage Complete!</span>
+              <span id="finalStatsSummary" class="text-xs font-bold text-slate-600">Avg: 320 WPM</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-800 mb-2" id="quizQuestionTitle">Quick Comprehension Check:</h3>
+            <div id="quizOptionsContainer" class="space-y-2 mb-3">
+              <!-- Quiz options injected here -->
+            </div>
+            <div id="quizFeedback" class="text-xs font-bold mb-2 hidden"></div>
+            <div class="flex items-center justify-end gap-2">
+              <button id="replayPassageBtn" class="px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold text-xs transition">
+                ↺ Read Again
+              </button>
+              <button id="nextPassageBtn" class="px-4 py-1.5 rounded-xl bg-mint-500 hover:bg-mint-600 text-white font-bold text-xs shadow transition">
+                Next Passage →
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Progress Bar -->
+        <div class="w-full z-10">
+          <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden p-0.5 border border-amber-200/80">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-mint-400 via-skybright-400 to-coral-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSPORT CONTROLS BAR (START, STOP/PAUSE, RESET, STEP) -->
+      <div class="bg-white rounded-3xl p-3 shadow-md shadow-amber-100/80 border-2 border-amber-200/80 flex flex-wrap items-center justify-center sm:justify-between gap-3 shrink-0">
+        <!-- Step Back / Forward -->
+        <div class="flex items-center gap-2">
+          <button id="stepBackBtn" title="Back 5 words (Left Arrow)" class="px-3.5 py-2.5 rounded-2xl bg-sunny-100 hover:bg-sunny-200 text-amber-800 font-bold text-sm transition active:scale-95 flex items-center gap-1">
+            <span>⏮</span> <span class="hidden sm:inline">-5 Words</span>
+          </button>
+          <button id="stepForwardBtn" title="Forward 5 words (Right Arrow)" class="px-3.5 py-2.5 rounded-2xl bg-sunny-100 hover:bg-sunny-200 text-amber-800 font-bold text-sm transition active:scale-95 flex items-center gap-1">
+            <span class="hidden sm:inline">+5 Words</span> <span>⏭</span>
+          </button>
+        </div>
+
+        <!-- Primary Play / Stop / Reset Buttons -->
+        <div class="flex items-center gap-2.5">
+          <button id="startBtn" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-mint-400 to-mint-600 hover:from-mint-500 hover:to-mint-600 text-white font-display text-lg font-bold shadow-md shadow-mint-400/30 hover:shadow-lg transition transform active:scale-95 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span id="startBtnLabel">Start</span>
+          </button>
+
+          <button id="stopBtn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-coral-400 to-coral-600 hover:from-coral-500 hover:to-coral-600 text-white font-display text-lg font-bold shadow-md shadow-coral-400/30 hover:shadow-lg transition transform active:scale-95 flex items-center gap-2 disabled:opacity-45 disabled:pointer-events-none" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            <span>Stop</span>
+          </button>
+
+          <button id="resetBtn" class="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-display text-base font-bold transition transform active:scale-95 flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <!-- Keyboard shortcut hint -->
+        <div class="hidden xl:flex items-center gap-1.5 text-xs text-slate-400 font-medium">
+          <kbd class="px-2 py-1 bg-slate-100 border border-slate-300 rounded-lg text-slate-600 font-mono text-[11px]">Space</kbd> Start/Stop
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: SPEED SLIDER & TRAINING MODES (4 cols on lg) -->
+    <aside class="lg:col-span-4 flex flex-col gap-3 min-h-0">
+
+      <!-- SPEED CONTROL CARD (100 - 1000 WPM) -->
+      <div class="bg-white rounded-3xl p-4 shadow-md shadow-amber-100/80 border-2 border-amber-200/80 shrink-0">
+        <div class="flex items-center justify-between mb-2">
+          <label for="wpmSlider" class="font-display text-base font-bold text-slate-800 flex items-center gap-1.5">
+            <span>🚀</span> Target Base Speed
+          </label>
+          <div class="flex items-center gap-1 bg-sunny-100 border border-amber-300 rounded-xl px-2.5 py-0.5">
+            <input id="wpmNumberInput" type="number" min="100" max="1000" step="10" value="250" class="w-14 bg-transparent text-right font-mono font-bold text-sm text-slate-800 focus:outline-none" />
+            <span class="text-xs font-bold text-amber-700">WPM</span>
+          </div>
+        </div>
+
+        <!-- Range Slider 100 to 1000 -->
+        <input id="wpmSlider" type="range" min="100" max="1000" step="10" value="250" class="w-full my-2" />
+
+        <div class="flex justify-between text-[11px] font-bold text-slate-400 px-0.5 mb-2.5">
+          <span>100</span>
+          <span>300</span>
+          <span>500</span>
+          <span>750</span>
+          <span>1000</span>
+        </div>
+
+        <!-- Quick Speed Preset Pills -->
+        <div class="grid grid-cols-5 gap-1.5">
+          <button data-speed="150" class="speed-preset py-1.5 rounded-xl bg-mint-100 hover:bg-mint-400 hover:text-white text-mint-600 font-bold text-xs transition">150</button>
+          <button data-speed="250" class="speed-preset py-1.5 rounded-xl bg-skybright-100 hover:bg-skybright-400 hover:text-white text-skybright-600 font-bold text-xs transition ring-2 ring-skybright-400">250</button>
+          <button data-speed="400" class="speed-preset py-1.5 rounded-xl bg-sunny-100 hover:bg-sunny-400 hover:text-white text-amber-700 font-bold text-xs transition">400</button>
+          <button data-speed="650" class="speed-preset py-1.5 rounded-xl bg-orange-100 hover:bg-orange-400 hover:text-white text-orange-600 font-bold text-xs transition">650</button>
+          <button data-speed="900" class="speed-preset py-1.5 rounded-xl bg-rose-100 hover:bg-coral-500 hover:text-white text-coral-600 font-bold text-xs transition">900</button>
+        </div>
+      </div>
+
+      <!-- TRAINING MODES CARD -->
+      <div class="flex-1 bg-white rounded-3xl p-4 shadow-md shadow-amber-100/80 border-2 border-amber-200/80 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <h2 class="font-display text-base font-bold text-slate-800 mb-2.5 flex items-center gap-1.5">
+            <span>🎮</span> Training Mode
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2">
+            <!-- Mode 1: Steady Pace -->
+            <button data-mode="steady" class="mode-btn text-left p-2.5 rounded-2xl border-2 border-mint-400 bg-mint-100/50 transition flex items-start gap-2.5">
+              <span class="text-xl leading-none mt-0.5">🎯</span>
+              <div>
+                <div class="font-bold text-sm text-slate-800">Steady Pace (ORP Focus)</div>
+                <div class="text-[11px] text-slate-600 leading-snug">Constant WPM with coral center-letter anchoring to eliminate eye movement.</div>
+              </div>
+            </button>
+
+            <!-- Mode 2: Speed Up (Ramp) -->
+            <button data-mode="speedup" class="mode-btn text-left p-2.5 rounded-2xl border-2 border-slate-200 hover:border-coral-400 bg-slate-50/70 transition flex items-start gap-2.5">
+              <span class="text-xl leading-none mt-0.5">📈</span>
+              <div>
+                <div class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                  Speed Up (Turbo Ramp)
+                  <span class="text-[10px] px-1.5 py-0.2 bg-coral-500 text-white rounded-full font-bold">+20 WPM</span>
+                </div>
+                <div class="text-[11px] text-slate-600 leading-snug">Starts at your chosen speed and accelerates automatically every 8 words up to 1,000 WPM!</div>
+              </div>
+            </button>
+
+            <!-- Mode 3: Chunking -->
+            <button data-mode="chunking" class="mode-btn text-left p-2.5 rounded-2xl border-2 border-slate-200 hover:border-skybright-400 bg-slate-50/70 transition flex items-start gap-2.5">
+              <span class="text-xl leading-none mt-0.5">🧩</span>
+              <div>
+                <div class="font-bold text-sm text-slate-800">Word Chunking (3-Word Span)</div>
+                <div class="text-[11px] text-slate-600 leading-snug">Flashes 3 words at once to widen peripheral vision and silence inner speech.</div>
+              </div>
+            </button>
+
+            <!-- Mode 4: Highlight Sweep -->
+            <button data-mode="sweep" class="mode-btn text-left p-2.5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-slate-50/70 transition flex items-start gap-2.5">
+              <span class="text-xl leading-none mt-0.5">🔦</span>
+              <div>
+                <div class="font-bold text-sm text-slate-800">Paragraph Pacer Sweep</div>
+                <div class="text-[11px] text-slate-600 leading-snug">Highlights words across a full paragraph so you practice smooth forward tracking.</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Extra Smart Pacing Toggle -->
+        <div class="mt-3 pt-2.5 border-t border-amber-100 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-slate-700">Smart Punctuation Pause</div>
+            <div class="text-[10px] text-slate-500">Micro-pause on periods &amp; commas for comprehension</div>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+            <input id="smartPauseToggle" type="checkbox" checked class="sr-only peer">
+            <div class="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-mint-500"></div>
+          </label>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- MODAL 1: HOW SPEED READING WORKS GUIDE -->
+  <div id="guideModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 border-2 border-amber-300 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-display text-2xl font-bold text-slate-800 flex items-center gap-2">
+          <span>☀️</span> How to Double Your Reading Speed
+        </h2>
+        <button id="closeGuideBtn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-coral-600 font-bold">✕</button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-600">
+        <div class="p-3 rounded-2xl bg-sunny-50 border border-amber-200">
+          <div class="font-bold text-slate-800 mb-0.5">1. Lock onto the Coral Letter (ORP)</div>
+          <p class="text-xs">Normal reading wastes 30% of your time jumping your eyes from word to word. By placing the <strong>Optimal Recognition Point</strong> in the exact same spot, your eyes stay still and absorb words effortlessly.</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-skybright-100/60 border border-skybright-400/40">
+          <div class="font-bold text-slate-800 mb-0.5">2. Quiet Your Inner Voice (Subvocalization)</div>
+          <p class="text-xs">Most people read at 200–250 WPM because they "speak" every word in their head. Pushing the speed above <strong>400+ WPM</strong> forces your brain to recognize word shapes visually rather than sounding them out.</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-mint-100/60 border border-mint-400/40">
+          <div class="font-bold text-slate-800 mb-0.5">3. Use "Speed Up" Mode to Stretch Your Brain</div>
+          <p class="text-xs">Start at a comfortable pace (e.g. 250 WPM) in <strong>Speed Up Mode</strong>. After reaching 500+ WPM for 30 seconds, dropping back down to 350 WPM will feel effortless and slow!</p>
+        </div>
+      </div>
+      <div class="mt-4 flex justify-end">
+        <button id="gotItGuideBtn" class="px-5 py-2 rounded-xl bg-coral-500 hover:bg-coral-600 text-white font-bold text-sm shadow">Got It, Let's Train!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PASTE CUSTOM TEXT -->
+  <div id="customTextModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 border-2 border-mint-400 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-display text-2xl font-bold text-slate-800 flex items-center gap-2">
+          <span>✏️</span> Load Your Own Text
+        </h2>
+        <button id="closeCustomBtn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-coral-600 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-2">Paste an article, study notes, or book excerpt below to practice speed reading with your own material:</p>
+      <textarea id="customTextArea" rows="6" placeholder="Paste or type your paragraph here..." class="w-full p-3 rounded-2xl bg-sunny-50 border border-amber-300 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-mint-500"></textarea>
+      <div class="mt-3 flex items-center justify-between">
+        <span id="customWordCountHint" class="text-xs font-semibold text-slate-400">0 words</span>
+        <div class="flex gap-2">
+          <button id="cancelCustomBtn" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Cancel</button>
+          <button id="saveCustomBtn" class="px-5 py-2 rounded-xl bg-mint-500 hover:bg-mint-600 text-white font-bold text-xs shadow">Load into Reader</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BUILT-IN SPEED READING LESSONS & DYNAMIC PARAGRAPH GENERATOR
+    // =========================================================================
+    const BUILTIN_PASSAGES = [
+      {
+        id: 'lesson-1',
+        category: 'Lesson 1',
+        title: 'Lesson 1: Silencing Your Inner Voice',
+        text: "Most people read at roughly the same speed they speak aloud, around two hundred words per minute. That happens because we silently pronounce every single word inside our heads, a habit called subvocalization. While sounding out words helps us learn to read as children, it becomes a major speed limit for adults. Your visual brain can recognize words and concepts far faster than your vocal cords could ever speak them. By relaxing your jaw and letting words flash smoothly across your field of vision, you bypass the inner narrator and absorb ideas directly.",
+        quiz: {
+          question: "What is the main speed limit that keeps most adults around 200 WPM?",
+          options: [
+            "Subvocalization — silently pronouncing every word in your head",
+            "Blinking too frequently between paragraphs",
+            "Reading in bright daylight instead of dim rooms"
+          ],
+          correctIndex: 0
+        }
+      },
+      {
+        id: 'lesson-2',
+        category: 'Lesson 2',
+        title: 'Lesson 2: The Optimal Recognition Point',
+        text: "When you read a normal printed page, your eyes do not glide smoothly across each line. Instead, they make rapid jerky jumps called saccades, pausing briefly four or five times per sentence. Nearly a third of your reading time is wasted just moving your eyeballs from word to word. Rapid Serial Visual Presentation solves this problem by delivering each word to one fixed location. Notice the bright coral letter near the center of every word. That is the Optimal Recognition Point, the exact spot where your brain decodes a word fastest.",
+        quiz: {
+          question: "How does Rapid Serial Visual Presentation (RSVP) save reading time?",
+          options: [
+            "It removes all vowels from long words",
+            "It eliminates eye jumps by placing words in one fixed spot",
+            "It automatically translates paragraphs into bullet points"
+          ],
+          correctIndex: 1
+        }
+      },
+      {
+        id: 'lesson-3',
+        category: 'Lesson 3',
+        title: 'Lesson 3: Stopping Back-Skipping (Regression)',
+        text: "Have you ever reached the bottom of a page only to realize your mind wandered, forcing you to reread the same paragraph twice? This backward eye movement is known as regression, and it quietly steals up to twenty percent of your reading time. Often, readers back-skip out of pure habit rather than actual confusion. Training with a steady forward pacer builds trust in your comprehension. When you know a word will not wait for you, your focus sharpens immediately and your brain locks onto the flow of meaning.",
+        quiz: {
+          question: "What is 'regression' in reading?",
+          options: [
+            "Forgetting a book's title after finishing it",
+            "Habitually jumping backward to reread words you already passed",
+            "Reading only the first and last sentences of a chapter"
+          ],
+          correctIndex: 1
+        }
+      },
+      {
+        id: 'lesson-4',
+        category: 'Lesson 4',
+        title: 'Lesson 4: Expanding Your Visual Span',
+        text: "Beginner readers look at one word at a time, almost like looking through a narrow drinking straw. Skilled speed readers widen their peripheral focus so they capture three or four words in a single glance. Instead of seeing isolated bricks, you begin seeing entire phrases and complete thoughts at once. Try switching to Word Chunking mode after finishing this passage. At first, three words at once may feel brisk, but within two minutes your brain adapts and starts processing clusters effortlessly.",
+        quiz: {
+          question: "How do skilled speed readers view text compared to beginners?",
+          options: [
+            "They capture clusters of 3 to 4 words at once using peripheral vision",
+            "They read every page from right to left",
+            "They close one eye to double their focus"
+          ],
+          correctIndex: 0
+        }
+      }
+    ];
+
+    // Modular Sentence Components for Fresh Dynamic Paragraphs
+    const DYNAMIC_TOPICS = [
+      {
+        theme: "Space & Astronomy",
+        openers: [
+          "High above Earth's atmosphere, astronomers have discovered that neutron stars can spin more than seven hundred times every single second.",
+          "On Mars, dust storms occasionally grow so vast that they wrap around the entire planet for weeks at a time.",
+          "Deep inside the sunlit clouds of Jupiter, lightning bolts strike with ten times the energy of any storm on Earth."
+        ],
+        middles: [
+          "Light traveling from distant galaxies carries a chemical fingerprint that reveals what stars were burning billions of years ago.",
+          "Modern space telescopes use gold-coated mirrors cooled near absolute zero to detect faint heat signatures from newborn planets.",
+          "Engineers designing lunar habitats must account for razor-sharp moon dust and dramatic swings between boiling days and freezing nights."
+        ],
+        closers: [
+          "Every new discovery reminds us how much of our cosmic neighborhood still waits to be explored.",
+          "With each launch, humanity turns science fiction into everyday engineering reality.",
+          "Looking upward with curiosity has always sparked our greatest breakthroughs in science."
+        ],
+        quiz: {
+          question: "What did the generated space passage highlight?",
+          options: [
+            "Extreme cosmic phenomena and how scientists observe distant worlds",
+            "How to bake sourdough bread in zero gravity",
+            "The history of nineteenth-century steam locomotives"
+          ],
+          correctIndex: 0
+        }
+      },
+      {
+        theme: "Ocean Wonders",
+        openers: [
+          "Beneath the sunlit surface of the Pacific Ocean, giant kelp forests grow up to two feet in a single day.",
+          "Octopuses possess three hearts, blue copper-based blood, and neurons distributed throughout all eight flexible arms.",
+          "In the pitch-black midnight zone of the deep sea, nearly eighty percent of creatures produce their own living bioluminescent light."
+        ],
+        middles: [
+          "Whales communicate across entire ocean basins using low-frequency songs that travel hundreds of miles through cold water.",
+          "Coral reefs cover less than one percent of the seafloor yet provide shelter and food for a quarter of all marine species.",
+          "Deep-diving submersibles continue to uncover hydrothermal vents teeming with vibrant life that thrives without sunlight."
+        ],
+        closers: [
+          "Protecting these underwater ecosystems keeps our planet's climate balanced and thriving.",
+          "Even today, we have better maps of the surface of Mars than of Earth's deepest ocean trenches.",
+          "The ocean remains a vibrant frontier brimming with biological ingenuity."
+        ],
+        quiz: {
+          question: "Which fascinating ocean fact was mentioned in the passage?",
+          options: [
+            "Deep-sea organisms use bioluminescence and marine ecosystems support immense biodiversity",
+            "Freshwater lakes contain more salt than the Pacific Ocean",
+            "Sharks hibernate inside underwater caves every winter"
+          ],
+          correctIndex: 0
+        }
+      },
+      {
+        theme: "Brain & Music",
+        openers: [
+          "Listening to an upbeat melody triggers an immediate wave of dopamine across the brain's reward and motor networks.",
+          "When musicians improvise together, the language centers of their brains quiet down while self-expression circuits light up.",
+          "Practicing a new skill for just twenty focused minutes a day strengthens myelin insulation around neural pathways."
+        ],
+        middles: [
+          "Rhythm naturally synchronizes our breathing and heart rate, which explains why steady tempo music boosts athletic endurance.",
+          "Sleep plays a vital role in learning by replaying the day's patterns and locking fresh memories into long-term storage.",
+          "Curiosity acts like mental fertilizer, priming the hippocampus to absorb unfamiliar facts with far less effort."
+        ],
+        closers: [
+          "Just like strengthening a muscle, training your brain with playful daily challenges unlocks surprising speed.",
+          "Small, consistent habits always outperform marathon cramming sessions over the long run.",
+          "Your brain remains remarkably adaptable at every stage of life."
+        ],
+        quiz: {
+          question: "According to the passage, what strengthens neural pathways and memory?",
+          options: [
+            "Focused daily practice, curiosity, and restorative sleep",
+            "Avoiding all music while studying",
+            "Reading only once a month for eight hours"
+          ],
+          correctIndex: 0
+        }
+      },
+      {
+        theme: "Nature & Ingenuity",
+        openers: [
+          "Honeybees communicate the exact direction and distance of blooming flowers by performing a figure-eight waggle dance inside the hive.",
+          "Architects studied termite mounds in Zimbabwe to design office buildings that stay cool without traditional air conditioning.",
+          "Migrating monarch butterflies navigate three thousand miles across North America using an internal sun compass."
+        ],
+        middles: [
+          "Lotus leaves stay spotless in muddy ponds because microscopic waxy bumps cause water droplets to roll away with every speck of dust.",
+          "High-speed train engineers reshaped bullet train noses after kingfisher beaks to eliminate loud sonic booms exiting tunnels.",
+          "Forest trees share nutrients and warning signals through an underground fungal network often nicknamed the wood wide web."
+        ],
+        closers: [
+          "Nature has spent millions of years testing elegant solutions to complex engineering problems.",
+          "Paying close attention to the natural world often reveals the smartest designs.",
+          "Biomimicry proves that sustainability and high performance go hand in hand."
+        ],
+        quiz: {
+          question: "What was the central theme of the passage you just read?",
+          options: [
+            "Clever biological adaptations in nature and how humans learn from them",
+            "How to build a backyard swimming pool",
+            "The rules of competitive speed chess"
+          ],
+          correctIndex: 0
+        }
+      }
+    ];
+
+    const QUICK_TIPS = [
+      "<strong>Pro Tip:</strong> Keep your eyes locked on the <span class='text-coral-500 font-bold'>coral center letter</span>—don't say the words in your head!",
+      "<strong>Turbo Trick:</strong> Try <strong>Speed Up Mode</strong> at 250 WPM. After hitting 500+ WPM, 350 WPM will feel super relaxed!",
+      "<strong>Relax Your Face:</strong> Unclench your jaw and rest your tongue on the roof of your mouth to stop silent subvocalization.",
+      "<strong>Chunking Power:</strong> Switch to <strong>Word Chunking</strong> mode to train your eyes to absorb 3 words in a single snapshot.",
+      "<strong>Keyboard Flow:</strong> Press <kbd class='px-1.5 py-0.5 bg-slate-100 rounded border text-[10px]'>Space</kbd> anytime to pause or resume instantly."
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      passages: [...BUILTIN_PASSAGES],
+      currentPassageId: 'lesson-1',
+      words: [],
+      currentIndex: 0,
+      isPlaying: false,
+      baseWpm: 250,
+      currentWpm: 250,
+      mode: 'steady', // 'steady' | 'speedup' | 'chunking' | 'sweep'
+      smartPause: true,
+      timerId: null,
+      wordsReadInSession: 0,
+      wpmSumInSession: 0,
+      tipIndex: 0
+    };
+
+    // =========================================================================
+    // 3. DOM ELEMENTS
+    // =========================================================================
+    const els = {
+      passageSelect: document.getElementById('passageSelect'),
+      generateBtn: document.getElementById('generateBtn'),
+      liveWpmDisplay: document.getElementById('liveWpmDisplay'),
+      wpmCounterCard: document.getElementById('wpmCounterCard'),
+      livePulseDot: document.getElementById('livePulseDot'),
+      speedRankBadge: document.getElementById('speedRankBadge'),
+      msPerWordDisplay: document.getElementById('msPerWordDisplay'),
+      activeModeBadge: document.getElementById('activeModeBadge'),
+      passageCategoryBadge: document.getElementById('passageCategoryBadge'),
+      currentWordIdxDisplay: document.getElementById('currentWordIdxDisplay'),
+      totalWordsDisplay: document.getElementById('totalWordsDisplay'),
+      timeRemainingDisplay: document.getElementById('timeRemainingDisplay'),
+      rsvpStage: document.getElementById('rsvpStage'),
+      wordDisplay: document.getElementById('wordDisplay'),
+      sweepStage: document.getElementById('sweepStage'),
+      quizStage: document.getElementById('quizStage'),
+      finalStatsSummary: document.getElementById('finalStatsSummary'),
+      quizQuestionTitle: document.getElementById('quizQuestionTitle'),
+      quizOptionsContainer: document.getElementById('quizOptionsContainer'),
+      quizFeedback: document.getElementById('quizFeedback'),
+      replayPassageBtn: document.getElementById('replayPassageBtn'),
+      nextPassageBtn: document.getElementById('nextPassageBtn'),
+      progressBar: document.getElementById('progressBar'),
+      startBtn: document.getElementById('startBtn'),
+      startBtnLabel: document.getElementById('startBtnLabel'),
+      stopBtn: document.getElementById('stopBtn'),
+      resetBtn: document.getElementById('resetBtn'),
+      stepBackBtn: document.getElementById('stepBackBtn'),
+      stepForwardBtn: document.getElementById('stepForwardBtn'),
+      wpmSlider: document.getElementById('wpmSlider'),
+      wpmNumberInput: document.getElementById('wpmNumberInput'),
+      presetBtns: document.querySelectorAll('.speed-preset'),
+      modeBtns: document.querySelectorAll('.mode-btn'),
+      smartPauseToggle: document.getElementById('smartPauseToggle'),
+      liveTipText: document.getElementById('liveTipText'),
+      // Modals
+      guideModal: document.getElementById('guideModal'),
+      openGuideBtn: document.getElementById('openGuideBtn'),
+      closeGuideBtn: document.getElementById('closeGuideBtn'),
+      gotItGuideBtn: document.getElementById('gotItGuideBtn'),
+      customTextModal: document.getElementById('customTextModal'),
+      openCustomTextBtn: document.getElementById('openCustomTextBtn'),
+      closeCustomBtn: document.getElementById('closeCustomBtn'),
+      cancelCustomBtn: document.getElementById('cancelCustomBtn'),
+      saveCustomBtn: document.getElementById('saveCustomBtn'),
+      customTextArea: document.getElementById('customTextArea'),
+      customWordCountHint: document.getElementById('customWordCountHint'),
+    };
+
+    // =========================================================================
+    // 4. CORE HELPERS (ORP FORMATTING, SPEED RANKS, PARAGRAPH GENERATION)
+    // =========================================================================
+    function getSpeedRank(wpm) {
+      if (wpm < 180) return { label: 'Relaxed Warmup', classes: 'bg-mint-100 text-mint-600' };
+      if (wpm < 300) return { label: 'Average Reader', classes: 'bg-skybright-100 text-skybright-600' };
+      if (wpm < 450) return { label: 'Fast Reader', classes: 'bg-sunny-200 text-amber-800' };
+      if (wpm < 700) return { label: 'Speed Demon', classes: 'bg-orange-100 text-orange-700' };
+      return { label: '⚡ Superhuman', classes: 'bg-rose-100 text-coral-600' };
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /**
+     * Formats a single word with an Optimal Recognition Point (ORP) coral pivot character
+     * aligned to the exact center of the reading window.
+     */
+    function formatWordWithORP(word) {
+      if (!word) return '';
+      // Find index of the optimal recognition character (roughly 35% into the word)
+      const cleanLen = word.replace(/[^a-zA-Z0-9]/g, '').length;
+      let pivotIdx = 0;
+      if (cleanLen <= 1) pivotIdx = 0;
+      else if (cleanLen <= 5) pivotIdx = 1;
+      else if (cleanLen <= 9) pivotIdx = 2;
+      else if (cleanLen <= 13) pivotIdx = 3;
+      else pivotIdx = 4;
+
+      if (pivotIdx >= word.length) pivotIdx = Math.floor(word.length / 2);
+
+      const leftPart = escapeHtml(word.slice(0, pivotIdx));
+      const pivotChar = escapeHtml(word[pivotIdx]);
+      const rightPart = escapeHtml(word.slice(pivotIdx + 1));
+
+      return `
+        <div class="orp-container">
+          <span class="orp-left">${leftPart}</span>
+          <span class="orp-pivot">${pivotChar}</span>
+          <span class="orp-right">${rightPart}</span>
+        </div>
+      `;
+    }
+
+    /**
+     * Generates a brand-new, coherent multi-sentence paragraph on a random topic
+     */
+    let generatedCounter = 1;
+    function generateDynamicPassage() {
+      const topicObj = DYNAMIC_TOPICS[Math.floor(Math.random() * DYNAMIC_TOPICS.length)];
+      const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+      // Combine 4 distinct sentences so the paragraph has great rhythm and length (~75-95 words)
+      const s1 = pick(topicObj.openers);
+      const middlesShuffled = [...topicObj.middles].sort(() => Math.random() - 0.5);
+      const s2 = middlesShuffled[0];
+      const s3 = middlesShuffled[1];
+      const s4 = pick(topicObj.closers);
+
+      const fullText = `${s1} ${s2} ${s3} ${s4}`;
+      const newId = `gen-${Date.now()}`;
+      const newPassage = {
+        id: newId,
+        category: topicObj.theme,
+        title: `✨ Practice #${generatedCounter++}: ${topicObj.theme}`,
+        text: fullText,
+        quiz: topicObj.quiz
+      };
+
+      state.passages.unshift(newPassage);
+      populatePassageDropdown();
+      loadPassage(newId);
+    }
+
+    function populatePassageDropdown() {
+      els.passageSelect.innerHTML = '';
+      state.passages.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = p.title;
+        if (p.id === state.currentPassageId) opt.selected = true;
+        els.passageSelect.appendChild(opt);
+      });
+    }
+
+    // =========================================================================
+    // 5. RENDERING & PLAYBACK ENGINE
+    // =========================================================================
+    function updateWpmUI(wpm, animate = false) {
+      const clamped = Math.max(100, Math.min(1000, Math.round(wpm)));
+      state.currentWpm = clamped;
+      els.liveWpmDisplay.textContent = clamped;
+      els.msPerWordDisplay.textContent = Math.round(60000 / clamped);
+
+      const rank = getSpeedRank(clamped);
+      els.speedRankBadge.textContent = rank.label;
+      els.speedRankBadge.className = `inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${rank.classes}`;
+
+      if (animate) {
+        els.wpmCounterCard.classList.remove('wpm-bump');
+        void els.wpmCounterCard.offsetWidth; // trigger reflow
+        els.wpmCounterCard.classList.add('wpm-bump');
+      }
+    }
+
+    function setBaseSpeed(newSpeed) {
+      const clamped = Math.max(100, Math.min(1000, Math.round(newSpeed / 10) * 10));
+      state.baseWpm = clamped;
+      els.wpmSlider.value = clamped;
+      els.wpmNumberInput.value = clamped;
+
+      // Update active preset styling
+      els.presetBtns.forEach(btn => {
+        const btnSpeed = Number(btn.dataset.speed);
+        if (btnSpeed === clamped) {
+          btn.classList.add('ring-2', 'ring-slate-700', 'scale-105');
+        } else {
+          btn.classList.remove('ring-2', 'ring-slate-700', 'scale-105');
+        }
+      });
+
+      if (!state.isPlaying || state.mode !== 'speedup') {
+        updateWpmUI(clamped, false);
+      }
+      updateProgressStats();
+    }
+
+    function loadPassage(id) {
+      stopPlayback();
+      state.currentPassageId = id;
+      const passage = state.passages.find(p => p.id === id) || state.passages[0];
+      state.words = passage.text.trim().split(/\s+/).filter(Boolean);
+      state.currentIndex = 0;
+      state.wordsReadInSession = 0;
+      state.wpmSumInSession = 0;
+
+      els.passageCategoryBadge.textContent = passage.category;
+      els.quizStage.classList.add('hidden');
+      updateStageVisibility();
+      buildSweepParagraph();
+      renderCurrentFrame(true);
+      updateWpmUI(state.baseWpm, false);
+      updateProgressStats();
+    }
+
+    function updateStageVisibility() {
+      els.quizStage.classList.add('hidden');
+      if (state.mode === 'sweep') {
+        els.rsvpStage.classList.add('hidden');
+        els.sweepStage.classList.remove('hidden');
+      } else {
+        els.sweepStage.classList.add('hidden');
+        els.rsvpStage.classList.remove('hidden');
+      }
+    }
+
+    function buildSweepParagraph() {
+      els.sweepStage.innerHTML = state.words
+        .map((w, idx) => `<span id="sweep-w-${idx}" class="sweep-word">${escapeHtml(w)}</span>`)
+        .join(' ');
+    }
+
+    function renderCurrentFrame(isIdle = false) {
+      if (state.words.length === 0) return;
+
+      if (state.mode === 'sweep') {
+        // Highlight current word in paragraph
+        const allSpans = els.sweepStage.querySelectorAll('.sweep-word');
+        allSpans.forEach((span, idx) => {
+          span.classList.remove('sweep-word-active', 'sweep-word-past');
+          if (!isIdle && idx === state.currentIndex) {
+            span.classList.add('sweep-word-active');
+            span.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          } else if (idx < state.currentIndex) {
+            span.classList.add('sweep-word-past');
+          }
+        });
+        return;
+      }
+
+      if (isIdle && state.currentIndex === 0) {
+        els.wordDisplay.innerHTML = `<span class="text-slate-400 text-2xl sm:text-3xl font-display">Press <span class="text-mint-600">Start</span> to begin!</span>`;
+        els.wordDisplay.className = "font-sans text-4xl sm:text-6xl font-bold tracking-tight text-slate-800 w-full text-center";
+        return;
+      }
+
+      if (state.mode === 'chunking') {
+        // Show 3 words at once with the middle word highlighted in coral
+        const w1 = state.words[state.currentIndex] || '';
+        const w2 = state.words[state.currentIndex + 1] || '';
+        const w3 = state.words[state.currentIndex + 2] || '';
+        els.wordDisplay.className = "font-sans text-3xl sm:text-5xl font-bold tracking-tight text-slate-800 w-full text-center flex items-center justify-center gap-3 flex-wrap";
+        els.wordDisplay.innerHTML = `
+          <span>${escapeHtml(w1)}</span>
+          <span class="text-coral-500">${escapeHtml(w2)}</span>
+          <span>${escapeHtml(w3)}</span>
+        `;
+      } else {
+        // Single word ORP alignment (Steady & Speed Up modes)
+        const currentWord = state.words[state.currentIndex] || '';
+        els.wordDisplay.className = "font-sans text-4xl sm:text-6xl font-bold tracking-tight text-slate-800 w-full text-center";
+        els.wordDisplay.innerHTML = formatWordWithORP(currentWord);
+      }
+    }
+
+    function updateProgressStats() {
+      const total = state.words.length;
+      const shownIdx = Math.min(state.currentIndex, total);
+      els.currentWordIdxDisplay.textContent = shownIdx;
+      els.totalWordsDisplay.textContent = total;
+
+      const pct = total > 0 ? Math.min(100, (shownIdx / total) * 100) : 0;
+      els.progressBar.style.width = `${pct}%`;
+
+      const remainingWords = Math.max(0, total - shownIdx);
+      const secondsLeft = Math.ceil((remainingWords / Math.max(100, state.currentWpm)) * 60);
+      const mins = Math.floor(secondsLeft / 60);
+      const secs = secondsLeft % 60;
+      els.timeRemainingDisplay.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function calculateStepDelay(wordChunkText, stepWordCount) {
+      // Base ms per word = 60,000 / WPM
+      const baseMsPerWord = 60000 / state.currentWpm;
+      let delay = baseMsPerWord * stepWordCount;
+
+      if (state.smartPause) {
+        // Add gentle breathing room on punctuation & long words
+        if (/[.!?]["']?$/.test(wordChunkText)) {
+          delay *= 1.55;
+        } else if (/[,;:—-]["']?$/.test(wordChunkText)) {
+          delay *= 1.25;
+        } else if (wordChunkText.length >= 10 && stepWordCount === 1) {
+          delay *= 1.15;
+        }
+      }
+      return Math.max(45, delay);
+    }
+
+    function scheduleNextTick() {
+      if (!state.isPlaying) return;
+
+      if (state.currentIndex >= state.words.length) {
+        finishPassage();
+        return;
+      }
+
+      renderCurrentFrame(false);
+      updateProgressStats();
+
+      const stepSize = state.mode === 'chunking' ? 3 : 1;
+      const chunkSlice = state.words.slice(state.currentIndex, state.currentIndex + stepSize);
+      const chunkText = chunkSlice.join(' ');
+
+      // Track average WPM stats
+      state.wordsReadInSession += chunkSlice.length;
+      state.wpmSumInSession += state.currentWpm * chunkSlice.length;
+
+      // Speed Up Mode: accelerate by +20 WPM every 8 words read!
+      if (state.mode === 'speedup' && state.wordsReadInSession > 0 && state.wordsReadInSession % 8 === 0) {
+        if (state.currentWpm < 1000) {
+          updateWpmUI(Math.min(1000, state.currentWpm + 20), true);
+        }
+      }
+
+      const delay = calculateStepDelay(chunkText, chunkSlice.length);
+
+      state.timerId = setTimeout(() => {
+        state.currentIndex += stepSize;
+        scheduleNextTick();
+      }, delay);
+    }
+
+    function startPlayback() {
+      if (state.isPlaying) return;
+
+      // If already finished, restart from beginning
+      if (state.currentIndex >= state.words.length) {
+        state.currentIndex = 0;
+        state.wordsReadInSession = 0;
+        state.wpmSumInSession = 0;
+        updateWpmUI(state.baseWpm, false);
+      }
+
+      updateStageVisibility();
+      state.isPlaying = true;
+      els.startBtn.disabled = true;
+      els.startBtn.classList.add('opacity-50', 'pointer-events-none');
+      els.stopBtn.disabled = false;
+      els.livePulseDot.className = 'w-2.5 h-2.5 rounded-full bg-mint-500 animate-ping inline-block';
+
+      scheduleNextTick();
+    }
+
+    function stopPlayback() {
+      state.isPlaying = false;
+      if (state.timerId) {
+        clearTimeout(state.timerId);
+        state.timerId = null;
+      }
+      els.startBtn.disabled = false;
+      els.startBtn.classList.remove('opacity-50', 'pointer-events-none');
+      els.startBtnLabel.textContent = state.currentIndex > 0 && state.currentIndex < state.words.length ? 'Resume' : 'Start';
+      els.stopBtn.disabled = true;
+      els.livePulseDot.className = 'w-2 h-2 rounded-full bg-slate-300 inline-block';
+    }
+
+    function resetPlayback() {
+      stopPlayback();
+      state.currentIndex = 0;
+      state.wordsReadInSession = 0;
+      state.wpmSumInSession = 0;
+      els.startBtnLabel.textContent = 'Start';
+      updateWpmUI(state.baseWpm, false);
+      updateStageVisibility();
+      renderCurrentFrame(true);
+      updateProgressStats();
+    }
+
+    function finishPassage() {
+      stopPlayback();
+      state.currentIndex = state.words.length;
+      updateProgressStats();
+      els.startBtnLabel.textContent = 'Start';
+
+      const avgWpm = state.wordsReadInSession > 0
+        ? Math.round(state.wpmSumInSession / state.wordsReadInSession)
+        : state.currentWpm;
+
+      els.finalStatsSummary.textContent = `⚡ Avg Speed: ${avgWpm} WPM • Peak: ${state.currentWpm} WPM`;
+
+      // Show Quiz / Completion Card
+      const passage = state.passages.find(p => p.id === state.currentPassageId);
+      els.rsvpStage.classList.add('hidden');
+      els.sweepStage.classList.add('hidden');
+      els.quizStage.classList.remove('hidden');
+      els.quizFeedback.classList.add('hidden');
+
+      if (passage && passage.quiz) {
+        els.quizQuestionTitle.textContent = `🧠 Quick Check: ${passage.quiz.question}`;
+        els.quizOptionsContainer.innerHTML = '';
+        passage.quiz.options.forEach((optText, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'w-full text-left px-3.5 py-2 rounded-xl bg-white hover:bg-sunny-100 border border-amber-200 text-xs sm:text-sm font-semibold text-slate-700 transition';
+          btn.textContent = optText;
+          btn.addEventListener('click', () => {
+            const allBtns = els.quizOptionsContainer.querySelectorAll('button');
+            allBtns.forEach(b => b.disabled = true);
+            els.quizFeedback.classList.remove('hidden');
+            if (idx === passage.quiz.correctIndex) {
+              btn.classList.add('!bg-mint-500', '!text-white', '!border-mint-600');
+              els.quizFeedback.textContent = '🌟 Spot on! Your comprehension kept up with your reading speed!';
+              els.quizFeedback.className = 'text-xs font-bold mb-2 text-mint-600';
+            } else {
+              btn.classList.add('!bg-coral-500', '!text-white', '!border-coral-600');
+              allBtns[passage.quiz.correctIndex].classList.add('!bg-mint-100', '!border-mint-500');
+              els.quizFeedback.textContent = '💡 Not quite—try reading it again 30 WPM slower to lock in the details!';
+              els.quizFeedback.className = 'text-xs font-bold mb-2 text-coral-600';
+            }
+          });
+          els.quizOptionsContainer.appendChild(btn);
+        });
+      } else {
+        els.quizQuestionTitle.textContent = '🎉 Awesome job finishing your custom passage!';
+        els.quizOptionsContainer.innerHTML = `<p class="text-xs text-slate-600">Try bumping the slider up by +50 WPM and reading it once more to stretch your visual speed.</p>`;
+      }
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS
+    // =========================================================================
+    els.startBtn.addEventListener('click', startPlayback);
+    els.stopBtn.addEventListener('click', stopPlayback);
+    els.resetBtn.addEventListener('click', resetPlayback);
+
+    els.stepBackBtn.addEventListener('click', () => {
+      state.currentIndex = Math.max(0, state.currentIndex - 5);
+      updateStageVisibility();
+      renderCurrentFrame(false);
+      updateProgressStats();
+    });
+
+    els.stepForwardBtn.addEventListener('click', () => {
+      state.currentIndex = Math.min(state.words.length - 1, state.currentIndex + 5);
+      updateStageVisibility();
+      renderCurrentFrame(false);
+      updateProgressStats();
+    });
+
+    els.wpmSlider.addEventListener('input', (e) => {
+      setBaseSpeed(Number(e.target.value));
+    });
+
+    els.wpmNumberInput.addEventListener('change', (e) => {
+      setBaseSpeed(Number(e.target.value) || 250);
+    });
+
+    els.presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setBaseSpeed(Number(btn.dataset.speed));
+      });
+    });
+
+    // Mode Selection
+    const MODE_BADGES = {
+      steady: { text: '🎯 Steady Pace', cls: 'px-2.5 py-1 rounded-full bg-mint-100 text-mint-600 font-bold' },
+      speedup: { text: '📈 Speed Up Ramp (+20 WPM)', cls: 'px-2.5 py-1 rounded-full bg-rose-100 text-coral-600 font-bold' },
+      chunking: { text: '🧩 3-Word Chunking', cls: 'px-2.5 py-1 rounded-full bg-skybright-100 text-skybright-600 font-bold' },
+      sweep: { text: '🔦 Paragraph Pacer Sweep', cls: 'px-2.5 py-1 rounded-full bg-sunny-200 text-amber-800 font-bold' }
+    };
+
+    els.modeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosenMode = btn.dataset.mode;
+        state.mode = chosenMode;
+
+        // Highlight active card
+        els.modeBtns.forEach(b => {
+          b.classList.remove('border-mint-400', 'bg-mint-100/50', 'border-coral-400', 'bg-rose-50/60', 'border-skybright-400', 'bg-skybright-100/50', 'border-amber-400', 'bg-sunny-100/70');
+          b.classList.add('border-slate-200', 'bg-slate-50/70');
+        });
+        btn.classList.remove('border-slate-200', 'bg-slate-50/70');
+        if (chosenMode === 'steady') btn.classList.add('border-mint-400', 'bg-mint-100/50');
+        if (chosenMode === 'speedup') btn.classList.add('border-coral-400', 'bg-rose-50/60');
+        if (chosenMode === 'chunking') btn.classList.add('border-skybright-400', 'bg-skybright-100/50');
+        if (chosenMode === 'sweep') btn.classList.add('border-amber-400', 'bg-sunny-100/70');
+
+        const badge = MODE_BADGES[chosenMode];
+        els.activeModeBadge.textContent = badge.text;
+        els.activeModeBadge.className = badge.cls;
+
+        if (chosenMode !== 'speedup') {
+          updateWpmUI(state.baseWpm, false);
+        }
+        updateStageVisibility();
+        renderCurrentFrame(!state.isPlaying && state.currentIndex === 0);
+      });
+    });
+
+    els.smartPauseToggle.addEventListener('change', (e) => {
+      state.smartPause = e.target.checked;
+    });
+
+    els.passageSelect.addEventListener('change', (e) => {
+      loadPassage(e.target.value);
+    });
+
+    els.generateBtn.addEventListener('click', () => {
+      generateDynamicPassage();
+    });
+
+    els.replayPassageBtn.addEventListener('click', () => {
+      resetPlayback();
+      startPlayback();
+    });
+
+    els.nextPassageBtn.addEventListener('click', () => {
+      const idx = state.passages.findIndex(p => p.id === state.currentPassageId);
+      if (idx >= 0 && idx < state.passages.length - 1) {
+        const nextId = state.passages[idx + 1].id;
+        els.passageSelect.value = nextId;
+        loadPassage(nextId);
+      } else {
+        generateDynamicPassage();
+      }
+    });
+
+    // Modals
+    els.openGuideBtn.addEventListener('click', () => els.guideModal.classList.remove('hidden'));
+    els.closeGuideBtn.addEventListener('click', () => els.guideModal.classList.add('hidden'));
+    els.gotItGuideBtn.addEventListener('click', () => els.guideModal.classList.add('hidden'));
+
+    els.openCustomTextBtn.addEventListener('click', () => {
+      stopPlayback();
+      els.customTextModal.classList.remove('hidden');
+      els.customTextArea.focus();
+    });
+    const closeCustomModal = () => els.customTextModal.classList.add('hidden');
+    els.closeCustomBtn.addEventListener('click', closeCustomModal);
+    els.cancelCustomBtn.addEventListener('click', closeCustomModal);
+
+    els.customTextArea.addEventListener('input', () => {
+      const count = els.customTextArea.value.trim().split(/\s+/).filter(Boolean).length;
+      els.customWordCountHint.textContent = `${count} word${count === 1 ? '' : 's'}`;
+    });
+
+    els.saveCustomBtn.addEventListener('click', () => {
+      const raw = els.customTextArea.value.trim();
+      if (!raw) return;
+      const customId = `custom-${Date.now()}`;
+      state.passages.unshift({
+        id: customId,
+        category: 'Custom Text',
+        title: `📝 Custom Text (${raw.split(/\s+/).length} words)`,
+        text: raw,
+        quiz: null
+      });
+      populatePassageDropdown();
+      loadPassage(customId);
+      closeCustomModal();
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      // Ignore shortcuts while typing in inputs or modals
+      if (['TEXTAREA', 'INPUT', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (!els.guideModal.classList.contains('hidden') || !els.customTextModal.classList.contains('hidden')) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (state.isPlaying) stopPlayback();
+        else startPlayback();
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        els.stepBackBtn.click();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        els.stepForwardBtn.click();
+      }
+    });
+
+    // Rotate header pro-tips every 12 seconds
+    setInterval(() => {
+      state.tipIndex = (state.tipIndex + 1) % QUICK_TIPS.length;
+      els.liveTipText.innerHTML = QUICK_TIPS[state.tipIndex];
+    }, 12000);
+
+    // =========================================================================
+    // 7. INITIALIZATION
+    // =========================================================================
+    populatePassageDropdown();
+    loadPassage('lesson-1');
+    setBaseSpeed(250);
+  </script>
+</body>
+</html>

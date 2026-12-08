@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Chronicle — Entertainment &amp; Sound Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper-bg: #f3ede0;
+      --paper-ink: #1a1815;
+      --studio-dark: #120f0d;
+      --brass-gold: #e5a93c;
+      --brass-glow: rgba(245, 185, 66, 0.72);
+      --vu-green: #38d399;
+      --vu-red: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--studio-dark);
+      color: var(--paper-ink);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Year-2000 Newsprint Broadsheet Masthead */
+    .newsprint-header {
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(26, 24, 21, 0.04) 1px, transparent 0),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.45), rgba(218, 207, 186, 0.45));
+      background-size: 16px 16px, 100% 100%;
+      border-bottom: 3px double #24201b;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      z-index: 30;
+    }
+
+    .font-masthead {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-mono-news {
+      font-family: 'Courier Prime', monospace;
+    }
+
+    /* Studio Interactive Viewport */
+    .studio-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: calc(100vh - 122px);
+      background: radial-gradient(circle at 50% 42%, #2c2119 0%, #17120e 68%, #0d0a08 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* Aspect-Locked Studio Canvas Container so SVG and Photo Overlays Stay 100% Aligned */
+    .studio-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: calc(100vh - 122px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .studio-scene-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 1920px;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 122px);
+      box-shadow: 0 0 80px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+    }
+
+    @media (max-aspect-ratio: 16/9) {
+      .studio-scene-wrapper {
+        width: 100vw;
+        height: auto;
+      }
+    }
+
+    @media (min-aspect-ratio: 16/9) {
+      .studio-scene-wrapper {
+        height: calc(100vh - 122px);
+        width: auto;
+      }
+    }
+
+    /* Interactive Hotspot Zones */
+    .studio-hotspot {
+      cursor: pointer;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    .hotspot-outline {
+      fill: rgba(229, 169, 60, 0.01);
+      stroke: rgba(229, 169, 60, 0.22);
+      stroke-width: 2.5;
+      stroke-dasharray: 8 6;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .studio-hotspot:hover .hotspot-outline,
+    .studio-hotspot:focus-visible .hotspot-outline,
+    .studio-hotspot.active-touch .hotspot-outline {
+      fill: rgba(245, 185, 66, 0.14);
+      stroke: #fbbf24;
+      stroke-width: 4;
+      stroke-dasharray: none;
+      filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.9));
+    }
+
+    .calibration-mode .hotspot-outline {
+      fill: rgba(56, 211, 153, 0.16);
+      stroke: #34d399;
+      stroke-width: 3;
+      stroke-dasharray: 6 4;
+    }
+
+    /* Station Number Pill inside SVG */
+    .station-pin {
+      transition: transform 0.25s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .studio-hotspot:hover .station-pin,
+    .studio-hotspot:focus-visible .station-pin {
+      transform: scale(1.16);
+    }
+
+    /* Reel-to-Reel Tape Spinning Animation */
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .tape-reel-left {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinReel 5.5s linear infinite;
+    }
+
+    .tape-reel-right {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinReel 4.2s linear infinite;
+    }
+
+    /* VU Meter Subtle Pulse */
+    @keyframes vuPulse {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+
+    .vu-glow {
+      animation: vuPulse 2.2s ease-in-out infinite;
+    }
+
+    /* Floating Newspaper + Brass Tooltip Card */
+    #studioTooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      max-width: 320px;
+    }
+
+    #studioTooltip.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Newsprint Button Styling */
+    .news-btn {
+      background-color: #ebe2cf;
+      border: 1.5px solid #2b2620;
+      color: #1a1815;
+      box-shadow: 2px 2px 0px #2b2620;
+      transition: all 0.15s ease;
+    }
+
+    .news-btn:hover {
+      background-color: #f8f3e8;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px #2b2620;
+    }
+
+    .news-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px #2b2620;
+    }
+
+    .news-btn.active {
+      background-color: #1f1b17;
+      color: #f5b942;
+      border-color: #f5b942;
+    }
+
+    /* Toast Notification */
+    #toastBanner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 70;
+    }
+
+    #toastBanner.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- YEAR-2000 BROADSHEET NEWSPAPER HEADER -->
+  <header class="newsprint-header w-full px-3 sm:px-6 py-2">
+    <!-- Top Utility Bar -->
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 border-b border-stone-800/40 pb-1.5 text-xs font-mono-news">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="news-btn px-2.5 py-1 rounded font-bold inline-flex items-center gap-1.5 text-xs">
+          <span>&larr;</span>
+          <span>Back to Front Page</span>
+        </a>
+        <span class="hidden md:inline text-stone-700 font-bold uppercase tracking-wider">Vol. CXLII &bull; No. 51,894</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-stone-900 text-amber-300 font-bold tracking-wider uppercase text-[11px] border border-amber-500/40">
+          Built By Gemini
+        </span>
+        <span class="hidden sm:inline text-stone-700">Price: 50&cent; &bull; Interactive Edition</span>
+      </div>
+    </div>
+
+    <!-- Main Newspaper Masthead Title -->
+    <div class="max-w-7xl mx-auto py-1.5 flex flex-col md:flex-row items-center justify-between gap-2">
+      <div class="text-center md:text-left">
+        <div class="flex items-center justify-center md:justify-start gap-2.5">
+          <h1 class="font-masthead font-black text-2xl sm:text-3xl lg:text-4xl tracking-tight text-stone-950 uppercase leading-none">
+            The Daily Chronicle
+          </h1>
+          <span class="px-2 py-0.5 text-[11px] font-mono-news font-bold uppercase bg-amber-800 text-amber-50 rounded">
+            Section E
+          </span>
+        </div>
+        <p class="font-mono-news text-xs sm:text-sm font-bold tracking-widest uppercase text-stone-800 mt-0.5">
+          Entertainment &amp; Sound Studio &mdash; Point &amp; Click Any Studio Station to Launch App
+        </p>
+      </div>
+
+      <!-- Studio Interactive Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-2 font-mono-news text-xs">
+        <button id="audioToggleBtn" type="button" class="news-btn px-2.5 py-1.5 rounded font-bold flex items-center gap-1.5" title="Toggle Web Audio Studio Feedback">
+          <span id="audioIcon">&#128266;</span>
+          <span id="audioLabel">Studio FX: ON</span>
+        </button>
+
+        <button id="calibrateToggleBtn" type="button" class="news-btn px-2.5 py-1.5 rounded font-bold flex items-center gap-1.5" title="Highlight & Inspect All 7 Interactive Zones">
+          <span>&#9881;</span>
+          <span>Hotspot Map</span>
+        </button>
+
+        <label for="customBgInput" class="news-btn px-2.5 py-1.5 rounded font-bold flex items-center gap-1.5 cursor-pointer" title="Load custom studio_bg.jpg artwork">
+          <span>&#128444;</span>
+          <span>Load Studio Image</span>
+        </label>
+        <input id="customBgInput" type="file" accept="image/*" class="hidden" />
+      </div>
+    </div>
+  </header>
+
+  <!-- FULL-SCREEN INTERACTIVE VINTAGE MUSIC STUDIO VIEWPORT -->
+  <main class="studio-viewport" id="studioViewport">
+    <div class="studio-stage">
+      <div class="studio-scene-wrapper rounded-none sm:rounded-lg border border-amber-500/25" id="studioSceneWrapper">
+
+        <!-- Optional Custom Background Image Layer (Auto-loads studio_bg.jpg if placed in same directory, or via file picker) -->
+        <img
+          id="customStudioImg"
+          src="studio_bg.jpg"
+          alt="Vintage Music Studio Backdrop"
+          class="hidden absolute inset-0 w-full h-full object-fill pointer-events-none select-none z-0"
+        />
+
+        <!-- FULL-VIEWPORT ILLUSTRATED SVG STUDIO & PRECISION INTERACTIVE OVERLAY -->
+        <svg
+          id="studioSvg"
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="none"
+          class="relative z-10 w-full h-full block"
+          role="application"
+          aria-label="Interactive Vintage Music Studio with 7 App Stations"
+        >
+          <defs>
+            <!-- Ambient Room Lighting Gradients -->
+            <radialGradient id="roomWarmGlow" cx="50%" cy="38%" r="65%">
+              <stop offset="0%" stop-color="#4a3321" />
+              <stop offset="55%" stop-color="#261a12" />
+              <stop offset="100%" stop-color="#110c09" />
+            </radialGradient>
+
+            <radialGradient id="spotlightLeft" cx="16%" cy="52%" r="28%">
+              <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="spotlightCenter" cx="50%" cy="64%" r="34%">
+              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+            </radialGradient>
+
+            <radialGradient id="spotlightRight" cx="84%" cy="52%" r="28%">
+              <stop offset="0%" stop-color="#f97316" stop-opacity="0.2" />
+              <stop offset="100%" stop-color="#f97316" stop-opacity="0" />
+            </radialGradient>
+
+            <linearGradient id="woodWall" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#3b2618" />
+              <stop offset="50%" stop-color="#2b1b11" />
+              <stop offset="100%" stop-color="#1c110a" />
+            </linearGradient>
+
+            <linearGradient id="hardwoodFloor" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#261810" />
+              <stop offset="45%" stop-color="#3a2417" />
+              <stop offset="100%" stop-color="#190f09" />
+            </linearGradient>
+
+            <linearGradient id="pianoGloss" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2e2d30" />
+              <stop offset="40%" stop-color="#121214" />
+              <stop offset="100%" stop-color="#080809" />
+            </linearGradient>
+
+            <linearGradient id="consoleSilver" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#68635e" />
+              <stop offset="25%" stop-color="#44403c" />
+              <stop offset="100%" stop-color="#262321" />
+            </linearGradient>
+
+            <linearGradient id="brassAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#b47b26" />
+              <stop offset="50%" stop-color="#f5c45e" />
+              <stop offset="100%" stop-color="#9e681b" />
+            </linearGradient>
+
+            <linearGradient id="drumShellRed" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6e1d1b" />
+              <stop offset="50%" stop-color="#b5332e" />
+              <stop offset="100%" stop-color="#571513" />
+            </linearGradient>
+          </defs>
+
+          <!-- ============================================================
+               LAYER 1: ILLUSTRATED STUDIO ARCHITECTURE (HIDDEN IF CUSTOM PHOTO LOADED)
+               ============================================================ -->
+          <g id="illustratedStudioArt">
+            <!-- Main Studio Back Wall -->
+            <rect x="0" y="0" width="1600" height="580" fill="url(#roomWarmGlow)" />
+
+            <!-- Wood Acoustic Slats Left & Right -->
+            <g opacity="0.72">
+              <rect x="20" y="40" width="320" height="500" rx="6" fill="url(#woodWall)" stroke="#4c3322" stroke-width="2" />
+              <line x1="60" y1="40" x2="60" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="100" y1="40" x2="100" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="140" y1="40" x2="140" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="180" y1="40" x2="180" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="220" y1="40" x2="220" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="260" y1="40" x2="260" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="300" y1="40" x2="300" y2="540" stroke="#160d08" stroke-width="3" />
+
+              <rect x="1260" y="40" width="320" height="500" rx="6" fill="url(#woodWall)" stroke="#4c3322" stroke-width="2" />
+              <line x1="1300" y1="40" x2="1300" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="1340" y1="40" x2="1340" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="1380" y1="40" x2="1380" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="1420" y1="40" x2="1420" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="1460" y1="40" x2="1460" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="1500" y1="40" x2="1500" y2="540" stroke="#160d08" stroke-width="3" />
+              <line x1="1540" y1="40" x2="1540" y2="540" stroke="#160d08" stroke-width="3" />
+            </g>
+
+            <!-- Control Room Glass Partition & Acoustic Diffusers -->
+            <rect x="370" y="55" width="860" height="295" rx="10" fill="#18222b" stroke="#57412e" stroke-width="8" />
+            <rect x="385" y="70" width="830" height="265" rx="4" fill="#1e2a36" opacity="0.88" />
+            <!-- Studio Monitor Speakers Mounted Upper Center -->
+            <g transform="translate(555, 86)">
+              <rect x="0" y="0" width="76" height="112" rx="6" fill="#1c1917" stroke="#78716c" stroke-width="2" />
+              <circle cx="38" cy="34" r="14" fill="#0c0a09" stroke="#d97706" stroke-width="2" />
+              <circle cx="38" cy="78" r="24" fill="#0c0a09" stroke="#a8a29e" stroke-width="2" />
+              <circle cx="38" cy="78" r="8" fill="#44403c" />
+            </g>
+            <g transform="translate(969, 86)">
+              <rect x="0" y="0" width="76" height="112" rx="6" fill="#1c1917" stroke="#78716c" stroke-width="2" />
+              <circle cx="38" cy="34" r="14" fill="#0c0a09" stroke="#d97706" stroke-width="2" />
+              <circle cx="38" cy="78" r="24" fill="#0c0a09" stroke="#a8a29e" stroke-width="2" />
+              <circle cx="38" cy="78" r="8" fill="#44403c" />
+            </g>
+
+            <!-- Glowing ON AIR Studio Sign -->
+            <g transform="translate(715, 84)">
+              <rect x="0" y="0" width="170" height="44" rx="6" fill="#230909" stroke="#7f1d1d" stroke-width="3" />
+              <text x="85" y="29" text-anchor="middle" fill="#ff4d4d" font-family="Courier Prime, monospace" font-weight="700" font-size="22" letter-spacing="4">ON AIR</text>
+            </g>
+
+            <!-- Framed Gold Records on Back Wall -->
+            <g transform="translate(740, 158)">
+              <rect x="0" y="0" width="52" height="52" rx="3" fill="#292524" stroke="#d97706" stroke-width="2" />
+              <circle cx="26" cy="26" r="18" fill="#fbbf24" />
+              <circle cx="26" cy="26" r="5" fill="#1c1917" />
+              <rect x="68" y="0" width="52" height="52" rx="3" fill="#292524" stroke="#d97706" stroke-width="2" />
+              <circle cx="94" cy="26" r="18" fill="#e5e7eb" />
+              <circle cx="94" cy="26" r="5" fill="#1c1917" />
+            </g>
+
+            <!-- Hardwood Studio Floor -->
+            <polygon points="0,550 1600,550 1600,900 0,900" fill="url(#hardwoodFloor)" />
+            <line x1="0" y1="550" x2="1600" y2="550" stroke="#5c3d28" stroke-width="4" />
+            <!-- Perspective Floor Planks -->
+            <g stroke="#140c07" stroke-width="2" opacity="0.55">
+              <line x1="250" y1="550" x2="40" y2="900" />
+              <line x1="480" y1="550" x2="360" y2="900" />
+              <line x1="700" y1="550" x2="660" y2="900" />
+              <line x1="900" y1="550" x2="940" y2="900" />
+              <line x1="1120" y1="550" x2="1240" y2="900" />
+              <line x1="1350" y1="550" x2="1560" y2="900" />
+            </g>
+
+            <!-- Persian Studio Rug under Drum Riser -->
+            <ellipse cx="1165" cy="560" rx="205" ry="44" fill="#5c1d1d" stroke="#d97706" stroke-width="3" opacity="0.85" />
+            <ellipse cx="1165" cy="560" rx="185" ry="34" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7" />
+
+            <!-- Warm Overhead Spotlights -->
+            <rect x="0" y="0" width="1600" height="900" fill="url(#spotlightLeft)" />
+            <rect x="0" y="0" width="1600" height="900" fill="url(#spotlightCenter)" />
+            <rect x="0" y="0" width="1600" height="900" fill="url(#spotlightRight)" />
+
+            <!-- ==========================================================
+                 INSTRUMENT 1 ART: GRAND PIANO & SHEET MUSIC (LEFT)
+                 ========================================================== -->
+            <g id="art-piano">
+              <!-- Piano Shadow -->
+              <ellipse cx="195" cy="755" rx="165" ry="34" fill="#090706" opacity="0.75" />
+              <!-- Piano Legs -->
+              <rect x="75" y="595" width="18" height="150" fill="#141416" />
+              <rect x="275" y="615" width="18" height="145" fill="#141416" />
+              <rect x="165" y="560" width="16" height="135" fill="#0d0d0f" />
+              <!-- Brass Pedals -->
+              <rect x="172" y="695" width="28" height="45" fill="#1c1917" />
+              <rect x="176" y="736" width="5" height="12" fill="#f59e0b" />
+              <rect x="184" y="736" width="5" height="12" fill="#f59e0b" />
+              <rect x="192" y="736" width="5" height="12" fill="#f59e0b" />
+              <!-- Grand Piano Body & Curved Rim -->
+              <path d="M 48 535 C 45 435, 135 385, 215 415 C 275 438, 315 510, 325 568 L 315 622 L 55 615 Z" fill="url(#pianoGloss)" stroke="#3f3f46" stroke-width="2.5" />
+              <!-- Open Piano Lid & Prop Stick -->
+              <path d="M 52 528 L 195 340 C 260 365, 305 435, 322 545 Z" fill="#18181b" stroke="#52525b" stroke-width="2" />
+              <line x1="255" y1="435" x2="235" y2="545" stroke="#d97706" stroke-width="4" />
+              <!-- Golden Harp Strings Inside -->
+              <path d="M 95 518 L 195 380 L 285 525 Z" fill="#78350f" opacity="0.65" />
+              <g stroke="#fbbf24" stroke-width="1" opacity="0.7">
+                <line x1="115" y1="518" x2="195" y2="395" />
+                <line x1="135" y1="518" x2="205" y2="405" />
+                <line x1="155" y1="518" x2="215" y2="418" />
+                <line x1="175" y1="518" x2="225" y2="432" />
+                <line x1="195" y1="518" x2="235" y2="448" />
+              </g>
+              <!-- Sheet Music Stand & Illuminated Score -->
+              <rect x="135" y="472" width="110" height="62" rx="3" fill="#27272a" stroke="#71717a" stroke-width="1.5" />
+              <rect x="145" y="478" width="42" height="50" fill="#fef3c7" />
+              <rect x="191" y="478" width="42" height="50" fill="#fde68a" />
+              <g stroke="#451a03" stroke-width="1.2">
+                <line x1="150" y1="488" x2="182" y2="488" />
+                <line x1="150" y1="496" x2="182" y2="496" />
+                <line x1="150" y1="504" x2="182" y2="504" />
+                <line x1="150" y1="512" x2="182" y2="512" />
+                <line x1="196" y1="488" x2="228" y2="488" />
+                <line x1="196" y1="496" x2="228" y2="496" />
+                <line x1="196" y1="504" x2="228" y2="504" />
+                <line x1="196" y1="512" x2="228" y2="512" />
+              </g>
+              <!-- Piano Keyboard Bed -->
+              <rect x="64" y="555" width="248" height="34" rx="2" fill="#f8fafc" stroke="#18181b" stroke-width="2" />
+              <!-- Black Keys -->
+              <g fill="#09090b">
+                <rect x="76" y="555" width="7" height="20" />
+                <rect x="89" y="555" width="7" height="20" />
+                <rect x="110" y="555" width="7" height="20" />
+                <rect x="123" y="555" width="7" height="20" />
+                <rect x="136" y="555" width="7" height="20" />
+                <rect x="157" y="555" width="7" height="20" />
+                <rect x="170" y="555" width="7" height="20" />
+                <rect x="191" y="555" width="7" height="20" />
+                <rect x="204" y="555" width="7" height="20" />
+                <rect x="217" y="555" width="7" height="20" />
+                <rect x="238" y="555" width="7" height="20" />
+                <rect x="251" y="555" width="7" height="20" />
+                <rect x="272" y="555" width="7" height="20" />
+                <rect x="285" y="555" width="7" height="20" />
+              </g>
+              <!-- Tufted Leather Piano Bench -->
+              <rect x="112" y="655" width="135" height="22" rx="4" fill="#3f2314" stroke="#78350f" stroke-width="2" />
+              <rect x="122" y="677" width="12" height="65" fill="#1c1917" />
+              <rect x="225" y="677" width="12" height="65" fill="#1c1917" />
+            </g>
+
+            <!-- ==========================================================
+                 INSTRUMENT 2 & 3 ART: MOOG MODULAR & ARPEGGIATOR RACK (LEFT-CENTER)
+                 ========================================================== -->
+            <g id="art-synths">
+              <!-- Wooden Studio Rack Cabinet -->
+              <rect x="355" y="255" width="235" height="340" rx="8" fill="#452715" stroke="#78350f" stroke-width="3" />
+              <!-- Upper Unit: Moog Modular Synthesizer -->
+              <rect x="369" y="270" width="207" height="150" rx="4" fill="#18181b" stroke="#52525b" stroke-width="2" />
+              <!-- Modular Knobs & Patch Bays -->
+              <g fill="#d4d4d8">
+                <circle cx="392" cy="295" r="7" /><circle cx="416" cy="295" r="7" /><circle cx="440" cy="295" r="7" />
+                <circle cx="464" cy="295" r="7" /><circle cx="488" cy="295" r="7" /><circle cx="512" cy="295" r="7" />
+                <circle cx="536" cy="295" r="7" /><circle cx="556" cy="295" r="7" />
+                <circle cx="392" cy="325" r="7" /><circle cx="416" cy="325" r="7" /><circle cx="440" cy="325" r="7" />
+                <circle cx="464" cy="325" r="7" /><circle cx="488" cy="325" r="7" /><circle cx="512" cy="325" r="7" />
+              </g>
+              <!-- Glowing Oscilloscope Screen on Moog -->
+              <rect x="524" y="314" width="42" height="32" rx="3" fill="#064e3b" stroke="#10b981" stroke-width="1.5" />
+              <path d="M 527 330 Q 535 318, 544 330 T 562 330" fill="none" stroke="#34d399" stroke-width="2" />
+              <!-- Colorful Patch Cables -->
+              <path d="M 395 352 C 405 405, 455 405, 472 355" fill="none" stroke="#ef4444" stroke-width="3" />
+              <path d="M 422 355 C 440 415, 505 410, 520 358" fill="none" stroke="#f59e0b" stroke-width="3" />
+              <path d="M 452 352 C 475 398, 535 398, 554 352" fill="none" stroke="#3b82f6" stroke-width="3" />
+
+              <!-- Lower Unit: 4-Track Arpeggiator & Keyboard Tier -->
+              <rect x="350" y="432" width="245" height="96" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="2" />
+              <!-- Sequencer Step LEDs -->
+              <g>
+                <rect x="372" y="445" width="12" height="8" rx="1" fill="#fbbf24" />
+                <rect x="392" y="445" width="12" height="8" rx="1" fill="#f59e0b" />
+                <rect x="412" y="445" width="12" height="8" rx="1" fill="#ef4444" />
+                <rect x="432" y="445" width="12" height="8" rx="1" fill="#fbbf24" />
+                <rect x="452" y="445" width="12" height="8" rx="1" fill="#34d399" />
+                <rect x="472" y="445" width="12" height="8" rx="1" fill="#fbbf24" />
+                <rect x="492" y="445" width="12" height="8" rx="1" fill="#f59e0b" />
+                <rect x="512" y="445" width="12" height="8" rx="1" fill="#34d399" />
+              </g>
+              <!-- Digital BPM Readout -->
+              <rect x="536" y="442" width="44" height="16" rx="2" fill="#09090b" stroke="#f59e0b" stroke-width="1" />
+              <text x="558" y="454" text-anchor="middle" fill="#fbbf24" font-family="Courier Prime, monospace" font-size="11" font-weight="700">128</text>
+              <!-- Synth Keys -->
+              <rect x="366" y="472" width="212" height="44" rx="2" fill="#f4f4f5" stroke="#18181b" stroke-width="1.5" />
+              <g fill="#18181b">
+                <rect x="378" y="472" width="7" height="26" />
+                <rect x="391" y="472" width="7" height="26" />
+                <rect x="412" y="472" width="7" height="26" />
+                <rect x="425" y="472" width="7" height="26" />
+                <rect x="438" y="472" width="7" height="26" />
+                <rect x="459" y="472" width="7" height="26" />
+                <rect x="472" y="472" width="7" height="26" />
+                <rect x="493" y="472" width="7" height="26" />
+                <rect x="506" y="472" width="7" height="26" />
+                <rect x="519" y="472" width="7" height="26" />
+                <rect x="540" y="472" width="7" height="26" />
+                <rect x="553" y="472" width="7" height="26" />
+              </g>
+              <!-- A-Frame Keyboard Stand Legs -->
+              <line x1="375" y1="528" x2="355" y2="625" stroke="#52525b" stroke-width="7" />
+              <line x1="570" y1="528" x2="590" y2="625" stroke="#52525b" stroke-width="7" />
+            </g>
+
+            <!-- ==========================================================
+                 INSTRUMENT 4 ART: PORTASTUDIO MIXING CONSOLE (CENTER FOREGROUND)
+                 ========================================================== -->
+            <g id="art-mixer">
+              <!-- Console Desk Base -->
+              <polygon points="485,845 520,680 915,680 950,845" fill="#291d16" stroke="#573d2b" stroke-width="3" />
+              <!-- Slanted Analog Mixing Board Surface -->
+              <polygon points="515,680 548,548 887,548 920,680" fill="url(#consoleSilver)" stroke="#a8a29e" stroke-width="2.5" />
+              <!-- Wooden Armrest Pad -->
+              <rect x="495" y="675" width="440" height="18" rx="6" fill="#4a2816" stroke="#78350f" stroke-width="2" />
+              <!-- Top Meter Bridge with Glowing Amber VU Meters -->
+              <rect x="550" y="518" width="335" height="32" rx="4" fill="#1c1917" stroke="#78716c" stroke-width="2" />
+              <g class="vu-glow">
+                <rect x="565" y="524" width="36" height="20" rx="2" fill="#fef08a" />
+                <rect x="610" y="524" width="36" height="20" rx="2" fill="#fef08a" />
+                <rect x="655" y="524" width="36" height="20" rx="2" fill="#fef08a" />
+                <rect x="700" y="524" width="36" height="20" rx="2" fill="#fef08a" />
+                <rect x="745" y="524" width="36" height="20" rx="2" fill="#fef08a" />
+                <rect x="790" y="524" width="36" height="20" rx="2" fill="#fef08a" />
+                <rect x="835" y="524" width="36" height="20" rx="2" fill="#fef08a" />
+              </g>
+              <!-- Channel Strip EQ Knobs & Faders -->
+              <g stroke="#1c1917" stroke-width="1.5">
+                <!-- Channel Fader Tracks -->
+                <line x1="575" y1="610" x2="568" y2="665" stroke="#0c0a09" stroke-width="4" />
+                <line x1="605" y1="610" x2="600" y2="665" stroke="#0c0a09" stroke-width="4" />
+                <line x1="635" y1="610" x2="632" y2="665" stroke="#0c0a09" stroke-width="4" />
+                <line x1="665" y1="610" x2="664" y2="665" stroke="#0c0a09" stroke-width="4" />
+                <line x1="695" y1="610" x2="695" y2="665" stroke="#0c0a09" stroke-width="4" />
+                <line x1="725" y1="610" x2="726" y2="665" stroke="#0c0a09" stroke-width="4" />
+                <line x1="755" y1="610" x2="758" y2="665" stroke="#0c0a09" stroke-width="4" />
+                <line x1="785" y1="610" x2="790" y2="665" stroke="#0c0a09" stroke-width="4" />
+                <line x1="815" y1="610" x2="822" y2="665" stroke="#0c0a09" stroke-width="4" />
+                <line x1="845" y1="610" x2="854" y2="665" stroke="#0c0a09" stroke-width="4" />
+                <line x1="875" y1="610" x2="886" y2="665" stroke="#0c0a09" stroke-width="4" />
+              </g>
+              <!-- Fader Caps -->
+              <g fill="#f5f5f4" stroke="#18181b" stroke-width="1.2">
+                <rect x="564" y="628" width="14" height="9" rx="1" />
+                <rect x="595" y="618" width="14" height="9" rx="1" />
+                <rect x="626" y="636" width="14" height="9" rx="1" />
+                <rect x="658" y="622" width="14" height="9" rx="1" />
+                <rect x="688" y="615" width="14" height="9" rx="1" />
+                <rect x="719" y="632" width="14" height="9" rx="1" />
+                <rect x="750" y="624" width="14" height="9" rx="1" />
+                <rect x="782" y="640" width="14" height="9" rx="1" />
+                <rect x="814" y="620" width="14" height="9" rx="1" />
+                <rect x="846" y="626" width="14" height="9" rx="1" />
+                <rect x="877" y="616" width="14" height="9" rx="1" fill="#ef4444" />
+              </g>
+              <!-- EQ Potentiometer Rows -->
+              <g fill="#f59e0b">
+                <circle cx="580" cy="565" r="4" /><circle cx="610" cy="565" r="4" /><circle cx="640" cy="565" r="4" />
+                <circle cx="670" cy="565" r="4" /><circle cx="700" cy="565" r="4" /><circle cx="730" cy="565" r="4" />
+                <circle cx="760" cy="565" r="4" /><circle cx="790" cy="565" r="4" /><circle cx="820" cy="565" r="4" />
+                <circle cx="850" cy="565" r="4" /><circle cx="880" cy="565" r="4" />
+              </g>
+              <g fill="#38bdf8">
+                <circle cx="578" cy="585" r="4" /><circle cx="608" cy="585" r="4" /><circle cx="638" cy="585" r="4" />
+                <circle cx="668" cy="585" r="4" /><circle cx="698" cy="585" r="4" /><circle cx="728" cy="585" r="4" />
+                <circle cx="758" cy="585" r="4" /><circle cx="788" cy="585" r="4" /><circle cx="818" cy="585" r="4" />
+                <circle cx="848" cy="585" r="4" /><circle cx="878" cy="585" r="4" />
+              </g>
+            </g>
+
+            <!-- ==========================================================
+                 INSTRUMENT 5 ART: 1950s REEL-TO-REEL TAPE MACHINE (CENTER-RIGHT)
+                 ========================================================== -->
+            <g id="art-tapemachine">
+              <!-- Rolling Studio Rack Stand -->
+              <rect x="935" y="420" width="165" height="325" rx="8" fill="#292524" stroke="#78716c" stroke-width="2.5" />
+              <!-- Brushed Steel Tape Deck Faceplate -->
+              <rect x="947" y="432" width="141" height="190" rx="5" fill="#d6d3d1" stroke="#57534e" stroke-width="2" />
+              <!-- Left Spinning Reel -->
+              <g class="tape-reel-left">
+                <circle cx="986" cy="488" r="32" fill="#1c1917" stroke="#f59e0b" stroke-width="2.5" />
+                <circle cx="986" cy="488" r="22" fill="#78350f" />
+                <circle cx="986" cy="488" r="8" fill="#e7e5e4" />
+                <line x1="986" y1="458" x2="986" y2="518" stroke="#d6d3d1" stroke-width="2" />
+                <line x1="956" y1="488" x2="1016" y2="488" stroke="#d6d3d1" stroke-width="2" />
+              </g>
+              <!-- Right Spinning Reel -->
+              <g class="tape-reel-right">
+                <circle cx="1050" cy="488" r="32" fill="#1c1917" stroke="#f59e0b" stroke-width="2.5" />
+                <circle cx="1050" cy="488" r="18" fill="#78350f" />
+                <circle cx="1050" cy="488" r="8" fill="#e7e5e4" />
+                <line x1="1050" y1="458" x2="1050" y2="518" stroke="#d6d3d1" stroke-width="2" />
+                <line x1="1020" y1="488" x2="1080" y2="488" stroke="#d6d3d1" stroke-width="2" />
+              </g>
+              <!-- Magnetic Tape Path & Head Block -->
+              <path d="M 956 500 L 972 544 L 1064 544 L 1080 500" fill="none" stroke="#451a03" stroke-width="3" />
+              <rect x="998" y="534" width="40" height="18" rx="2" fill="#44403c" stroke="#1c1917" stroke-width="1.5" />
+              <!-- Analog VU Meters & Transport Buttons -->
+              <rect x="962" y="564" width="48" height="24" rx="2" fill="#fef08a" stroke="#1c1917" stroke-width="1.5" />
+              <rect x="1025" y="564" width="48" height="24" rx="2" fill="#fef08a" stroke="#1c1917" stroke-width="1.5" />
+              <circle cx="972" cy="604" r="6" fill="#22c55e" />
+              <circle cx="994" cy="604" r="6" fill="#ef4444" />
+              <circle cx="1016" cy="604" r="6" fill="#3b82f6" />
+              <circle cx="1038" cy="604" r="6" fill="#78716c" />
+              <circle cx="1060" cy="604" r="6" fill="#f59e0b" />
+            </g>
+
+            <!-- ==========================================================
+                 INSTRUMENT 6 ART: STUDIO DRUM KIT & RISER (RIGHT-CENTER)
+                 ========================================================== -->
+            <g id="art-drums">
+              <!-- Cymbal Stands -->
+              <line x1="1085" y1="335" x2="1085" y2="535" stroke="#d4d4d8" stroke-width="3.5" />
+              <line x1="1275" y1="320" x2="1275" y2="535" stroke="#d4d4d8" stroke-width="3.5" />
+              <line x1="1040" y1="395" x2="1040" y2="545" stroke="#d4d4d8" stroke-width="3" />
+              <!-- Brass Crash & Ride Cymbals -->
+              <ellipse cx="1085" cy="335" rx="46" ry="10" transform="rotate(-10 1085 335)" fill="url(#brassAccent)" stroke="#fef08a" stroke-width="1" />
+              <ellipse cx="1275" cy="322" rx="54" ry="11" transform="rotate(12 1275 322)" fill="url(#brassAccent)" stroke="#fef08a" stroke-width="1" />
+              <!-- Hi-Hat Pair -->
+              <ellipse cx="1040" cy="395" rx="32" ry="7" fill="url(#brassAccent)" />
+              <ellipse cx="1040" cy="402" rx="32" ry="7" fill="#b45309" />
+              <!-- Rack Toms -->
+              <rect x="1120" y="385" width="54" height="44" rx="6" fill="url(#drumShellRed)" stroke="#e5e7eb" stroke-width="2" />
+              <rect x="1186" y="385" width="58" height="46" rx="6" fill="url(#drumShellRed)" stroke="#e5e7eb" stroke-width="2" />
+              <!-- Floor Tom -->
+              <rect x="1244" y="452" width="66" height="72" rx="6" fill="url(#drumShellRed)" stroke="#e5e7eb" stroke-width="2" />
+              <line x1="1250" y1="524" x2="1245" y2="555" stroke="#d4d4d8" stroke-width="3" />
+              <line x1="1302" y1="524" x2="1308" y2="555" stroke="#d4d4d8" stroke-width="3" />
+              <!-- Snare Drum -->
+              <rect x="1062" y="448" width="58" height="30" rx="4" fill="#e5e7eb" stroke="#52525b" stroke-width="2" />
+              <line x1="1091" y1="478" x2="1091" y2="545" stroke="#a1a1aa" stroke-width="3" />
+              <!-- Center Kick / Bass Drum with Studio Logo -->
+              <circle cx="1180" cy="488" r="64" fill="#18181b" stroke="#991b1b" stroke-width="7" />
+              <circle cx="1180" cy="488" r="56" fill="#fef3c7" stroke="#d4d4d8" stroke-width="3" />
+              <text x="1180" y="484" text-anchor="middle" fill="#1c1917" font-family="Playfair Display, serif" font-weight="900" font-size="13">CHRONICLE</text>
+              <text x="1180" y="500" text-anchor="middle" fill="#991b1b" font-family="Courier Prime, monospace" font-weight="700" font-size="10">STUDIO KIT</text>
+            </g>
+
+            <!-- ==========================================================
+                 INSTRUMENT 7 ART: GUITAR & TUBE AMP CORNER (FAR RIGHT)
+                 ========================================================== -->
+            <g id="art-guitars">
+              <!-- Vintage Tweed & Marshall Tube Amplifier Stack -->
+              <rect x="1355" y="430" width="115" height="165" rx="6" fill="#1c1917" stroke="#f59e0b" stroke-width="2.5" />
+              <!-- Amp Grill Cloth -->
+              <rect x="1366" y="468" width="93" height="114" rx="3" fill="#44403c" stroke="#d97706" stroke-width="1.5" />
+              <circle cx="1412" cy="525" r="34" fill="#292524" opacity="0.7" />
+              <!-- Amp Gold Control Panel -->
+              <rect x="1364" y="438" width="97" height="22" rx="2" fill="url(#brassAccent)" />
+              <circle cx="1378" cy="449" r="3" fill="#1c1917" />
+              <circle cx="1392" cy="449" r="3" fill="#1c1917" />
+              <circle cx="1406" cy="449" r="3" fill="#1c1917" />
+              <circle cx="1420" cy="449" r="3" fill="#1c1917" />
+              <circle cx="1446" cy="449" r="3.5" fill="#ef4444" />
+
+              <!-- Electric Sunburst Guitar on Stand -->
+              <g transform="translate(1475, 420) rotate(8)">
+                <rect x="24" y="0" width="9" height="130" rx="2" fill="#78350f" />
+                <rect x="20" y="-16" width="17" height="24" rx="4" fill="#92400e" />
+                <ellipse cx="28" cy="158" rx="34" ry="44" fill="#dc2626" stroke="#fbbf24" stroke-width="3" />
+                <ellipse cx="28" cy="158" rx="20" ry="28" fill="#f59e0b" />
+                <rect x="17" y="142" width="22" height="32" rx="3" fill="#18181b" />
+              </g>
+
+              <!-- Acoustic Dreadnought Guitar on Stand -->
+              <g transform="translate(1325, 535) rotate(-10)">
+                <rect x="22" y="0" width="9" height="115" rx="2" fill="#451a03" />
+                <ellipse cx="26" cy="138" rx="32" ry="40" fill="#b45309" stroke="#fde68a" stroke-width="2" />
+                <circle cx="26" cy="126" r="11" fill="#1c1917" stroke="#fbbf24" stroke-width="1.5" />
+                <rect x="16" y="155" width="20" height="6" rx="1" fill="#1c1917" />
+              </g>
+            </g>
+          </g>
+
+          <!-- ============================================================
+               LAYER 2: 7 SEPARATE INTERACTIVE STUDIO HOTSPOT BUTTONS
+               ============================================================ -->
+
+          <!-- 1. GRAND PIANO -> apps/musicsheet.html -->
+          <g
+            class="studio-hotspot"
+            tabindex="0"
+            role="button"
+            aria-label="Launch Sheet Music and Score Reader (apps/musicsheet.html)"
+            data-app="apps/musicsheet.html"
+            data-title="Grand Piano &amp; Score Reader"
+            data-zone="Zone 1 &bull; Acoustic Wing"
+            data-desc="Read, compose, and play interactive sheet music scores at the concert grand."
+            data-freq="261.63"
+          >
+            <polygon class="hotspot-outline" points="35,485 195,332 336,465 336,755 35,755" />
+            <g class="station-pin" transform="translate(186, 314)">
+              <rect x="-78" y="-15" width="156" height="30" rx="15" fill="#181411" stroke="#f59e0b" stroke-width="2" />
+              <text x="0" y="5" text-anchor="middle" fill="#fef3c7" font-family="Courier Prime, monospace" font-weight="700" font-size="13">1. GRAND PIANO</text>
+            </g>
+          </g>
+
+          <!-- 2. MOOG MODULAR SYNTH -> apps/moog.html -->
+          <g
+            class="studio-hotspot"
+            tabindex="0"
+            role="button"
+            aria-label="Launch Moog Modular Synthesizer (apps/moog.html)"
+            data-app="apps/moog.html"
+            data-title="Moog Modular Synthesizer"
+            data-zone="Zone 2A &bull; Modular Synth Racks"
+            data-desc="Patch analog oscillators, ladder filters, and voltage-controlled envelopes."
+            data-freq="329.63"
+          >
+            <rect class="hotspot-outline" x="348" y="252" width="248" height="174" rx="8" />
+            <g class="station-pin" transform="translate(472, 234)">
+              <rect x="-74" y="-14" width="148" height="28" rx="14" fill="#181411" stroke="#f59e0b" stroke-width="2" />
+              <text x="0" y="5" text-anchor="middle" fill="#fef3c7" font-family="Courier Prime, monospace" font-weight="700" font-size="12.5">2. MOOG SYNTH</text>
+            </g>
+          </g>
+
+          <!-- 3. 4-TRACK ARPEGGIATOR -> apps/arpeggiator.html -->
+          <g
+            class="studio-hotspot"
+            tabindex="0"
+            role="button"
+            aria-label="Launch 4-Track Arpeggiator (apps/arpeggiator.html)"
+            data-app="apps/arpeggiator.html"
+            data-title="4-Track Arpeggiator"
+            data-zone="Zone 2B &bull; Tiered Keyboard Stand"
+            data-desc="Program polyrhythmic synth arpeggios, basslines, and sequenced chord patterns."
+            data-freq="392.00"
+          >
+            <rect class="hotspot-outline" x="344" y="430" width="256" height="196" rx="8" />
+            <g class="station-pin" transform="translate(472, 646)">
+              <rect x="-82" y="-14" width="164" height="28" rx="14" fill="#181411" stroke="#f59e0b" stroke-width="2" />
+              <text x="0" y="5" text-anchor="middle" fill="#fef3c7" font-family="Courier Prime, monospace" font-weight="700" font-size="12.5">3. ARPEGGIATOR</text>
+            </g>
+          </g>
+
+          <!-- 4. PORTASTUDIO MIXING BOARD -> apps/mixer.html -->
+          <g
+            class="studio-hotspot"
+            tabindex="0"
+            role="button"
+            aria-label="Launch Portastudio Mixing Board (apps/mixer.html)"
+            data-app="apps/mixer.html"
+            data-title="Portastudio Mixing Console"
+            data-zone="Zone 3A &bull; Control Room Desk"
+            data-desc="Balance multi-track stems, sweep analog EQ bands, and ride master faders."
+            data-freq="440.00"
+          >
+            <polygon class="hotspot-outline" points="542,512 894,512 952,848 482,848" />
+            <g class="station-pin" transform="translate(718, 492)">
+              <rect x="-86" y="-15" width="172" height="30" rx="15" fill="#181411" stroke="#f59e0b" stroke-width="2" />
+              <text x="0" y="5" text-anchor="middle" fill="#fef3c7" font-family="Courier Prime, monospace" font-weight="700" font-size="13">4. MIXING BOARD</text>
+            </g>
+          </g>
+
+          <!-- 5. 1950s REEL-TO-REEL TAPE MACHINE -> apps/tapemachine.html -->
+          <g
+            class="studio-hotspot"
+            tabindex="0"
+            role="button"
+            aria-label="Launch 1950s Reel-to-Reel Tape Machine (apps/tapemachine.html)"
+            data-app="apps/tapemachine.html"
+            data-title="1950s Reel-to-Reel Tape Machine"
+            data-zone="Zone 3B &bull; Analog Mastering Rack"
+            data-desc="Record warm magnetic tape loops, adjust tape speed, and bounce master reels."
+            data-freq="493.88"
+          >
+            <rect class="hotspot-outline" x="930" y="416" width="175" height="332" rx="8" />
+            <g class="station-pin" transform="translate(1018, 768)">
+              <rect x="-82" y="-14" width="164" height="28" rx="14" fill="#181411" stroke="#f59e0b" stroke-width="2" />
+              <text x="0" y="5" text-anchor="middle" fill="#fef3c7" font-family="Courier Prime, monospace" font-weight="700" font-size="12.5">5. TAPE MACHINE</text>
+            </g>
+          </g>
+
+          <!-- 6. DRUM RISER & KIT -> apps/drums.html -->
+          <g
+            class="studio-hotspot"
+            tabindex="0"
+            role="button"
+            aria-label="Launch Studio Drum Kit and Sequencer (apps/drums.html)"
+            data-app="apps/drums.html"
+            data-title="Studio Drum Kit &amp; Rhythm Lab"
+            data-zone="Zone 4 &bull; Percussion Riser"
+            data-desc="Lay down acoustic studio drum grooves, fills, and custom percussion patterns."
+            data-freq="523.25"
+          >
+            <rect class="hotspot-outline" x="1002" y="306" width="332" height="256" rx="10" />
+            <g class="station-pin" transform="translate(1168, 286)">
+              <rect x="-74" y="-14" width="148" height="28" rx="14" fill="#181411" stroke="#f59e0b" stroke-width="2" />
+              <text x="0" y="5" text-anchor="middle" fill="#fef3c7" font-family="Courier Prime, monospace" font-weight="700" font-size="13">6. DRUM KIT</text>
+            </g>
+          </g>
+
+          <!-- 7. GUITAR & TUBE AMP CORNER -> apps/guitars.html -->
+          <g
+            class="studio-hotspot"
+            tabindex="0"
+            role="button"
+            aria-label="Launch Guitar and Tube Amp Rig (apps/guitars.html)"
+            data-app="apps/guitars.html"
+            data-title="Guitar &amp; Tube Amp Rig"
+            data-zone="Zone 5 &bull; String &amp; Amp Alcove"
+            data-desc="Strum chords, dial in vintage tube overdrive, and explore guitar pedals."
+            data-freq="659.25"
+          >
+            <rect class="hotspot-outline" x="1312" y="396" width="246" height="332" rx="10" />
+            <g class="station-pin" transform="translate(1435, 376)">
+              <rect x="-82" y="-14" width="164" height="28" rx="14" fill="#181411" stroke="#f59e0b" stroke-width="2" />
+              <text x="0" y="5" text-anchor="middle" fill="#fef3c7" font-family="Courier Prime, monospace" font-weight="700" font-size="12.5">7. GUITARS &amp; AMP</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Bottom Legend Strip inside Studio Viewport -->
+        <div class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 hidden lg:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-stone-950/85 border border-amber-500/35 backdrop-blur-md text-[11px] font-mono-news text-amber-100/90 shadow-xl">
+          <span class="text-amber-400 font-bold uppercase">Studio Directory:</span>
+          <button type="button" data-quick="apps/musicsheet.html" class="hover:text-amber-300 underline decoration-amber-500/50">Piano</button>
+          <span>&bull;</span>
+          <button type="button" data-quick="apps/moog.html" class="hover:text-amber-300 underline decoration-amber-500/50">Moog</button>
+          <span>&bull;</span>
+          <button type="button" data-quick="apps/arpeggiator.html" class="hover:text-amber-300 underline decoration-amber-500/50">Arpeggiator</button>
+          <span>&bull;</span>
+          <button type="button" data-quick="apps/mixer.html" class="hover:text-amber-300 underline decoration-amber-500/50">Mixer</button>
+          <span>&bull;</span>
+          <button type="button" data-quick="apps/tapemachine.html" class="hover:text-amber-300 underline decoration-amber-500/50">Tape Deck</button>
+          <span>&bull;</span>
+          <button type="button" data-quick="apps/drums.html" class="hover:text-amber-300 underline decoration-amber-500/50">Drums</button>
+          <span>&bull;</span>
+          <button type="button" data-quick="apps/guitars.html" class="hover:text-amber-300 underline decoration-amber-500/50">Guitars</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FLOATING NEWSPRINT & BRASS CALLOUT TOOLTIP -->
+  <div id="studioTooltip" role="status" aria-live="polite">
+    <div class="rounded-lg overflow-hidden shadow-2xl border-2 border-amber-400 bg-[#f4ede0] text-stone-950">
+      <!-- Top Brass Bar -->
+      <div class="bg-stone-900 text-amber-300 px-3 py-1 flex items-center justify-between text-[11px] font-mono-news font-bold uppercase tracking-wider">
+        <span id="tooltipZone">Zone</span>
+        <span class="text-emerald-400">&bull; READY</span>
+      </div>
+      <!-- Body -->
+      <div class="p-3">
+        <h2 id="tooltipTitle" class="font-masthead font-black text-lg leading-tight text-stone-950">
+          Instrument Title
+        </h2>
+        <p id="tooltipDesc" class="text-xs text-stone-800 mt-1 leading-relaxed">
+          Description goes here.
+        </p>
+        <div class="mt-2.5 pt-2 border-t border-stone-400/60 flex items-center justify-between font-mono-news text-xs font-bold">
+          <span class="text-stone-700">Click to Launch:</span>
+          <span id="tooltipFile" class="px-2 py-0.5 rounded bg-amber-500/25 border border-amber-700/40 text-stone-950">
+            apps/app.html &rarr;
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STANDALONE FALLBACK PREVIEW MODAL (Displayed if target file isn't hosted in preview sandbox) -->
+  <div id="fallbackModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="fallbackModalTitle">
+    <div class="max-w-md w-full rounded-xl overflow-hidden border-2 border-amber-400 bg-[#f4ede0] text-stone-950 shadow-2xl">
+      <div class="bg-stone-900 text-amber-300 px-4 py-2 flex items-center justify-between font-mono-news text-xs font-bold uppercase">
+        <span>Studio App Dispatch</span>
+        <button id="closeFallbackBtn" type="button" class="text-amber-200 hover:text-white text-base leading-none">&times;</button>
+      </div>
+      <div class="p-5">
+        <h3 id="fallbackModalTitle" class="font-masthead font-black text-2xl text-stone-950">Station Name</h3>
+        <p id="fallbackModalDesc" class="text-sm text-stone-800 mt-2 leading-relaxed"></p>
+        <div class="mt-3 p-2.5 rounded bg-stone-200/90 border border-stone-400 font-mono-news text-xs">
+          <span class="text-stone-600 block">Target Application Path:</span>
+          <strong id="fallbackModalPath" class="text-stone-950 text-sm">apps/app.html</strong>
+        </div>
+        <p class="text-xs text-stone-600 mt-3">
+          In your newspaper directory, clicking this station navigates directly to <code id="fallbackModalCode" class="font-bold text-stone-900">apps/app.html</code>.
+        </p>
+        <div class="mt-4 flex justify-end gap-2 font-mono-news text-xs font-bold">
+          <button id="dismissFallbackBtn" type="button" class="news-btn px-3 py-1.5 rounded">Return to Studio</button>
+          <a id="directNavLink" href="#" class="news-btn active px-3 py-1.5 rounded">Open File Directly &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS TOAST BANNER -->
+  <div id="toastBanner" class="px-4 py-2.5 rounded-lg bg-stone-950/95 border border-amber-400 text-amber-100 font-mono-news text-xs sm:text-sm shadow-2xl flex items-center gap-2.5">
+    <span class="text-amber-400 text-base">&#9835;</span>
+    <span id="toastText">Launching Studio Application...</span>
+  </div>
+
+  <script>
+    (function () {
+      const hotspots = document.querySelectorAll('.studio-hotspot');
+      const tooltip = document.getElementById('studioTooltip');
+      const tooltipZone = document.getElementById('tooltipZone');
+      const tooltipTitle = document.getElementById('tooltipTitle');
+      const tooltipDesc = document.getElementById('tooltipDesc');
+      const tooltipFile = document.getElementById('tooltipFile');
+
+      const studioSceneWrapper = document.getElementById('studioSceneWrapper');
+      const calibrateToggleBtn = document.getElementById('calibrateToggleBtn');
+      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      const audioIcon = document.getElementById('audioIcon');
+      const audioLabel = document.getElementById('audioLabel');
+
+      const customStudioImg = document.getElementById('customStudioImg');
+      const illustratedStudioArt = document.getElementById('illustratedStudioArt');
+      const customBgInput = document.getElementById('customBgInput');
+      const toastBanner = document.getElementById('toastBanner');
+      const toastText = document.getElementById('toastText');
+
+      const fallbackModal = document.getElementById('fallbackModal');
+      const fallbackModalTitle = document.getElementById('fallbackModalTitle');
+      const fallbackModalDesc = document.getElementById('fallbackModalDesc');
+      const fallbackModalPath = document.getElementById('fallbackModalPath');
+      const fallbackModalCode = document.getElementById('fallbackModalCode');
+      const directNavLink = document.getElementById('directNavLink');
+      const closeFallbackBtn = document.getElementById('closeFallbackBtn');
+      const dismissFallbackBtn = document.getElementById('dismissFallbackBtn');
+
+      let audioEnabled = true;
+      let audioCtx = null;
+      let calibrationActive = false;
+      let lastHoveredApp = null;
+
+      // Show brief non-blocking status toast
+      function showToast(message) {
+        toastText.textContent = message;
+        toastBanner.classList.add('show');
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('show');
+        }, 2800);
+      }
+
+      // Synthesize warm Web Audio tactile studio harmonic click on hover/select
+      function playStudioTone(freq = 440, isLaunch = false) {
+        if (!audioEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = isLaunch ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          if (isLaunch) {
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.5, now + 0.14);
+          }
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(isLaunch ? 0.09 : 0.04, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + (isLaunch ? 0.24 : 0.11));
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(now);
+          osc.stop(now + (isLaunch ? 0.25 : 0.12));
+        } catch (err) {
+          // Safely ignore audio restrictions prior to first user gesture
+        }
+      }
+
+      // Position floating tooltip cleanly within viewport bounds
+      function positionTooltip(clientX, clientY) {
+        const pad = 16;
+        const rect = tooltip.getBoundingClientRect();
+        const tipWidth = rect.width || 300;
+        const tipHeight = rect.height || 135;
+
+        let left = clientX + 18;
+        let top = clientY - tipHeight - 14;
+
+        if (left + tipWidth + pad > window.innerWidth) {
+          left = clientX - tipWidth - 18;
+        }
+        if (left < pad) {
+          left = pad;
+        }
+        if (top < pad) {
+          top = clientY + 20;
+        }
+        if (top + tipHeight + pad > window.innerHeight) {
+          top = window.innerHeight - tipHeight - pad;
+        }
+
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+      }
+
+      // Populate and reveal tooltip card on hotspot hover/focus
+      function showTooltipForHotspot(hotspot, clientX, clientY) {
+        const appFile = hotspot.dataset.app;
+        tooltipZone.innerHTML = hotspot.dataset.zone || 'Studio Zone';
+        tooltipTitle.innerHTML = hotspot.dataset.title || 'Studio App';
+        tooltipDesc.textContent = hotspot.dataset.desc || '';
+        tooltipFile.innerHTML = `${appFile} &rarr;`;
+
+        tooltip.classList.add('visible');
+        positionTooltip(clientX, clientY);
+
+        if (lastHoveredApp !== appFile) {
+          lastHoveredApp = appFile;
+          const freq = parseFloat(hotspot.dataset.freq) || 440;
+          playStudioTone(freq, false);
+        }
+      }
+
+      // Hide floating tooltip
+      function hideTooltip() {
+        tooltip.classList.remove('visible');
+        lastHoveredApp = null;
+      }
+
+      // Launch target HTML file in apps/ directory with standalone preview fallback
+      async function launchStationApp(targetFile, title, desc, freq) {
+        playStudioTone(freq || 523.25, true);
+        showToast(`Opening ${title} (${targetFile})...`);
+
+        const isSandboxedSrcdoc = window.location.protocol === 'about:' || window.location.href.startsWith('blob:');
+        if (isSandboxedSrcdoc) {
+          fallbackModalTitle.textContent = title;
+          fallbackModalDesc.textContent = desc || 'Interactive Daily Chronicle music studio application.';
+          fallbackModalPath.textContent = targetFile;
+          fallbackModalCode.textContent = targetFile;
+          directNavLink.setAttribute('href', targetFile);
+          fallbackModal.classList.remove('hidden');
+          return;
+        }
+
+        setTimeout(() => {
+          window.location.href = targetFile;
+        }, 160);
+      }
+
+      function closeFallbackModal() {
+        fallbackModal.classList.add('hidden');
+      }
+
+      closeFallbackBtn.addEventListener('click', closeFallbackModal);
+      dismissFallbackBtn.addEventListener('click', closeFallbackModal);
+      fallbackModal.addEventListener('click', (e) => {
+        if (e.target === fallbackModal) closeFallbackModal();
+      });
+
+      // Bind mouse, keyboard, and touch interactions to all 7 studio hotspots
+      hotspots.forEach((hotspot) => {
+        hotspot.addEventListener('mouseenter', (e) => {
+          showTooltipForHotspot(hotspot, e.clientX, e.clientY);
+        });
+
+        hotspot.addEventListener('mousemove', (e) => {
+          positionTooltip(e.clientX, e.clientY);
+        });
+
+        hotspot.addEventListener('mouseleave', () => {
+          hideTooltip();
+        });
+
+        hotspot.addEventListener('focus', () => {
+          const box = hotspot.getBoundingClientRect();
+          showTooltipForHotspot(hotspot, box.left + box.width / 2, box.top + 20);
+        });
+
+        hotspot.addEventListener('blur', () => {
+          hideTooltip();
+        });
+
+        hotspot.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetApp = hotspot.dataset.app;
+          const title = hotspot.dataset.title;
+          const desc = hotspot.dataset.desc;
+          const freq = parseFloat(hotspot.dataset.freq) || 523.25;
+          launchStationApp(targetApp, title, desc, freq);
+        });
+
+        hotspot.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const targetApp = hotspot.dataset.app;
+            const title = hotspot.dataset.title;
+            const desc = hotspot.dataset.desc;
+            const freq = parseFloat(hotspot.dataset.freq) || 523.25;
+            launchStationApp(targetApp, title, desc, freq);
+          }
+        });
+      });
+
+      // Bottom quick-launch directory buttons
+      document.querySelectorAll('[data-quick]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const file = btn.getAttribute('data-quick');
+          const matchingHotspot = document.querySelector(`.studio-hotspot[data-app="${file}"]`);
+          const title = matchingHotspot ? matchingHotspot.dataset.title : file;
+          const desc = matchingHotspot ? matchingHotspot.dataset.desc : '';
+          const freq = matchingHotspot ? parseFloat(matchingHotspot.dataset.freq) : 440;
+          launchStationApp(file, title, desc, freq);
+        });
+      });
+
+      // Audio FX Toggle
+      audioToggleBtn.addEventListener('click', () => {
+        audioEnabled = !audioEnabled;
+        audioIcon.innerHTML = audioEnabled ? '&#128266;' : '&#128263;';
+        audioLabel.textContent = audioEnabled ? 'Studio FX: ON' : 'Studio FX: OFF';
+        if (audioEnabled) {
+          playStudioTone(523.25, false);
+        }
+      });
+
+      // Hotspot Map / Calibration Toggle
+      calibrateToggleBtn.addEventListener('click', () => {
+        calibrationActive = !calibrationActive;
+        studioSceneWrapper.classList.toggle('calibration-mode', calibrationActive);
+        calibrateToggleBtn.classList.toggle('active', calibrationActive);
+        showToast(
+          calibrationActive
+            ? 'Hotspot Map Enabled: All 7 interactive studio triggers highlighted.'
+            : 'Hotspot Map Hidden: Hover over any instrument to inspect.'
+        );
+      });
+
+      // Automatically switch to studio_bg.jpg if the user saves it in the same directory
+      customStudioImg.addEventListener('load', () => {
+        if (customStudioImg.naturalWidth > 0) {
+          customStudioImg.classList.remove('hidden');
+          illustratedStudioArt.classList.add('hidden');
+        }
+      });
+
+      customStudioImg.addEventListener('error', () => {
+        // Keep built-in full-screen illustrated studio scene active when studio_bg.jpg is absent
+        customStudioImg.classList.add('hidden');
+        illustratedStudioArt.classList.remove('hidden');
+      });
+
+      // File Picker to load custom studio image immediately in browser
+      customBgInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          customStudioImg.src = event.target.result;
+          customStudioImg.classList.remove('hidden');
+          illustratedStudioArt.classList.add('hidden');
+          showToast(`Loaded custom studio backdrop: ${file.name}`);
+        };
+        reader.readAsDataURL(file);
+      });
+    })();
+  </script>
+</body>
+</html>

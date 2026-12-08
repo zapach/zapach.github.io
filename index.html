@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Chronicle — Front Page</title>
+  <style>
+    /* ==========================================================================
+       THE DAILY CHRONICLE — INLINED NEWSPRINT BROADSHEET STYLESHEET (EST. 2000)
+       ========================================================================== */
+    :root {
+      --paper-bg: #ebe6d8;
+      --paper-card: #f7f4eb;
+      --paper-ear: #efeade;
+      --ink-primary: #141413;
+      --ink-secondary: #3d3b36;
+      --ink-muted: #666259;
+      --border-ink: #141413;
+      --rule-light: #bfb8a8;
+      --accent-crimson: #8b0000;
+      --accent-green: #146c2e;
+      --link-blue: #003366;
+      --link-hover: #8b0000;
+      --nav-bg: #141413;
+      --nav-text: #f7f4eb;
+    }
+
+    html.dark {
+      --paper-bg: #121211;
+      --paper-card: #1c1b19;
+      --paper-ear: #252420;
+      --ink-primary: #f2efe9;
+      --ink-secondary: #c9c4b8;
+      --ink-muted: #8f8a7e;
+      --border-ink: #d4cfc2;
+      --rule-light: #3d3a34;
+      --accent-crimson: #f87171;
+      --accent-green: #4ade80;
+      --link-blue: #93c5fd;
+      --link-hover: #fca5a5;
+      --nav-bg: #2b2925;
+      --nav-text: #f2efe9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-primary);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 15px;
+      line-height: 1.5;
+      padding: 14px 10px 32px 10px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: var(--link-blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--link-hover);
+      text-decoration: underline;
+    }
+
+    /* Main Broadsheet Container */
+    .paper-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      background-color: var(--paper-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+      padding: 12px 24px 22px 24px;
+    }
+
+    /* 1. Top Utility Bar */
+    .top-utility-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule-light);
+    }
+
+    .theme-toggle-btn {
+      background-color: var(--paper-ear);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-ink);
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      background-color: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #ffffff;
+    }
+
+    /* 2. Three-Column Classic Masthead with Ear Boxes */
+    .masthead {
+      display: grid;
+      grid-template-columns: 195px 1fr 195px;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .ear-box {
+      background-color: var(--paper-ear);
+      border: 1px solid var(--border-ink);
+      border-radius: 3px;
+      padding: 8px 10px;
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 10.5px;
+      line-height: 1.42;
+      color: var(--ink-secondary);
+    }
+
+    .ear-box strong {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.6px;
+      color: var(--accent-crimson);
+      border-bottom: 1px solid var(--rule-light);
+      padding-bottom: 3px;
+      margin-bottom: 4px;
+    }
+
+    .ear-box a {
+      display: inline-block;
+      margin-top: 3px;
+      font-weight: bold;
+      font-size: 10px;
+    }
+
+    .title-block {
+      text-align: center;
+    }
+
+    .paper-title {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: clamp(34px, 5.2vw, 62px);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.02;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .paper-motto {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 5px;
+    }
+
+    /* 3. Double-Rule Dateline Bar */
+    .dateline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 3px double var(--border-ink);
+      border-bottom: 3px double var(--border-ink);
+      padding: 6px 4px;
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 10.5px;
+      font-weight: bold;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .refresh-wire-btn {
+      background-color: var(--nav-bg);
+      color: var(--nav-text);
+      border: 1px solid var(--border-ink);
+      border-radius: 3px;
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .refresh-wire-btn:hover:not(:disabled) {
+      background-color: var(--accent-crimson);
+      border-color: var(--accent-crimson);
+      color: #ffffff;
+    }
+
+    .refresh-wire-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .wire-status {
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 10px;
+      font-weight: bold;
+      margin-left: 6px;
+    }
+
+    .wire-status.live {
+      color: var(--accent-green);
+    }
+
+    .wire-status.fallback {
+      color: var(--accent-crimson);
+    }
+
+    /* 4. Horizontal Section Navigation Bar */
+    .section-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--paper-ear);
+      border-bottom: 2px solid var(--border-ink);
+      padding: 6px 8px;
+      margin-bottom: 18px;
+    }
+
+    .section-nav a {
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink-primary);
+      padding: 5px 11px;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .section-nav a:hover {
+      background-color: var(--accent-crimson);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .section-nav a.active {
+      background-color: var(--nav-bg);
+      color: var(--nav-text);
+    }
+
+    /* 5. Two-Column Editorial Broadsheet Grid */
+    .editorial-front-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .editorial-main {
+      padding-right: 22px;
+      border-right: 1px solid var(--border-ink);
+    }
+
+    .kicker {
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 10.5px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-crimson);
+      margin-bottom: 4px;
+    }
+
+    .lead-headline {
+      font-size: clamp(24px, 3vw, 33px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .lead-headline a,
+    .sub-headline a {
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+
+    .lead-headline a:hover,
+    .sub-headline a:hover {
+      color: var(--accent-crimson);
+      text-decoration: underline;
+    }
+
+    .sub-headline {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: 5px;
+    }
+
+    .byline {
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px dotted var(--rule-light);
+    }
+
+    /* News Photo Box */
+    .news-photo-box {
+      border: 1px solid var(--border-ink);
+      background-color: var(--paper-ear);
+      padding: 6px;
+      margin: 10px 0 12px 0;
+      border-radius: 3px;
+    }
+
+    .news-photo-box img {
+      display: block;
+      width: 100%;
+      max-height: 310px;
+      object-fit: cover;
+      border: 1px solid var(--rule-light);
+    }
+
+    .editorial-sidebar .news-photo-box img {
+      max-height: 190px;
+    }
+
+    .news-photo-caption {
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 10.5px;
+      line-height: 1.4;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+
+    .news-photo-credit {
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+
+    /* Classic Newspaper Drop Cap */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 52px;
+      line-height: 44px;
+      font-weight: bold;
+      padding-top: 3px;
+      padding-right: 8px;
+      padding-left: 2px;
+      color: var(--ink-primary);
+    }
+
+    .article-body {
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+    }
+
+    .sidebar-body {
+      font-size: 13.5px;
+      line-height: 1.52;
+      color: var(--ink-primary);
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .read-more-link {
+      display: inline-block;
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: var(--link-blue);
+    }
+
+    .article-divider {
+      border: 0;
+      border-top: 2px solid var(--border-ink);
+      margin: 18px 0;
+    }
+
+    /* 6. Broadsheet Footer */
+    .paper-footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 3px double var(--border-ink);
+      text-align: center;
+      font-family: Verdana, Geneva, sans-serif;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      line-height: 1.7;
+    }
+
+    .paper-footer a {
+      font-weight: bold;
+      margin: 0 4px;
+    }
+
+    /* Responsive Mobile & Tablet Breakpoints */
+    @media (max-width: 860px) {
+      .masthead {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .ear-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        text-align: left;
+      }
+      .ear-box strong {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+      .editorial-front-grid {
+        grid-template-columns: 1fr;
+      }
+      .editorial-main {
+        padding-right: 0;
+        border-right: none;
+        padding-bottom: 18px;
+        border-bottom: 2px solid var(--border-ink);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .paper-wrapper {
+        padding: 10px 14px 18px 14px;
+      }
+      .section-nav a {
+        padding: 6px 9px;
+        font-size: 10.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="paper-wrapper">
+
+    <!-- 1. Top Portal Utility Bar -->
+    <div class="top-utility-bar">
+      <span>Web Edition • Est. 2000</span>
+      <span>Toronto, Ontario • World, National &amp; Local News</span>
+      <span>
+        Price: Free Online &nbsp;|&nbsp;
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" title="Switch between Newsprint and Dark Ink">
+          <span id="theme-icon">🌙</span> <span id="theme-label">Dark Ink</span>
+        </button>
+      </span>
+    </div>
+
+    <!-- 2. Masthead with Classic Left/Right "Ear" Boxes -->
+    <header class="masthead">
+      <div class="ear-box">
+        <strong>TODAY'S WEATHER</strong>
+        <span>Toronto: Sunny, 8°C</span>
+        <span>High 8°C / Low 2°C</span>
+        <a href="weather.html">Full Forecast &raquo;</a>
+      </div>
+
+      <div class="title-block">
+        <h1 class="paper-title">The Daily Chronicle</h1>
+        <div class="paper-motto">"All the News, Scores, Market Tickers &amp; Interactive Apps Fit to Click"</div>
+      </div>
+
+      <div class="ear-box">
+        <strong>SECTION DIRECTORY</strong>
+        <span>Browse Sections Above</span>
+        <span>for Interactive Apps</span>
+        <a href="tech.html">Visit Tech Desk &raquo;</a>
+      </div>
+    </header>
+
+    <!-- 3. Double-Rule Dateline Bar -->
+    <div class="dateline-bar">
+      <span id="live-dateline">TUESDAY, DECEMBER 8, 2026</span>
+      <span>
+        FINAL EDITION
+        <span class="wire-status" id="wire-status">• CONNECTING TO LIVE RSS...</span>
+      </span>
+      <span>
+        TORONTO, CANADA &nbsp;
+        <button type="button" id="refresh-wire-btn" class="refresh-wire-btn" title="Fetch or cycle wire stories">↻ Refresh Wire</button>
+      </span>
+    </div>
+
+    <!-- 4. Section Navigation Bar -->
+    <nav class="section-nav" aria-label="Chronicle Sections">
+      <a href="index.html" class="active">Front Page</a>
+      <a href="business.html">Business</a>
+      <a href="tech.html">Tech</a>
+      <a href="sports.html">Sports</a>
+      <a href="entertainment.html">Entertainment</a>
+      <a href="comics.html">Comics</a>
+      <a href="puzzles.html">Puzzles</a>
+      <a href="weather.html">Weather</a>
+    </nav>
+
+    <!-- 5. Editorial Front Page Two-Column Grid -->
+    <main class="editorial-front-grid">
+
+      <!-- LEFT / MAIN BROADSHEET COLUMN: International Lead + U.S. Story -->
+      <section class="editorial-main">
+
+        <!-- 1. MAJOR INTERNATIONAL HEADLINE (BBC World RSS) -->
+        <article id="slot-intl">
+          <div class="kicker" id="intl-kicker">World &amp; Diplomacy • BBC World Wire</div>
+          <h2 class="lead-headline">
+            <a id="intl-link" href="https://www.bbc.com/news/world" target="_blank" rel="noopener noreferrer">
+              Loading Latest World Dispatch...
+            </a>
+          </h2>
+          <div class="byline" id="intl-byline">International Wire Report • Source: BBC World News</div>
+
+          <figure class="news-photo-box">
+            <img
+              id="intl-img"
+              src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80"
+              alt="International news dispatch"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x450/ebe6d8/141413?text=World+Dispatch+Wire';"
+            />
+            <figcaption class="news-photo-caption">
+              <span id="intl-caption">Live international wire feed from BBC World News.</span>
+              <span class="news-photo-credit">(RSS Wire Photo)</span>
+            </figcaption>
+          </figure>
+
+          <p class="article-body drop-cap" id="intl-p1">
+            Fetching the top breaking international headline from the BBC World RSS wire...
+          </p>
+
+          <p class="article-body" id="intl-p2">
+            Click the headline or link below to read the full dispatch directly from the publisher.
+          </p>
+          <a id="intl-more" class="read-more-link" href="https://www.bbc.com/news/world" target="_blank" rel="noopener noreferrer">
+            Read Full Coverage at BBC World &raquo;
+          </a>
+        </article>
+
+        <hr class="article-divider" />
+
+        <!-- 2. MAJOR AMERICAN STORY (NPR National RSS) -->
+        <article id="slot-us">
+          <div class="kicker" id="us-kicker">United States • NPR National Wire</div>
+          <h3 class="sub-headline" style="font-size: 22px;">
+            <a id="us-link" href="https://www.npr.org/sections/national/" target="_blank" rel="noopener noreferrer">
+              Loading Latest U.S. Dispatch...
+            </a>
+          </h3>
+          <div class="byline" id="us-byline">Washington &amp; National Desk • Source: NPR News</div>
+
+          <p class="sidebar-body" id="us-p1">
+            Fetching top U.S. national coverage from the NPR RSS wire...
+          </p>
+          <a id="us-more" class="read-more-link" href="https://www.npr.org/sections/national/" target="_blank" rel="noopener noreferrer">
+            Read Full Coverage at NPR News &raquo;
+          </a>
+        </article>
+
+      </section>
+
+      <!-- RIGHT BROADSHEET COLUMN: Canadian National Story & Local Toronto Story -->
+      <aside class="editorial-sidebar">
+
+        <!-- 3. CANADIAN NATIONAL STORY (CBC Canada RSS) -->
+        <article id="slot-ca">
+          <div class="kicker" id="ca-kicker">Canada • CBC National Wire</div>
+          <h3 class="sub-headline">
+            <a id="ca-link" href="https://www.cbc.ca/news/canada" target="_blank" rel="noopener noreferrer">
+              Loading Latest Canadian Dispatch...
+            </a>
+          </h3>
+          <div class="byline" id="ca-byline">Ottawa &amp; National Desk • Source: CBC News</div>
+
+          <p class="sidebar-body" id="ca-p1">
+            Fetching top Canadian national news from the CBC RSS wire...
+          </p>
+          <a id="ca-more" class="read-more-link" href="https://www.cbc.ca/news/canada" target="_blank" rel="noopener noreferrer">
+            Read Full Coverage at CBC News &raquo;
+          </a>
+        </article>
+
+        <hr class="article-divider" />
+
+        <!-- 4. LOCAL TORONTO STORY (CBC Toronto RSS) -->
+        <article id="slot-local">
+          <div class="kicker" id="local-kicker">Toronto &amp; GTA • CBC Metro Wire</div>
+          <h3 class="sub-headline">
+            <a id="local-link" href="https://www.cbc.ca/news/canada/toronto" target="_blank" rel="noopener noreferrer">
+              Loading Latest Toronto Dispatch...
+            </a>
+          </h3>
+          <div class="byline" id="local-byline">Metro Toronto Desk • Source: CBC Toronto</div>
+
+          <figure class="news-photo-box">
+            <img
+              id="local-img"
+              src="https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=700&q=80"
+              alt="Downtown Toronto streetscape and skyline"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x380/ebe6d8/141413?text=Toronto+Metro+Desk';"
+            />
+            <figcaption class="news-photo-caption">
+              <span id="local-caption">Live Greater Toronto Area coverage from CBC News Toronto.</span>
+              <span class="news-photo-credit">(Toronto Metro Wire)</span>
+            </figcaption>
+          </figure>
+
+          <p class="sidebar-body" id="local-p1">
+            Fetching latest local Toronto stories from the CBC Toronto RSS wire...
+          </p>
+          <a id="local-more" class="read-more-link" href="https://www.cbc.ca/news/canada/toronto" target="_blank" rel="noopener noreferrer">
+            Read Full Coverage at CBC Toronto &raquo;
+          </a>
+        </article>
+
+      </aside>
+
+    </main>
+
+    <!-- 6. Broadsheet Footer -->
+    <footer class="paper-footer">
+      <strong>THE DAILY CHRONICLE</strong> • Web Edition • Est. 2000 •
+      <a href="index.html">Front Page</a> |
+      <a href="business.html">Business</a> |
+      <a href="tech.html">Tech</a> |
+      <a href="sports.html">Sports</a> |
+      <a href="entertainment.html">Entertainment</a> |
+      <a href="comics.html">Comics</a> |
+      <a href="puzzles.html">Puzzles</a> |
+      <a href="weather.html">Weather</a>
+    </footer>
+
+  </div>
+
+  <!-- Live RSS-to-JSON Front Page Loader with Multi-Story Fallback Cycling -->
+  <script>
+    (function () {
+      const RSS_TO_JSON_BASE = "https://api.rss2json.com/v1/api.json?rss_url=";
+
+      const FEEDS = {
+        intl: {
+          rss: "https://feeds.bbci.co.uk/news/world/rss.xml",
+          kicker: "World & Diplomacy • BBC World Wire",
+          sourceLabel: "BBC World News",
+          moreText: "Read Full Coverage at BBC World »",
+          defaultImg: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80",
+          fallbacks: [
+            {
+              title: "Global Trade Ministers Convene in Geneva to Finalize Digital Commerce Accord",
+              link: "https://www.bbc.com/news/world",
+              desc: "Trade negotiators from more than forty nations gathered in Geneva today to hammer out cross-border data standards and tariff exemptions for clean-energy manufacturing components.",
+              p2: "Delegates noted that consensus on customs digitization could trim shipping clearance times by nearly a third across major Atlantic and Pacific ports.",
+              img: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+              title: "European Space Agency Clears Next-Generation Earth Observation Satellite for Winter Launch",
+              link: "https://www.bbc.com/news/world",
+              desc: "Engineers have completed final thermal-vacuum testing on a high-resolution climate and ocean-current monitoring satellite scheduled to lift off early next month.",
+              p2: "Data from the mission will be shared openly with meteorological agencies worldwide to sharpen seasonal storm forecasting.",
+              img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=80"
+            },
+            {
+              title: "Nordic Grid Operators Unveil Subsea Interconnector Expansion Plan",
+              link: "https://www.bbc.com/news/world",
+              desc: "Regional transmission authorities announced new high-voltage subsea cables linking hydroelectric reservoirs with coastal wind farms to stabilize winter electricity prices.",
+              p2: "Construction contracts are slated for tender in the first quarter, with full commissioning targeted within four years.",
+              img: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=900&q=80"
+            }
+          ]
+        },
+        us: {
+          rss: "https://feeds.npr.org/1003/rss.xml",
+          kicker: "United States • NPR National Wire",
+          sourceLabel: "NPR National News",
+          moreText: "Read Full Coverage at NPR News »",
+          fallbacks: [
+            {
+              title: "Transportation Chief Tells Lawmakers IT Upgrade Will Prevent Airspace Ground Stops",
+              link: "https://www.npr.org/sections/national/",
+              desc: "Federal aviation officials briefed Senate commerce leaders on redundant notice-to-air-missions servers designed to eliminate single-point software outages across U.S. hubs."
+            },
+            {
+              title: "National Park Service Reports Record Autumn Visitation Across Mountain & Coastal Trails",
+              link: "https://www.npr.org/sections/national/",
+              desc: "Updated reservation windows and shuttle partnerships helped disperse peak-season crowds while boosting conservation funding across forty-two flagship parks."
+            },
+            {
+              title: "U.S. Freight Railroads Expand Automated Track-Inspection Corridors Ahead of Winter",
+              link: "https://www.npr.org/sections/national/",
+              desc: "Optical and ultrasonic sensor arrays mounted on revenue locomotives are cutting unscheduled maintenance delays along Midwest grain and intermodal routes."
+            }
+          ]
+        },
+        ca: {
+          rss: "https://www.cbc.ca/webfeed/rss/rss-canada",
+          kicker: "Canada • CBC National Wire",
+          sourceLabel: "CBC News Canada",
+          moreText: "Read Full Coverage at CBC News »",
+          fallbacks: [
+            {
+              title: "Parliamentary Budget Officer Projects $2B Lower Five-Year Cost for National Dental Plan",
+              link: "https://www.cbc.ca/news/canada",
+              desc: "Updated enrollment and claims utilization figures indicate federal dental coverage expenditures will track two billion dollars below initial multi-year forecasts."
+            },
+            {
+              title: "Trans-Canada Rail & Port Authorities Coordinate Winter Grain Hopper Allocation",
+              link: "https://www.cbc.ca/news/canada",
+              desc: "Prairie elevator operators and West Coast terminal managers unveiled weekly dispatch targets aimed at keeping export shipments moving smoothly through sub-zero weather."
+            },
+            {
+              title: "Canadian Space Agency Opens Applications for Lunar Rover Science Payload Team",
+              link: "https://www.cbc.ca/news/canada",
+              desc: "University researchers across the country have been invited to propose spectrometer and autonomous navigation experiments for Canada's upcoming lunar utility rover."
+            }
+          ]
+        },
+        local: {
+          rss: "https://www.cbc.ca/webfeed/rss/rss-canada-toronto",
+          kicker: "Toronto & GTA • CBC Metro Wire",
+          sourceLabel: "CBC News Toronto",
+          moreText: "Read Full Coverage at CBC Toronto »",
+          defaultImg: "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=700&q=80",
+          fallbacks: [
+            {
+              title: "Ontario's Tightened E-Bike Rules Clarify Pedal-Assist Limits on Toronto Waterfront Trails",
+              link: "https://www.cbc.ca/news/canada/toronto",
+              desc: "Municipal bylaw officers and provincial transportation officials outlined enforcement guidelines distinguishing certified pedal-assist bicycles from heavy moped-style scooters.",
+              img: "https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+              title: "TTC Announces Expanded Off-Peak Subway Frequency Along Line 1 Yonge-University",
+              link: "https://www.cbc.ca/news/canada/toronto",
+              desc: "Midday and evening commuters will see trains arriving every three to four minutes following the completion of weekend signal-upgrade testing.",
+              img: "https://images.unsplash.com/photo-1507992781348-310259076fe0?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+              title: "Harbourfront Winter Cultural Festival Unveils Outdoor Ice Pavilion & Market Schedule",
+              link: "https://www.cbc.ca/news/canada/toronto",
+              desc: "Local artisans, skating instructors, and live acoustic performers will anchor weekend programming along Queens Quay through February.",
+              img: "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=700&q=80"
+            }
+          ]
+        }
+      };
+
+      function cleanText(html) {
+        if (!html) return "";
+        const tmp = document.createElement("div");
+        tmp.innerHTML = html;
+        return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+      }
+
+      function extractImage(item, fallbackImg) {
+        if (item.thumbnail && item.thumbnail.startsWith("http")) {
+          return item.thumbnail;
+        }
+        if (item.enclosure && item.enclosure.link && item.enclosure.link.startsWith("http")) {
+          return item.enclosure.link;
+        }
+        if (item.description) {
+          const match = item.description.match(/<img[^>]+src=["']([^"']+)["']/i);
+          if (match && match[1] && match[1].startsWith("http")) {
+            return match[1];
+          }
+        }
+        return fallbackImg;
+      }
+
+      function formatPubTime(pubDateStr) {
+        if (!pubDateStr) return "Latest Wire";
+        const d = new Date(pubDateStr.replace(" ", "T") + "Z");
+        if (isNaN(d.getTime())) return pubDateStr;
+        return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      }
+
+      function updateDateline() {
+        const el = document.getElementById("live-dateline");
+        if (!el) return;
+        const now = new Date();
+        const options = { weekday: "long", year: "numeric", month: "long", day: "numeric" };
+        el.textContent = now.toLocaleDateString("en-US", options).toUpperCase();
+      }
+
+      async function fetchFeed(feedConfig, storyOffset) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4500);
+        try {
+          const url = RSS_TO_JSON_BASE + encodeURIComponent(feedConfig.rss);
+          const resp = await fetch(url, { signal: controller.signal });
+          clearTimeout(timeoutId);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const data = await resp.json();
+          if (data.status !== "ok" || !Array.isArray(data.items) || data.items.length === 0) {
+            throw new Error("Empty RSS feed");
+          }
+          const index = storyOffset % Math.min(data.items.length, 5);
+          return data.items[index];
+        } catch (err) {
+          clearTimeout(timeoutId);
+          throw err;
+        }
+      }
+
+      function renderSlot(slotId, config, item, isLive, offset) {
+        const fbList = config.fallbacks;
+        const fb = fbList[offset % fbList.length];
+
+        const title = isLive ? (item.title || fb.title) : fb.title;
+        const link = isLive ? (item.link || fb.link) : fb.link;
+        const rawDesc = isLive ? cleanText(item.description || item.content) : fb.desc;
+        const desc = rawDesc.length > 340 ? rawDesc.slice(0, 337) + "..." : rawDesc;
+        const timeTag = isLive ? formatPubTime(item.pubDate) : "Edition #" + ((offset % fbList.length) + 1);
+
+        document.getElementById(slotId + "-kicker").textContent = config.kicker;
+
+        const linkEl = document.getElementById(slotId + "-link");
+        linkEl.textContent = title;
+        linkEl.href = link;
+
+        document.getElementById(slotId + "-byline").textContent =
+          (isLive ? "Live Wire • " + timeTag + " • " : "Chronicle Wire • " + timeTag + " • ") +
+          "Source: " + config.sourceLabel;
+
+        document.getElementById(slotId + "-p1").textContent = desc;
+
+        if (slotId === "intl") {
+          const p2El = document.getElementById("intl-p2");
+          if (p2El) {
+            p2El.textContent = isLive
+              ? "Dispatched live via " + config.sourceLabel + " RSS wire. Follow the link below for full reporting and updates."
+              : fb.p2;
+          }
+        }
+
+        if (slotId === "intl" || slotId === "local") {
+          const imgEl = document.getElementById(slotId + "-img");
+          const capEl = document.getElementById(slotId + "-caption");
+          if (imgEl) {
+            const imgUrl = isLive ? extractImage(item, config.defaultImg) : fb.img;
+            imgEl.src = imgUrl;
+          }
+          if (capEl) {
+            capEl.textContent = title;
+          }
+        }
+
+        const moreEl = document.getElementById(slotId + "-more");
+        if (moreEl) {
+          moreEl.href = link;
+          moreEl.textContent = config.moreText;
+        }
+      }
+
+      let refreshClicks = 0;
+
+      async function loadFrontPage(offset) {
+        const statusEl = document.getElementById("wire-status");
+        const btn = document.getElementById("refresh-wire-btn");
+        if (btn) btn.disabled = true;
+        if (statusEl) {
+          statusEl.className = "wire-status";
+          statusEl.textContent = "• FETCHING WIRE...";
+        }
+
+        let liveCount = 0;
+
+        await Promise.all(
+          Object.keys(FEEDS).map(async (slotId) => {
+            const cfg = FEEDS[slotId];
+            try {
+              const item = await fetchFeed(cfg, offset);
+              renderSlot(slotId, cfg, item, true, offset);
+              liveCount++;
+            } catch (err) {
+              renderSlot(slotId, cfg, null, false, offset);
+            }
+          })
+        );
+
+        const nowStr = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+        if (statusEl) {
+          if (liveCount > 0) {
+            statusEl.className = "wire-status live";
+            statusEl.textContent = "• LIVE RSS (" + liveCount + "/4 FEEDS) • " + nowStr;
+          } else {
+            statusEl.className = "wire-status fallback";
+            statusEl.textContent = "• ARCHIVE WIRE READY • " + nowStr;
+          }
+        }
+        if (btn) btn.disabled = false;
+      }
+
+      // Dark Ink Mode Toggle
+      const themeBtn = document.getElementById("theme-toggle-btn");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          const isDark = document.documentElement.classList.toggle("dark");
+          document.getElementById("theme-icon").textContent = isDark ? "☀️" : "🌙";
+          document.getElementById("theme-label").textContent = isDark ? "Newsprint" : "Dark Ink";
+        });
+      }
+
+      updateDateline();
+      loadFrontPage(0);
+
+      const refreshBtn = document.getElementById("refresh-wire-btn");
+      if (refreshBtn) {
+        refreshBtn.addEventListener("click", function () {
+          refreshClicks++;
+          loadFrontPage(refreshClicks);
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

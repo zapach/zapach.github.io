@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARP-78 | 1970s 4-Track Arpeggiator & Rhythm Workstation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --chassis-bg: #d9d3c7;
+      --chassis-dark: #23211e;
+      --panel-surface: #e6e0d4;
+      --panel-inset: #191816;
+      --wood-dark: #3b2010;
+      --wood-light: #6e3d1e;
+      --led-red: #ff3b2f;
+      --led-amber: #ffaa00;
+      --led-green: #2ee66b;
+      --led-cyan: #00e5ff;
+      --accent-orange: #e05a2b;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background-color: #121110;
+      background-image: radial-gradient(circle at 50% 20%, #262320 0%, #0d0c0b 100%);
+      font-family: 'Inter', sans-serif;
+      color: #1f1d1a;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-tech {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+
+    .font-mono-led {
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    /* Walnut Wood Side Cheeks */
+    .wood-cheek {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.18) 0px,
+          rgba(0, 0, 0, 0.04) 4px,
+          rgba(255, 190, 120, 0.05) 9px,
+          rgba(0, 0, 0, 0.22) 16px
+        ),
+        linear-gradient(180deg, #5e3219 0%, #3d1e0d 50%, #2a1307 100%);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Brushed Champagne / Aluminum Faceplate */
+    .brushed-metal {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.08) 0px,
+          rgba(255, 255, 255, 0.08) 1px,
+          rgba(0, 0, 0, 0.03) 2px,
+          rgba(0, 0, 0, 0.03) 3px
+        ),
+        linear-gradient(180deg, #e5dfd3 0%, #d4cec1 100%);
+    }
+
+    /* Dark Module Section */
+    .dark-module {
+      background: linear-gradient(180deg, #272522 0%, #1c1a18 100%);
+      border: 1px solid #3c3833;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 255, 255, 0.5);
+      color: #e8e2d5;
+    }
+
+    /* Recessed Silkscreen Panel */
+    .silkscreen-box {
+      border: 1.5px solid #8c857b;
+      background: rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Vintage LED Glows */
+    .led-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: #33201e;
+      border: 1px solid #111;
+      transition: all 0.06s ease;
+    }
+    .led-dot.active-red {
+      background: var(--led-red);
+      box-shadow: 0 0 8px var(--led-red), 0 0 14px rgba(255, 59, 47, 0.7);
+    }
+    .led-dot.active-amber {
+      background: var(--led-amber);
+      box-shadow: 0 0 8px var(--led-amber), 0 0 14px rgba(255, 170, 0, 0.7);
+    }
+    .led-dot.active-green {
+      background: var(--led-green);
+      box-shadow: 0 0 8px var(--led-green), 0 0 14px rgba(46, 230, 107, 0.7);
+    }
+
+    /* Tactile 70s Pushbuttons */
+    .tactile-btn {
+      background: linear-gradient(180deg, #f3efe6 0%, #cfc8ba 100%);
+      border: 1px solid #6e685f;
+      border-bottom-width: 3px;
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.05s ease, filter 0.1s ease;
+      cursor: pointer;
+    }
+    .tactile-btn:active {
+      transform: translateY(1px);
+      border-bottom-width: 1px;
+    }
+    .tactile-btn.btn-orange {
+      background: linear-gradient(180deg, #f27444 0%, #c94618 100%);
+      border-color: #782508;
+      color: #fff;
+    }
+    .tactile-btn.btn-dark {
+      background: linear-gradient(180deg, #3b3834 0%, #22201d 100%);
+      border-color: #111;
+      color: #e6e0d4;
+    }
+    .tactile-btn.btn-active-amber {
+      background: linear-gradient(180deg, #ffbe3b 0%, #d98200 100%);
+      border-color: #7a4900;
+      color: #1a1200;
+      box-shadow: 0 0 10px rgba(255, 170, 0, 0.45);
+    }
+
+    /* Step Sequencer Keys (Roland CR-78 / TR-808 inspired) */
+    .step-key {
+      position: relative;
+      border-radius: 6px;
+      border: 1px solid #181715;
+      border-bottom-width: 4px;
+      transition: transform 0.05s ease, box-shadow 0.08s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px;
+      min-height: 68px;
+    }
+    .step-key:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .step-key.group-a {
+      background: linear-gradient(180deg, #f5efe2 0%, #dcd4c4 100%);
+      color: #222;
+    }
+    .step-key.group-b {
+      background: linear-gradient(180deg, #e89b48 0%, #c87522 100%);
+      color: #1c1206;
+    }
+    .step-key.group-c {
+      background: linear-gradient(180deg, #e05a2b 0%, #b53c12 100%);
+      color: #fff;
+    }
+    .step-key.group-d {
+      background: linear-gradient(180deg, #4b4742 0%, #2e2b28 100%);
+      color: #f0ebe1;
+    }
+
+    .step-key .step-led {
+      width: 75%;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.35);
+      transition: all 0.06s ease;
+    }
+    .step-key.step-on .step-led {
+      background: #ff3b2f;
+      box-shadow: 0 0 8px #ff3b2f, 0 0 14px #ff6a00;
+    }
+    .step-key.step-playing {
+      outline: 2px solid #00e5ff;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.75);
+      transform: translateY(-1px);
+    }
+    .step-key.step-playing .step-led {
+      background: #00e5ff;
+      box-shadow: 0 0 10px #00e5ff;
+    }
+
+    /* Rotary Knob Component */
+    .knob-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      touch-action: none;
+    }
+    .knob-dial {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, #4e4a44 0%, #1d1b18 75%, #0f0e0c 100%);
+      border: 2px solid #111;
+      box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      position: relative;
+      cursor: ns-resize;
+    }
+    .knob-dial.knob-sm {
+      width: 34px;
+      height: 34px;
+    }
+    .knob-dial::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #2c2925, #181715);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .knob-pointer {
+      position: absolute;
+      top: 3px;
+      left: 50%;
+      width: 2.5px;
+      height: 11px;
+      margin-left: -1.25px;
+      background: #ffaa00;
+      border-radius: 2px;
+      z-index: 2;
+      transform-origin: 50% 16px;
+      box-shadow: 0 0 4px rgba(255, 170, 0, 0.7);
+    }
+    .knob-dial.knob-sm .knob-pointer {
+      height: 9px;
+      transform-origin: 50% 12px;
+    }
+
+    /* CRT Oscilloscope Display */
+    .crt-screen {
+      background: radial-gradient(circle at 50% 50%, #0d2b22 0%, #05130e 100%);
+      border: 3px solid #141312;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.95), 0 1px 0 rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .crt-screen::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.24) 0px,
+        rgba(0, 0, 0, 0.24) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1b1917;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #575149;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4 lg:p-6 flex items-center justify-center">
+
+  <!-- MAIN HARDWARE CHASSIS -->
+  <div class="w-full max-w-[1380px] rounded-2xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.85)] border border-[#4a3525] flex flex-col lg:flex-row">
+
+    <!-- Left Walnut Side Panel -->
+    <div class="wood-cheek h-4 lg:h-auto lg:w-7 shrink-0 border-b lg:border-b-0 lg:border-r border-[#241107]"></div>
+
+    <!-- Center Brushed Aluminum Faceplate -->
+    <div class="brushed-metal flex-1 p-3 sm:p-5 flex flex-col gap-4">
+
+      <!-- TOP HEADER & MASTER CONTROL DECK -->
+      <header class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4 pb-3 border-b-2 border-[#9c9488]">
+
+        <!-- Brand & Model Plate -->
+        <div class="flex items-center justify-between sm:justify-start gap-4">
+          <div class="bg-[#1b1917] text-[#f2ece1] px-4 py-2.5 rounded-lg border border-[#4d473f] shadow-inner flex items-center gap-3">
+            <div class="flex flex-col gap-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#e05a2b] shadow-[0_0_8px_#e05a2b]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ffaa00] shadow-[0_0_8px_#ffaa00]"></span>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-2">
+                <h1 class="font-tech font-bold text-2xl sm:text-3xl tracking-wider text-[#f5efe6]">ARP-78</h1>
+                <span class="text-[11px] font-mono-led px-1.5 py-0.5 rounded bg-[#e05a2b] text-white tracking-widest">MK-IV</span>
+              </div>
+              <p class="text-[10px] sm:text-xs tracking-[0.22em] text-[#b5ada0] uppercase font-semibold">4-Track Arpeggiator &amp; Rhythm Computer</p>
+            </div>
+          </div>
+
+          <!-- CRT Oscilloscope & Status Window -->
+          <div class="crt-screen rounded-lg w-40 sm:w-52 h-16 flex flex-col justify-between p-1.5 shrink-0">
+            <div class="flex items-center justify-between text-[10px] font-mono-led text-[#39ff9c] opacity-90 px-1 z-10">
+              <span id="crt-status">READY // 1978</span>
+              <span id="crt-bar-readout">BAR 1/2</span>
+            </div>
+            <canvas id="scope-canvas" class="w-full h-9 block"></canvas>
+          </div>
+        </div>
+
+        <!-- Master Transport, Tempo, Swing & Song Bars -->
+        <div class="dark-module rounded-xl p-3 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+
+          <!-- Play / Stop / Tap Buttons -->
+          <div class="flex items-center gap-2">
+            <button id="btn-play" class="tactile-btn btn-orange px-4 py-2.5 rounded-lg font-tech font-bold text-sm tracking-wider flex items-center gap-2">
+              <span id="play-led" class="led-dot"></span>
+              <span>START / STOP</span>
+            </button>
+            <button id="btn-tap" class="tactile-btn btn-dark px-3 py-2.5 rounded-lg font-tech font-semibold text-xs tracking-wider">
+              TAP
+            </button>
+          </div>
+
+          <!-- BPM & Swing Controls -->
+          <div class="flex items-center gap-3 bg-[#141311] px-3 py-1.5 rounded-lg border border-[#38342f]">
+            <div class="flex flex-col items-center">
+              <span class="text-[9px] tracking-widest text-[#9e9689] uppercase font-bold">TEMPO BPM</span>
+              <div class="flex items-center gap-1.5">
+                <button id="bpm-down" class="text-[#ffaa00] hover:text-white font-bold px-1.5 text-sm">-</button>
+                <span id="bpm-display" class="font-mono-led text-2xl text-[#ff3b2f] tracking-wider drop-shadow-[0_0_6px_rgba(255,59,47,0.6)]">124</span>
+                <button id="bpm-up" class="text-[#ffaa00] hover:text-white font-bold px-1.5 text-sm">+</button>
+              </div>
+              <input id="bpm-slider" type="range" min="60" max="200" value="124" class="w-24 accent-[#e05a2b] h-1.5 cursor-pointer mt-0.5" />
+            </div>
+
+            <div class="h-9 w-[1px] bg-[#332f2a]"></div>
+
+            <!-- Swing Knob -->
+            <div id="knob-swing" class="knob-wrapper" data-min="0" data-max="65" data-val="0" data-label="SWING"></div>
+
+            <div class="h-9 w-[1px] bg-[#332f2a]"></div>
+
+            <!-- Master Volume Knob -->
+            <div id="knob-master" class="knob-wrapper" data-min="0" data-max="100" data-val="82" data-label="MASTER"></div>
+          </div>
+
+          <!-- Song Length (Bars Selector) -->
+          <div class="flex flex-col gap-1 bg-[#141311] px-3 py-1.5 rounded-lg border border-[#38342f]">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[9px] tracking-widest text-[#9e9689] uppercase font-bold">SONG LENGTH (BARS)</span>
+              <label class="flex items-center gap-1 text-[10px] text-[#ffaa00] cursor-pointer">
+                <input id="chk-follow" type="checkbox" checked class="accent-[#ffaa00]" />
+                <span>FOLLOW</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-1" id="song-bars-selector">
+              <button data-bars="1" class="bar-len-btn tactile-btn btn-dark px-2.5 py-1 rounded text-xs font-mono-led">1 BAR</button>
+              <button data-bars="2" class="bar-len-btn tactile-btn btn-active-amber px-2.5 py-1 rounded text-xs font-mono-led">2 BARS</button>
+              <button data-bars="4" class="bar-len-btn tactile-btn btn-dark px-2.5 py-1 rounded text-xs font-mono-led">4 BARS</button>
+              <button data-bars="8" class="bar-len-btn tactile-btn btn-dark px-2.5 py-1 rounded text-xs font-mono-led">8 BARS</button>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- SONG PRESETS, SCALE & PATTERN UTILITIES BAR -->
+      <section class="silkscreen-box rounded-xl p-2.5 sm:p-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Preset Grooves -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-tech font-bold uppercase tracking-wider text-[#3d3832] bg-[#c7bfb2] px-2 py-1 rounded">70s PRESET MEMORY:</span>
+          <select id="preset-select" class="bg-[#1e1c1a] text-[#ffaa00] font-mono-led text-sm px-3 py-1.5 rounded-lg border border-[#524c44] cursor-pointer focus:outline-none">
+            <option value="moroder">01. I FEEL LOVE (1977 MORODER ARP)</option>
+            <option value="oxygene">02. OXYGENE PART IV (SPACE STRINGS)</option>
+            <option value="autobahn">03. MOTORIK HIGHWAY (KRAUTROCK)</option>
+            <option value="stranger">04. ANALOG HORIZON (DARK PULSAR)</option>
+            <option value="funk76">05. CLAV &amp; SOLINA FUNK (1976)</option>
+          </select>
+          <button id="btn-load-preset" class="tactile-btn px-3 py-1.5 rounded-lg text-xs font-tech font-bold uppercase tracking-wider">LOAD</button>
+        </div>
+
+        <!-- Global Musical Scale / Root Note -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-tech font-bold uppercase tracking-wider text-[#3d3832]">KEY / SCALE:</span>
+          <select id="root-select" class="bg-[#1e1c1a] text-[#f2ece1] font-mono-led text-xs px-2.5 py-1.5 rounded-lg border border-[#524c44] cursor-pointer">
+            <option value="0">C</option>
+            <option value="2">D</option>
+            <option value="4">E</option>
+            <option value="5">F</option>
+            <option value="7">G</option>
+            <option value="9">A</option>
+            <option value="10">Bb</option>
+          </select>
+          <select id="scale-select" class="bg-[#1e1c1a] text-[#f2ece1] font-mono-led text-xs px-2.5 py-1.5 rounded-lg border border-[#524c44] cursor-pointer">
+            <option value="minor">NATURAL MINOR</option>
+            <option value="dorian">DORIAN 70s</option>
+            <option value="phrygian">PHRYGIAN SPACE</option>
+            <option value="major">MAJOR</option>
+            <option value="pentatonic">MINOR PENTATONIC</option>
+          </select>
+        </div>
+
+        <!-- Pattern Actions -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-copy-bar" class="tactile-btn px-2.5 py-1.5 rounded-lg text-xs font-tech font-semibold uppercase" title="Copy current bar to next bar">COPY BAR → NEXT</button>
+          <button id="btn-random-track" class="tactile-btn px-2.5 py-1.5 rounded-lg text-xs font-tech font-semibold uppercase">RANDOMIZE TRACK</button>
+          <button id="btn-clear-track" class="tactile-btn px-2.5 py-1.5 rounded-lg text-xs font-tech font-semibold uppercase text-[#a8240b]">CLEAR TRACK</button>
+          <button id="btn-export-json" class="tactile-btn btn-dark px-2.5 py-1.5 rounded-lg text-xs font-tech font-semibold uppercase">SAVE PATCH</button>
+        </div>
+      </section>
+
+      <!-- 4-TRACK CHANNEL SELECTOR & SOUND / ARP ENGINE STRIPS -->
+      <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3" id="tracks-container">
+        <!-- Populated dynamically by JS for Tracks 1 to 4 -->
+      </section>
+
+      <!-- PER-TRACK & PER-SOUND EFFECTS + SYNTH SCULPTING RACK -->
+      <section class="dark-module rounded-xl p-3 sm:p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#36322d] pb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#ffaa00] shadow-[0_0_8px_#ffaa00]"></span>
+            <h2 class="font-tech font-bold text-sm sm:text-base tracking-wider uppercase text-[#f2ece1]">
+              CHANNEL STRIP &amp; ANALOG FX RACK — <span id="active-track-banner" class="text-[#ffaa00]">TRACK 1: SYNTH LEAD ARP</span>
+            </h2>
+          </div>
+          <span class="text-[11px] font-mono-led text-[#a39b8e]">DRAG KNOBS UP/DOWN TO ADJUST SOUND &amp; SEND FX</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-stretch">
+
+          <!-- MODULE A: OSCILLATOR / PATCH & ARPEGGIATOR ENGINE (4 cols) -->
+          <div class="lg:col-span-4 bg-[#171614] rounded-lg p-3 border border-[#332f2a] flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-tech font-bold tracking-widest text-[#e05a2b] uppercase">01 // SOUND PATCH &amp; ARP ENGINE</span>
+              <span id="track-engine-badge" class="text-[10px] font-mono-led px-2 py-0.5 rounded bg-[#2b2824] text-[#ffaa00]">ANALOG SYNTH</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] text-[#9e9689] font-bold uppercase mb-1">SOUND PATCH</label>
+                <select id="fx-patch-select" class="w-full bg-[#24221f] text-[#f5efe6] font-mono-led text-xs px-2 py-1.5 rounded border border-[#4a443d]">
+                  <!-- Dynamic options based on track -->
+                </select>
+              </div>
+              <div id="arp-mode-container">
+                <label class="block text-[10px] text-[#9e9689] font-bold uppercase mb-1">ARP DIRECTION</label>
+                <select id="fx-arp-mode" class="w-full bg-[#24221f] text-[#00e5ff] font-mono-led text-xs px-2 py-1.5 rounded border border-[#4a443d]">
+                  <option value="step">STEP NOTE (DIRECT)</option>
+                  <option value="up">ARP UP ▲</option>
+                  <option value="down">ARP DOWN ▼</option>
+                  <option value="updown">ARP UP/DOWN ▲▼</option>
+                  <option value="random">ARP RANDOM ✦</option>
+                  <option value="octave">OCTAVE JUMP 8va</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-1" id="arp-knobs-row">
+              <div>
+                <label class="block text-[10px] text-[#9e9689] font-bold uppercase mb-1">OCTAVE</label>
+                <select id="fx-octave" class="w-full bg-[#24221f] text-[#f5efe6] font-mono-led text-xs px-2 py-1 rounded border border-[#4a443d]">
+                  <option value="-1">-1 OCT</option>
+                  <option value="0" selected>0 (BASE)</option>
+                  <option value="1">+1 OCT</option>
+                  <option value="2">+2 OCT</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-[#9e9689] font-bold uppercase mb-1">ARP RANGE</label>
+                <select id="fx-arp-range" class="w-full bg-[#24221f] text-[#f5efe6] font-mono-led text-xs px-2 py-1 rounded border border-[#4a443d]">
+                  <option value="1">1 OCTAVE</option>
+                  <option value="2">2 OCTAVES</option>
+                  <option value="3">3 OCTAVES</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-[#9e9689] font-bold uppercase mb-1">GATE LEN</label>
+                <select id="fx-gate" class="w-full bg-[#24221f] text-[#f5efe6] font-mono-led text-xs px-2 py-1 rounded border border-[#4a443d]">
+                  <option value="0.25">STACCATO</option>
+                  <option value="0.55" selected>NORMAL</option>
+                  <option value="0.9">LEGATO</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODULE B: VCF FILTER & ENVELOPE SHAPING (4 cols) -->
+          <div class="lg:col-span-4 bg-[#171614] rounded-lg p-3 border border-[#332f2a] flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-tech font-bold tracking-widest text-[#ffaa00] uppercase">02 // VCF FILTER &amp; ENVELOPE</span>
+              <span class="text-[10px] font-mono-led text-[#8a8277]">24dB LADDER</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5 items-center justify-items-center my-auto pt-1">
+              <div id="knob-cutoff" class="knob-wrapper" data-min="80" data-max="9000" data-val="2600" data-label="CUTOFF"></div>
+              <div id="knob-reso" class="knob-wrapper" data-min="0.5" data-max="18" data-val="4.5" data-label="RESO"></div>
+              <div id="knob-attack" class="knob-wrapper" data-min="0.005" data-max="0.8" data-val="0.015" data-label="ATTACK"></div>
+              <div id="knob-decay" class="knob-wrapper" data-min="0.06" data-max="1.8" data-val="0.38" data-label="DECAY"></div>
+              <div id="knob-pan" class="knob-wrapper" data-min="-1" data-max="1" data-val="0" data-label="PAN"></div>
+            </div>
+          </div>
+
+          <!-- MODULE C: VINTAGE FX PROCESSORS (4 cols) -->
+          <div class="lg:col-span-4 bg-[#171614] rounded-lg p-3 border border-[#332f2a] flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-tech font-bold tracking-widest text-[#2ee66b] uppercase">03 // TAPE DELAY, REVERB &amp; CHORUS FX</span>
+              <span class="text-[10px] font-mono-led text-[#8a8277]">PER-TRACK FX</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5 items-center justify-items-center my-auto pt-1">
+              <div id="knob-drive" class="knob-wrapper" data-min="0" data-max="100" data-val="15" data-label="DRIVE"></div>
+              <div id="knob-chorus" class="knob-wrapper" data-min="0" data-max="100" data-val="25" data-label="CHORUS"></div>
+              <div id="knob-delay" class="knob-wrapper" data-min="0" data-max="100" data-val="30" data-label="ECHO"></div>
+              <div id="knob-delay-fb" class="knob-wrapper" data-min="0" data-max="82" data-val="42" data-label="F.BACK"></div>
+              <div id="knob-reverb" class="knob-wrapper" data-min="0" data-max="100" data-val="28" data-label="REVERB"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- STEP SEQUENCER MATRIX & BAR NAVIGATION -->
+      <section class="silkscreen-box rounded-xl p-3 sm:p-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-3">
+            <h3 class="font-tech font-bold text-sm sm:text-base tracking-wider uppercase text-[#24211d]">
+              16-STEP RHYTHM &amp; ARPEGGIO MATRIX
+            </h3>
+            <!-- Bar Page Selector Tabs -->
+            <div class="flex items-center gap-1 bg-[#23201d] p-1 rounded-lg" id="bar-tabs-container">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Step Edit Helper -->
+          <div class="flex items-center gap-2 text-xs font-mono-led text-[#3d3832]">
+            <span>CLICK STEP TO TOGGLE // USE STEP SELECTOR BELOW EACH KEY TO CHANGE NOTE OR DRUM</span>
+          </div>
+        </div>
+
+        <!-- 16-Step Tactile Keys Grid -->
+        <div id="sequencer-grid" class="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-16 gap-1.5 sm:gap-2">
+          <!-- 16 Step Buttons Generated by JS -->
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right Walnut Side Panel -->
+    <div class="wood-cheek h-4 lg:h-auto lg:w-7 shrink-0 border-t lg:border-t-0 lg:border-l border-[#241107]"></div>
+  </div>
+
+  <!-- TOAST / MESSAGE BOX (NO ALERT()) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 bg-[#1c1a17] text-[#ffaa00] border border-[#ffaa00] px-4 py-2.5 rounded-lg shadow-2xl font-mono-led text-xs tracking-wider opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    PATCH SAVED
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * ARP-78 MK-IV: 1970s 4-TRACK ARPEGGIATOR & ANALOG DRUM WORKSTATION
+     * Self-Contained Web Audio API Synthesizer, Drum Machine & Step Sequencer
+     * ============================================================================
+     */
+
+    // Musical Scales (semitone offsets from root)
+    const SCALES = {
+      minor:      [0, 2, 3, 5, 7, 8, 10],
+      dorian:     [0, 2, 3, 5, 7, 9, 10],
+      phrygian:   [0, 1, 3, 5, 7, 8, 10],
+      major:      [0, 2, 4, 5, 7, 9, 11],
+      pentatonic: [0, 3, 5, 7, 10, 12, 15]
+    };
+
+    const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+    // Drum Voices for Track 4 (or any track switched to Drums)
+    const DRUM_VOICES = [
+      { id: 'kick',   label: 'KICK',   short: 'BD' },
+      { id: 'snare',  label: 'SNARE',  short: 'SD' },
+      { id: 'ch',     label: 'CL HAT', short: 'CH' },
+      { id: 'oh',     label: 'OP HAT', short: 'OH' },
+      { id: 'clap',   label: 'CLAP',   short: 'CP' },
+      { id: 'tom',    label: 'TOM',    short: 'TM' }
+    ];
+
+    // Patch Definitions per Track Type
+    const PATCH_BANKS = {
+      synth: [
+        { id: 'arp_saw',    name: 'ARP ODYSSEY SAW',   wave: 'sawtooth', sub: 0,    detune: 8 },
+        { id: 'moog_lead',  name: 'MINIMOOG PULSE',    wave: 'square',   sub: 0.25, detune: 5 },
+        { id: 'warm_brass', name: 'OBERHEIM BRASS',    wave: 'sawtooth', sub: 0.2,  detune: 14 },
+        { id: 'space_tri',  name: 'COSMIC TRIANGLE',   wave: 'triangle', sub: 0.3,  detune: 4 }
+      ],
+      bass: [
+        { id: 'moroder_bass', name: '77 DISCO OCTAVE BASS', wave: 'sawtooth', sub: 0.6, detune: 4 },
+        { id: 'moog_sub',     name: 'TAURUS SUB BASS',      wave: 'square',   sub: 0.8, detune: 2 },
+        { id: 'acid_303',     name: 'RESONANT PULSAR',      wave: 'sawtooth', sub: 0.2, detune: 0 },
+        { id: 'funk_clav',    name: '76 FUNK CLAV BASS',    wave: 'square',   sub: 0.3, detune: 6 }
+      ],
+      strings: [
+        { id: 'solina',     name: 'ARP SOLINA ENSEMBLE', wave: 'sawtooth', sub: 0.35, detune: 18 },
+        { id: 'mellotron',  name: 'MELLOTRON STRINGS',   wave: 'triangle', sub: 0.45, detune: 12 },
+        { id: 'polymoog',   name: 'POLYMOOG VOX HUMANA', wave: 'sawtooth', sub: 0.25, detune: 22 },
+        { id: 'shimmer',    name: 'COSMIC PAD 1978',     wave: 'square',   sub: 0.3,  detune: 16 }
+      ],
+      drums: [
+        { id: 'cr78',       name: 'ROLAND CR-78 ANALOG',  kit: 'cr78' },
+        { id: 'tr808',      name: 'VINTAGE 808-STYLE',    kit: '808' },
+        { id: 'disco77',    name: '77 STUDIO SYNTH DRUM', kit: 'disco' },
+        { id: 'kraut',      name: 'MOTORIK PERCUSSION',   kit: 'kraut' }
+      ]
+    };
+
+    // Default Track Configurations (4 Tracks)
+    function createInitialTracks() {
+      return [
+        {
+          id: 0,
+          name: 'TRACK 1 // SYNTH LEAD ARP',
+          shortName: 'SYNTH ARP',
+          type: 'synth',
+          patch: 'arp_saw',
+          volume: 0.78,
+          pan: -0.15,
+          mute: false,
+          solo: false,
+          arpMode: 'up',
+          octave: 1,
+          arpRange: 2,
+          gate: 0.45,
+          cutoff: 3200,
+          reso: 5.5,
+          attack: 0.012,
+          decay: 0.32,
+          drive: 18,
+          chorus: 30,
+          delay: 38,
+          delayFb: 45,
+          reverb: 28,
+          arpCounter: 0,
+          // 8 bars x 16 steps: { active: bool, degree: 0..13 }
+          steps: Array.from({ length: 8 }, () =>
+            Array.from({ length: 16 }, (_, s) => ({
+              active: [0, 2, 4, 6, 8, 10, 12, 14].includes(s),
+              degree: [0, 2, 4, 7, 4, 2, 5, 4][s % 8]
+            }))
+          )
+        },
+        {
+          id: 1,
+          name: 'TRACK 2 // ANALOG BASSLINE',
+          shortName: 'BASS SYNTH',
+          type: 'bass',
+          patch: 'moroder_bass',
+          volume: 0.85,
+          pan: 0,
+          mute: false,
+          solo: false,
+          arpMode: 'octave',
+          octave: -1,
+          arpRange: 1,
+          gate: 0.55,
+          cutoff: 1350,
+          reso: 6.2,
+          attack: 0.008,
+          decay: 0.28,
+          drive: 28,
+          chorus: 10,
+          delay: 12,
+          delayFb: 25,
+          reverb: 10,
+          arpCounter: 0,
+          steps: Array.from({ length: 8 }, () =>
+            Array.from({ length: 16 }, (_, s) => ({
+              active: s % 2 === 0 || s === 15,
+              degree: s < 8 ? 0 : (s < 12 ? 3 : 4)
+            }))
+          )
+        },
+        {
+          id: 2,
+          name: 'TRACK 3 // STRING ENSEMBLE',
+          shortName: 'STRINGS',
+          type: 'strings',
+          patch: 'solina',
+          volume: 0.68,
+          pan: 0.2,
+          mute: false,
+          solo: false,
+          arpMode: 'step',
+          octave: 0,
+          arpRange: 1,
+          gate: 0.9,
+          cutoff: 2400,
+          reso: 2.0,
+          attack: 0.24,
+          decay: 0.95,
+          drive: 10,
+          chorus: 72,
+          delay: 25,
+          delayFb: 35,
+          reverb: 55,
+          arpCounter: 0,
+          steps: Array.from({ length: 8 }, () =>
+            Array.from({ length: 16 }, (_, s) => ({
+              active: s === 0 || s === 8,
+              degree: s === 0 ? 4 : 2
+            }))
+          )
+        },
+        {
+          id: 3,
+          name: 'TRACK 4 // RHYTHM COMPUTER',
+          shortName: 'DRUMS',
+          type: 'drums',
+          patch: 'cr78',
+          volume: 0.88,
+          pan: 0,
+          mute: false,
+          solo: false,
+          arpMode: 'step',
+          octave: 0,
+          arpRange: 1,
+          gate: 0.5,
+          cutoff: 6500,
+          reso: 1.5,
+          attack: 0.005,
+          decay: 0.35,
+          drive: 22,
+          chorus: 0,
+          delay: 8,
+          delayFb: 20,
+          reverb: 22,
+          arpCounter: 0,
+          // For drum track, degree maps to DRUM_VOICES index (0=kick, 1=snare, 2=ch, 3=oh, 4=clap, 5=tom)
+          // Plus we allow multi-layer hit or primary drum per step; let's support primary + auto-hat groove!
+          steps: Array.from({ length: 8 }, () =>
+            Array.from({ length: 16 }, (_, s) => {
+              if (s % 4 === 0) return { active: true, degree: 0 }; // Kick on 1,5,9,13
+              if (s === 4 || s === 12) return { active: true, degree: 1 }; // Snare
+              if (s % 2 === 1) return { active: true, degree: 2 }; // Offbeat Hi-Hat
+              return { active: false, degree: 3 };
+            })
+          )
+        }
+      ];
+    }
+
+    // Application State
+    const state = {
+      isPlaying: false,
+      bpm: 124,
+      swing: 0,
+      masterVol: 0.82,
+      songBars: 2,
+      currentBarView: 0,
+      followPlayback: true,
+      selectedTrack: 0,
+      rootNote: 0, // C
+      scaleName: 'minor',
+      currentStep: 0, // 0 .. (songBars * 16 - 1)
+      tracks: createInitialTracks()
+    };
+
+    // =========================================================================
+    // WEB AUDIO API ENGINE (Synthesizers, Drum Machine, Delay, Reverb, Chorus)
+    // =========================================================================
+    let audioCtx = null;
+    let masterGain = null;
+    let analyserNode = null;
+    let noiseBuffer = null;
+    let trackAudioBuses = [];
+
+    function initAudioEngine() {
+      if (audioCtx) return;
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContextClass();
+
+      // Master Gain & Limiter
+      const compressor = audioCtx.createDynamicsCompressor();
+      compressor.threshold.value = -10;
+      compressor.knee.value = 12;
+      compressor.ratio.value = 4;
+      compressor.attack.value = 0.005;
+      compressor.release.value = 0.15;
+
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = state.masterVol;
+
+      analyserNode = audioCtx.createAnalyser();
+      analyserNode.fftSize = 256;
+
+      compressor.connect(masterGain);
+      masterGain.connect(analyserNode);
+      analyserNode.connect(audioCtx.destination);
+
+      // Generate White Noise Buffer for Snares, Hi-Hats, Claps
+      const bufferSize = audioCtx.sampleRate * 1.5;
+      noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+
+      // Generate Impulse Response for Vintage Spring/Plate Reverb
+      const reverbBuffer = createReverbImpulse(audioCtx, 1.9, 2.4);
+
+      // Create Dedicated Per-Track Audio Channel Strips with Independent FX
+      trackAudioBuses = state.tracks.map((track) => {
+        const input = audioCtx.createGain();
+
+        // 1. Tape Saturation / Overdrive (WaveShaper)
+        const shaper = audioCtx.createWaveShaper();
+        shaper.curve = makeDistortionCurve(track.drive);
+        shaper.oversample = '2x';
+
+        // 2. Per-Track Analog Filter (VCF)
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = track.cutoff;
+        filter.Q.value = track.reso;
+
+        // 3. Stereo Panner
+        const panner = audioCtx.createStereoPanner();
+        panner.pan.value = track.pan;
+
+        // 4. Channel Fader Gain
+        const channelGain = audioCtx.createGain();
+        channelGain.gain.value = track.volume;
+
+        // 5. Analog Chorus / Ensemble Effect (Modulated Short Delay)
+        const chorusDelay = audioCtx.createDelay(0.1);
+        chorusDelay.delayTime.value = 0.018;
+        const chorusLfo = audioCtx.createOscillator();
+        chorusLfo.type = 'sine';
+        chorusLfo.frequency.value = 1.6;
+        const chorusDepth = audioCtx.createGain();
+        chorusDepth.gain.value = 0.004;
+        const chorusWet = audioCtx.createGain();
+        chorusWet.gain.value = (track.chorus / 100) * 0.65;
+        chorusLfo.connect(chorusDepth);
+        chorusDepth.connect(chorusDelay.delayTime);
+        chorusLfo.start();
+
+        // 6. Tape Echo / Delay Effect (Tempo-synced dotted/eighth feel)
+        const echoDelay = audioCtx.createDelay(2.0);
+        echoDelay.delayTime.value = (60 / state.bpm) * 0.75;
+        const echoFeedback = audioCtx.createGain();
+        echoFeedback.gain.value = (track.delayFb / 100) * 0.85;
+        const echoFilter = audioCtx.createBiquadFilter();
+        echoFilter.type = 'lowpass';
+        echoFilter.frequency.value = 2600; // Warm tape roll-off
+        const echoWet = audioCtx.createGain();
+        echoWet.gain.value = (track.delay / 100) * 0.65;
+
+        echoDelay.connect(echoFilter);
+        echoFilter.connect(echoFeedback);
+        echoFeedback.connect(echoDelay);
+        echoFilter.connect(echoWet);
+
+        // 7. Spring / Plate Reverb Send
+        const convolver = audioCtx.createConvolver();
+        convolver.buffer = reverbBuffer;
+        const reverbWet = audioCtx.createGain();
+        reverbWet.gain.value = (track.reverb / 100) * 0.7;
+        convolver.connect(reverbWet);
+
+        // Routing Graph:
+        // input -> shaper -> filter -> panner -> channelGain -> compressor
+        //                                     -> chorusDelay -> chorusWet -> compressor
+        //                                     -> echoDelay -> ... -> echoWet -> compressor
+        //                                     -> convolver -> reverbWet -> compressor
+        input.connect(shaper);
+        shaper.connect(filter);
+        filter.connect(panner);
+        panner.connect(channelGain);
+        channelGain.connect(compressor);
+
+        panner.connect(chorusDelay);
+        chorusDelay.connect(chorusWet);
+        chorusWet.connect(compressor);
+
+        panner.connect(echoDelay);
+        echoWet.connect(compressor);
+
+        panner.connect(convolver);
+        reverbWet.connect(compressor);
+
+        return {
+          input,
+          shaper,
+          filter,
+          panner,
+          channelGain,
+          chorusWet,
+          echoDelay,
+          echoFeedback,
+          echoWet,
+          reverbWet
+        };
+      });
+    }
+
+    function makeDistortionCurve(amount) {
+      const k = amount * 1.4;
+      const nSamples = 44100;
+      const curve = new Float32Array(nSamples);
+      const deg = Math.PI / 180;
+      for (let i = 0; i < nSamples; ++i) {
+        const x = (i * 2) / nSamples - 1;
+        curve[i] = k === 0 ? x : ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
+      }
+      return curve;
+    }
+
+    function createReverbImpulse(ctx, duration, decay) {
+      const length = ctx.sampleRate * duration;
+      const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = impulse.getChannelData(ch);
+        for (let i = 0; i < length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, decay);
+        }
+      }
+      return impulse;
+    }
+
+    function syncTrackAudioParams(trackIndex) {
+      if (!audioCtx || !trackAudioBuses[trackIndex]) return;
+      const t = state.tracks[trackIndex];
+      const bus = trackAudioBuses[trackIndex];
+      const now = audioCtx.currentTime;
+
+      const anySolo = state.tracks.some(tr => tr.solo);
+      const isAudible = anySolo ? t.solo : !t.mute;
+
+      bus.channelGain.gain.setTargetAtTime(isAudible ? t.volume : 0, now, 0.015);
+      bus.panner.pan.setTargetAtTime(t.pan, now, 0.015);
+      bus.filter.frequency.setTargetAtTime(t.cutoff, now, 0.02);
+      bus.filter.Q.setTargetAtTime(t.reso, now, 0.02);
+      bus.shaper.curve = makeDistortionCurve(t.drive);
+      bus.chorusWet.gain.setTargetAtTime(isAudible ? (t.chorus / 100) * 0.65 : 0, now, 0.02);
+      bus.echoDelay.delayTime.setTargetAtTime((60 / state.bpm) * 0.75, now, 0.02);
+      bus.echoFeedback.gain.setTargetAtTime((t.delayFb / 100) * 0.84, now, 0.02);
+      bus.echoWet.gain.setTargetAtTime(isAudible ? (t.delay / 100) * 0.65 : 0, now, 0.02);
+      bus.reverbWet.gain.setTargetAtTime(isAudible ? (t.reverb / 100) * 0.7 : 0, now, 0.02);
+    }
+
+    // Convert Scale Degree + Octave to MIDI Note Frequency
+    function getFrequencyForDegree(degree, octaveOffset) {
+      const scale = SCALES[state.scaleName] || SCALES.minor;
+      const len = scale.length;
+      const octShift = Math.floor(degree / len);
+      const idx = ((degree % len) + len) % len;
+      const semitone = scale[idx];
+      const midi = 48 + state.rootNote + (octaveOffset + octShift) * 12 + semitone;
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function getNoteLabelForDegree(degree, octaveOffset) {
+      const scale = SCALES[state.scaleName] || SCALES.minor;
+      const len = scale.length;
+      const octShift = Math.floor(degree / len);
+      const idx = ((degree % len) + len) % len;
+      const semitone = scale[idx];
+      const midi = 48 + state.rootNote + (octaveOffset + octShift) * 12 + semitone;
+      const noteName = NOTE_NAMES[midi % 12];
+      const octNum = Math.floor(midi / 12) - 1;
+      return `${noteName}${octNum}`;
+    }
+
+    // Trigger Melodic Note (Synth, Bass, or String Ensemble)
+    function triggerMelodicVoice(track, stepObj, time, stepDuration) {
+      if (!audioCtx) return;
+      const bus = trackAudioBuses[track.id];
+      const bank = PATCH_BANKS[track.type] || PATCH_BANKS.synth;
+      const patch = bank.find(p => p.id === track.patch) || bank[0];
+
+      // Determine Arpeggiator Pitch Offset
+      let arpOctaveAdd = 0;
+      let arpDegreeAdd = 0;
+      const range = parseInt(track.arpRange, 10) || 1;
+      const count = track.arpCounter++;
+
+      if (track.arpMode === 'up') {
+        arpOctaveAdd = count % range;
+        arpDegreeAdd = (count % 3) * 2;
+      } else if (track.arpMode === 'down') {
+        arpOctaveAdd = (range - 1) - (count % range);
+        arpDegreeAdd = (2 - (count % 3)) * 2;
+      } else if (track.arpMode === 'updown') {
+        const cycle = [0, 2, 4, 2];
+        arpDegreeAdd = cycle[count % cycle.length];
+        arpOctaveAdd = Math.floor(count / cycle.length) % range;
+      } else if (track.arpMode === 'random') {
+        arpOctaveAdd = Math.floor(Math.random() * range);
+        arpDegreeAdd = [0, 2, 4, 5, 7][Math.floor(Math.random() * 5)];
+      } else if (track.arpMode === 'octave') {
+        arpOctaveAdd = count % 2;
+      }
+
+      const freq = getFrequencyForDegree(stepObj.degree + arpDegreeAdd, parseInt(track.octave, 10) + arpOctaveAdd);
+      const noteLen = Math.max(0.05, stepDuration * parseFloat(track.gate));
+      const atk = parseFloat(track.attack);
+      const dec = parseFloat(track.decay);
+      const totalDur = Math.min(2.6, atk + noteLen + dec);
+
+      const envGain = audioCtx.createGain();
+      envGain.gain.setValueAtTime(0.0001, time);
+      envGain.gain.linearRampToValueAtTime(0.45, time + atk);
+      envGain.gain.exponentialRampToValueAtTime(0.0008, time + totalDur);
+
+      // Voice Filter Envelope Punch
+      const voiceFilter = audioCtx.createBiquadFilter();
+      voiceFilter.type = 'lowpass';
+      const baseCut = track.cutoff;
+      voiceFilter.frequency.setValueAtTime(Math.min(12000, baseCut * 1.8), time);
+      voiceFilter.frequency.exponentialRampToValueAtTime(Math.max(120, baseCut * 0.7), time + totalDur);
+      voiceFilter.Q.value = Math.min(14, track.reso * 0.7);
+
+      // Primary Oscillator
+      const osc1 = audioCtx.createOscillator();
+      osc1.type = patch.wave;
+      osc1.frequency.setValueAtTime(freq, time);
+      osc1.detune.setValueAtTime(-patch.detune, time);
+
+      // Detuned Ensemble / Dual Oscillator
+      const osc2 = audioCtx.createOscillator();
+      osc2.type = patch.wave;
+      osc2.frequency.setValueAtTime(freq, time);
+      osc2.detune.setValueAtTime(patch.detune, time);
+
+      const osc2Gain = audioCtx.createGain();
+      osc2Gain.gain.value = track.type === 'strings' ? 0.85 : 0.65;
+
+      osc1.connect(voiceFilter);
+      osc2.connect(osc2Gain);
+      osc2Gain.connect(voiceFilter);
+
+      // Sub Oscillator (-1 Octave)
+      if (patch.sub > 0) {
+        const subOsc = audioCtx.createOscillator();
+        subOsc.type = 'square';
+        subOsc.frequency.setValueAtTime(freq * 0.5, time);
+        const subGain = audioCtx.createGain();
+        subGain.gain.value = patch.sub * 0.6;
+        subOsc.connect(subGain);
+        subGain.connect(voiceFilter);
+        subOsc.start(time);
+        subOsc.stop(time + totalDur + 0.02);
+      }
+
+      // If Strings, add a 3rd Octave/Fifth Lush Ensemble layer
+      if (track.type === 'strings') {
+        const osc3 = audioCtx.createOscillator();
+        osc3.type = 'sawtooth';
+        osc3.frequency.setValueAtTime(freq * 2, time);
+        osc3.detune.setValueAtTime(11, time);
+        const osc3Gain = audioCtx.createGain();
+        osc3Gain.gain.value = 0.28;
+        osc3.connect(osc3Gain);
+        osc3Gain.connect(voiceFilter);
+        osc3.start(time);
+        osc3.stop(time + totalDur + 0.02);
+      }
+
+      voiceFilter.connect(envGain);
+      envGain.connect(bus.input);
+
+      osc1.start(time);
+      osc2.start(time);
+      osc1.stop(time + totalDur + 0.02);
+      osc2.stop(time + totalDur + 0.02);
+    }
+
+    // Trigger Synthesized 1970s Analog Drum Hit
+    function triggerDrumVoice(track, drumIdx, time) {
+      if (!audioCtx) return;
+      const bus = trackAudioBuses[track.id];
+      const drumType = (DRUM_VOICES[drumIdx % DRUM_VOICES.length] || DRUM_VOICES[0]).id;
+      const kit = track.patch || 'cr78';
+      const decayScale = Math.max(0.4, track.decay * 2.2);
+
+      if (drumType === 'kick') {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        const startFreq = kit === '808' ? 145 : (kit === 'disco' ? 175 : 130);
+        const endFreq = kit === '808' ? 38 : 48;
+        const dur = kit === '808' ? 0.45 * decayScale : 0.26 * decayScale;
+
+        osc.frequency.setValueAtTime(startFreq, time);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, time + 0.07);
+        osc.frequency.exponentialRampToValueAtTime(30, time + dur);
+
+        gain.gain.setValueAtTime(0.95, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+
+        osc.connect(gain);
+        gain.connect(bus.input);
+        osc.start(time);
+        osc.stop(time + dur + 0.02);
+      } else if (drumType === 'snare') {
+        // Noise burst
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        const noiseFilter = audioCtx.createBiquadFilter();
+        noiseFilter.type = 'highpass';
+        noiseFilter.frequency.value = 950;
+        const noiseGain = audioCtx.createGain();
+        const dur = 0.22 * decayScale;
+        noiseGain.gain.setValueAtTime(0.65, time);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+
+        noise.connect(noiseFilter);
+        noiseFilter.connect(noiseGain);
+        noiseGain.connect(bus.input);
+        noise.start(time);
+        noise.stop(time + dur + 0.02);
+
+        // Tonal body
+        const osc = audioCtx.createOscillator();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(195, time);
+        osc.frequency.exponentialRampToValueAtTime(95, time + 0.1);
+        const oscGain = audioCtx.createGain();
+        oscGain.gain.setValueAtTime(0.55, time);
+        oscGain.gain.exponentialRampToValueAtTime(0.001, time + 0.14);
+        osc.connect(oscGain);
+        oscGain.connect(bus.input);
+        osc.start(time);
+        osc.stop(time + 0.15);
+      } else if (drumType === 'ch' || drumType === 'oh') {
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+        const hp = audioCtx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 6500;
+        const gain = audioCtx.createGain();
+        const dur = drumType === 'ch' ? 0.065 : 0.32 * decayScale;
+        gain.gain.setValueAtTime(0.42, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+
+        noise.connect(hp);
+        hp.connect(gain);
+        gain.connect(bus.input);
+        noise.start(time);
+        noise.stop(time + dur + 0.02);
+      } else if (drumType === 'clap') {
+        // Multi-burst 70s clap
+        [0, 0.012, 0.024].forEach((offset, i) => {
+          const noise = audioCtx.createBufferSource();
+          noise.buffer = noiseBuffer;
+          const bp = audioCtx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1400;
+          bp.Q.value = 1.8;
+          const gain = audioCtx.createGain();
+          const dur = i === 2 ? 0.24 * decayScale : 0.03;
+          gain.gain.setValueAtTime(0.55, time + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, time + offset + dur);
+          noise.connect(bp);
+          bp.connect(gain);
+          gain.connect(bus.input);
+          noise.start(time + offset);
+          noise.stop(time + offset + dur + 0.02);
+        });
+      } else if (drumType === 'tom') {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, time);
+        osc.frequency.exponentialRampToValueAtTime(75, time + 0.24 * decayScale);
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.75, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.26 * decayScale);
+        osc.connect(gain);
+        gain.connect(bus.input);
+        osc.start(time);
+        osc.stop(time + 0.28 * decayScale);
+      }
+    }
+
+    // =========================================================================
+    // LOOKAHEAD STEP SEQUENCER SCHEDULER (Sample-Accurate Timing)
+    // =========================================================================
+    let nextNoteTime = 0.0;
+    let schedulerTimer = null;
+    const lookaheadMs = 25.0;
+    const scheduleAheadTime = 0.1;
+
+    function getStepDurationSec() {
+      return 60.0 / state.bpm / 4.0; // 16th note duration
+    }
+
+    function scheduleStep(globalStep, time) {
+      const totalSteps = state.songBars * 16;
+      const wrappedStep = globalStep % totalSteps;
+      const barIdx = Math.floor(wrappedStep / 16);
+      const stepInBar = wrappedStep % 16;
+
+      // Apply Swing to odd 16th steps
+      const stepDur = getStepDurationSec();
+      const swingOffset = (stepInBar % 2 === 1) ? (state.swing / 100) * (stepDur * 0.5) : 0;
+      const scheduledTime = time + swingOffset;
+
+      // Trigger active steps across all 4 tracks
+      state.tracks.forEach((track, tIdx) => {
+        const stepData = track.steps[barIdx][stepInBar];
+        if (stepData && stepData.active) {
+          if (track.type === 'drums') {
+            triggerDrumVoice(track, stepData.degree, scheduledTime);
+          } else {
+            triggerMelodicVoice(track, stepData, scheduledTime, stepDur);
+          }
+          // Flash track LED in UI
+          flashTrackLed(tIdx);
+        }
+      });
+
+      // Schedule UI Highlight synchronized with audio time
+      const delayMs = Math.max(0, (scheduledTime - audioCtx.currentTime) * 1000);
+      setTimeout(() => {
+        if (!state.isPlaying) return;
+        updatePlaybackUI(barIdx, stepInBar);
+      }, delayMs);
+    }
+
+    function schedulerLoop() {
+      while (nextNoteTime < audioCtx.currentTime + scheduleAheadTime) {
+        scheduleStep(state.currentStep, nextNoteTime);
+        nextNoteTime += getStepDurationSec();
+        state.currentStep = (state.currentStep + 1) % (state.songBars * 16);
+      }
+    }
+
+    function togglePlay() {
+      initAudioEngine();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      state.isPlaying = !state.isPlaying;
+      const playLed = document.getElementById('play-led');
+      const crtStatus = document.getElementById('crt-status');
+
+      if (state.isPlaying) {
+        state.currentStep = 0;
+        state.tracks.forEach(t => (t.arpCounter = 0));
+        nextNoteTime = audioCtx.currentTime + 0.04;
+        schedulerTimer = setInterval(schedulerLoop, lookaheadMs);
+        playLed.classList.add('active-green');
+        crtStatus.textContent = 'RUN // SYNC';
+      } else {
+        clearInterval(schedulerTimer);
+        playLed.classList.remove('active-green');
+        crtStatus.textContent = 'STOP // RDY';
+        clearStepPlayHighlights();
+      }
+    }
+
+    // =========================================================================
+    // PRESET SONGS (Classic 1970s Electronic & Disco Grooves)
+    // =========================================================================
+    const SONG_PRESETS = {
+      moroder: {
+        bpm: 126,
+        swing: 6,
+        songBars: 2,
+        rootNote: 0, // C
+        scaleName: 'minor',
+        tracks: [
+          {
+            type: 'synth', patch: 'arp_saw', arpMode: 'up', octave: 1, arpRange: 2, gate: 0.42,
+            cutoff: 3600, reso: 6.5, attack: 0.01, decay: 0.28, drive: 20, chorus: 35, delay: 45, delayFb: 48, reverb: 30,
+            bar0: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1], deg0: [0,0,7,7, 5,5,7,7, 3,3,7,7, 5,5,7,7],
+            bar1: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1], deg1: [2,2,7,7, 4,4,7,7, 5,5,9,9, 7,7,10,10]
+          },
+          {
+            type: 'bass', patch: 'moroder_bass', arpMode: 'octave', octave: -1, arpRange: 1, gate: 0.55,
+            cutoff: 1450, reso: 7.0, attack: 0.008, decay: 0.25, drive: 30, chorus: 10, delay: 15, delayFb: 25, reverb: 10,
+            bar0: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1], deg0: [0,0,0,0, 0,0,0,0, 2,2,2,2, 2,2,2,2],
+            bar1: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1], deg1: [3,3,3,3, 3,3,3,3, 4,4,4,4, 4,4,4,4]
+          },
+          {
+            type: 'strings', patch: 'solina', arpMode: 'step', octave: 0, arpRange: 1, gate: 0.9,
+            cutoff: 2600, reso: 2.0, attack: 0.22, decay: 1.1, drive: 10, chorus: 80, delay: 30, delayFb: 35, reverb: 60,
+            bar0: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], deg0: [4,0,0,0, 0,0,0,0, 6,0,0,0, 0,0,0,0],
+            bar1: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], deg1: [5,0,0,0, 0,0,0,0, 7,0,0,0, 0,0,0,0]
+          },
+          {
+            type: 'drums', patch: 'disco77', arpMode: 'step', octave: 0, arpRange: 1, gate: 0.5,
+            cutoff: 7200, reso: 1.5, attack: 0.005, decay: 0.35, drive: 22, chorus: 0, delay: 10, delayFb: 20, reverb: 24,
+            bar0: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1], deg0: [0,0,3,0, 1,0,3,0, 0,0,3,0, 1,0,3,2],
+            bar1: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,1,1,1], deg1: [0,0,3,0, 1,0,3,0, 0,0,3,0, 1,5,4,3]
+          }
+        ]
+      },
+      oxygene: {
+        bpm: 112,
+        swing: 0,
+        songBars: 2,
+        rootNote: 0, // C
+        scaleName: 'minor',
+        tracks: [
+          {
+            type: 'synth', patch: 'space_tri', arpMode: 'updown', octave: 1, arpRange: 2, gate: 0.5,
+            cutoff: 2800, reso: 8.5, attack: 0.02, decay: 0.45, drive: 12, chorus: 55, delay: 62, delayFb: 60, reverb: 50,
+            bar0: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0], deg0: [0,0,2,0, 4,0,6,0, 7,0,6,0, 4,0,2,0],
+            bar1: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0], deg1: [0,0,3,0, 5,0,7,0, 9,0,7,0, 5,0,3,0]
+          },
+          {
+            type: 'bass', patch: 'moog_sub', arpMode: 'step', octave: -1, arpRange: 1, gate: 0.7,
+            cutoff: 950, reso: 4.5, attack: 0.02, decay: 0.5, drive: 20, chorus: 20, delay: 20, delayFb: 30, reverb: 20,
+            bar0: [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0], deg0: [0,0,0,0, 0,0,4,0, 0,0,0,0, 0,0,3,0],
+            bar1: [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0], deg1: [5,0,0,5, 0,0,4,0, 3,0,0,3, 0,0,2,0]
+          },
+          {
+            type: 'strings', patch: 'polymoog', arpMode: 'step', octave: 0, arpRange: 1, gate: 0.9,
+            cutoff: 2100, reso: 2.5, attack: 0.35, decay: 1.4, drive: 15, chorus: 85, delay: 40, delayFb: 45, reverb: 72,
+            bar0: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0], deg0: [7,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+            bar1: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0], deg1: [6,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0]
+          },
+          {
+            type: 'drums', patch: 'cr78', arpMode: 'step', octave: 0, arpRange: 1, gate: 0.5,
+            cutoff: 5500, reso: 1.5, attack: 0.005, decay: 0.3, drive: 15, chorus: 0, delay: 30, delayFb: 40, reverb: 35,
+            bar0: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0], deg0: [0,0,2,0, 4,0,2,0, 0,0,2,0, 4,0,2,0],
+            bar1: [1,0,1,0, 1,0,1,0, 1,0,1,1, 1,0,1,0], deg1: [0,0,2,0, 4,0,2,0, 0,0,2,5, 4,0,3,0]
+          }
+        ]
+      },
+      autobahn: {
+        bpm: 136,
+        swing: 0,
+        songBars: 2,
+        rootNote: 2, // D
+        scaleName: 'major',
+        tracks: [
+          {
+            type: 'synth', patch: 'moog_lead', arpMode: 'step', octave: 1, arpRange: 1, gate: 0.45,
+            cutoff: 4100, reso: 5.0, attack: 0.008, decay: 0.24, drive: 22, chorus: 25, delay: 32, delayFb: 40, reverb: 22,
+            bar0: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0], deg0: [0,0,2,0, 4,0,2,0, 5,0,4,0, 2,0,1,0],
+            bar1: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,1,1,0], deg1: [0,0,2,0, 4,0,7,0, 5,0,4,0, 2,4,2,0]
+          },
+          {
+            type: 'bass', patch: 'acid_303', arpMode: 'step', octave: -1, arpRange: 1, gate: 0.5,
+            cutoff: 1600, reso: 7.5, attack: 0.006, decay: 0.22, drive: 35, chorus: 0, delay: 10, delayFb: 20, reverb: 10,
+            bar0: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1], deg0: [0,7,0,7, 0,7,0,7, 3,10,3,10, 4,11,4,11],
+            bar1: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1], deg1: [0,7,0,7, 0,7,0,7, 4,11,4,11, 0,7,0,7]
+          },
+          {
+            type: 'strings', patch: 'mellotron', arpMode: 'step', octave: 0, arpRange: 1, gate: 0.9,
+            cutoff: 2500, reso: 1.5, attack: 0.25, decay: 1.0, drive: 8, chorus: 68, delay: 22, delayFb: 30, reverb: 48,
+            bar0: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], deg0: [2,0,0,0, 0,0,0,0, 4,0,0,0, 0,0,0,0],
+            bar1: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], deg1: [5,0,0,0, 0,0,0,0, 4,0,0,0, 0,0,0,0]
+          },
+          {
+            type: 'drums', patch: 'kraut', arpMode: 'step', octave: 0, arpRange: 1, gate: 0.5,
+            cutoff: 6800, reso: 1.5, attack: 0.005, decay: 0.35, drive: 26, chorus: 0, delay: 12, delayFb: 20, reverb: 20,
+            bar0: [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0], deg0: [0,0,2,0, 1,0,2,0, 0,0,2,0, 1,0,2,0],
+            bar1: [1,0,1,0, 1,0,1,0, 1,0,1,1, 1,0,1,1], deg1: [0,0,2,0, 1,0,2,0, 0,0,2,5, 1,0,2,5]
+          }
+        ]
+      },
+      stranger: {
+        bpm: 86,
+        swing: 0,
+        songBars: 2,
+        rootNote: 0, // C
+        scaleName: 'major',
+        tracks: [
+          {
+            type: 'synth', patch: 'arp_saw', arpMode: 'step', octave: 0, arpRange: 1, gate: 0.55,
+            cutoff: 2200, reso: 6.8, attack: 0.01, decay: 0.42, drive: 24, chorus: 45, delay: 48, delayFb: 52, reverb: 45,
+            bar0: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1], deg0: [0,2,4,6, 7,6,4,2, 0,2,4,6, 7,6,4,2],
+            bar1: [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1], deg1: [0,2,4,6, 7,6,4,2, 0,2,4,6, 7,6,4,2]
+          },
+          {
+            type: 'bass', patch: 'moog_sub', arpMode: 'step', octave: -2, arpRange: 1, gate: 0.85,
+            cutoff: 780, reso: 4.0, attack: 0.03, decay: 0.9, drive: 32, chorus: 15, delay: 10, delayFb: 20, reverb: 25,
+            bar0: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], deg0: [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+            bar1: [1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0], deg1: [5,0,0,0, 0,0,0,0, 4,0,0,0, 0,0,0,0]
+          },
+          {
+            type: 'strings', patch: 'shimmer', arpMode: 'step', octave: 1, arpRange: 1, gate: 0.9,
+            cutoff: 2900, reso: 2.0, attack: 0.4, decay: 1.5, drive: 12, chorus: 85, delay: 45, delayFb: 50, reverb: 75,
+            bar0: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0], deg0: [4,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+            bar1: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0], deg1: [6,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0]
+          },
+          {
+            type: 'drums', patch: 'tr808', arpMode: 'step', octave: 0, arpRange: 1, gate: 0.5,
+            cutoff: 4500, reso: 1.5, attack: 0.005, decay: 0.45, drive: 25, chorus: 0, delay: 15, delayFb: 25, reverb: 40,
+            bar0: [1,0,0,1, 0,0,1,0, 0,0,0,0, 0,0,0,0], deg0: [0,0,0,0, 0,0,5,0, 0,0,0,0, 0,0,0,0],
+            bar1: [1,0,0,1, 0,0,1,0, 0,0,1,0, 0,0,0,0], deg1: [0,0,0,0, 0,0,5,0, 0,0,1,0, 0,0,0,0]
+          }
+        ]
+      },
+      funk76: {
+        bpm: 108,
+        swing: 28,
+        songBars: 2,
+        rootNote: 9, // A
+        scaleName: 'dorian',
+        tracks: [
+          {
+            type: 'synth', patch: 'warm_brass', arpMode: 'step', octave: 0, arpRange: 1, gate: 0.35,
+            cutoff: 3800, reso: 4.5, attack: 0.01, decay: 0.25, drive: 25, chorus: 30, delay: 25, delayFb: 30, reverb: 28,
+            bar0: [1,0,0,1, 0,0,1,0, 0,1,0,0, 1,0,1,0], deg0: [4,0,0,5, 0,0,6,0, 0,4,0,0, 2,0,4,0],
+            bar1: [1,0,0,1, 0,0,1,0, 0,1,1,0, 1,0,0,1], deg1: [4,0,0,5, 0,0,7,0, 0,6,5,0, 4,0,0,2]
+          },
+          {
+            type: 'bass', patch: 'funk_clav', arpMode: 'step', octave: -1, arpRange: 1, gate: 0.45,
+            cutoff: 1900, reso: 6.5, attack: 0.005, decay: 0.28, drive: 32, chorus: 12, delay: 8, delayFb: 15, reverb: 12,
+            bar0: [1,0,1,0, 0,1,1,0, 1,0,0,1, 0,1,1,0], deg0: [0,0,0,0, 0,2,3,0, 4,0,0,3, 0,2,0,0],
+            bar1: [1,0,1,0, 0,1,1,0, 1,0,1,0, 1,1,0,0], deg1: [0,0,0,0, 0,2,3,0, 4,0,5,0, 6,7,0,0]
+          },
+          {
+            type: 'strings', patch: 'solina', arpMode: 'step', octave: 1, arpRange: 1, gate: 0.85,
+            cutoff: 3100, reso: 2.0, attack: 0.18, decay: 0.85, drive: 10, chorus: 78, delay: 28, delayFb: 32, reverb: 52,
+            bar0: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], deg0: [0,0,0,0, 6,0,0,0, 0,0,0,0, 5,0,0,0],
+            bar1: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0], deg1: [0,0,0,0, 7,0,0,0, 0,0,0,0, 6,0,0,0]
+          },
+          {
+            type: 'drums', patch: 'disco77', arpMode: 'step', octave: 0, arpRange: 1, gate: 0.5,
+            cutoff: 6600, reso: 1.5, attack: 0.005, decay: 0.35, drive: 24, chorus: 0, delay: 10, delayFb: 20, reverb: 26,
+            bar0: [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0], deg0: [0,0,2,0, 1,0,2,0, 0,0,2,0, 1,0,3,0],
+            bar1: [1,0,1,0, 1,0,1,1, 1,1,1,0, 1,0,4,3], deg1: [0,0,2,0, 1,0,2,0, 0,0,2,0, 1,0,4,3]
+          }
+        ]
+      }
+    };
+
+    function loadPreset(presetKey) {
+      const p = SONG_PRESETS[presetKey];
+      if (!p) return;
+
+      state.bpm = p.bpm;
+      state.swing = p.swing;
+      state.songBars = p.songBars;
+      state.rootNote = p.rootNote;
+      state.scaleName = p.scaleName;
+      state.currentBarView = 0;
+
+      p.tracks.forEach((pt, idx) => {
+        const tr = state.tracks[idx];
+        tr.type = pt.type;
+        tr.patch = pt.patch;
+        tr.arpMode = pt.arpMode;
+        tr.octave = pt.octave;
+        tr.arpRange = pt.arpRange;
+        tr.gate = pt.gate;
+        tr.cutoff = pt.cutoff;
+        tr.reso = pt.reso;
+        tr.attack = pt.attack;
+        tr.decay = pt.decay;
+        tr.drive = pt.drive;
+        tr.chorus = pt.chorus;
+        tr.delay = pt.delay;
+        tr.delayFb = pt.delayFb;
+        tr.reverb = pt.reverb;
+        tr.mute = false;
+        tr.solo = false;
+
+        for (let b = 0; b < 8; b++) {
+          const srcAct = b % 2 === 0 ? pt.bar0 : pt.bar1;
+          const srcDeg = b % 2 === 0 ? pt.deg0 : pt.deg1;
+          for (let s = 0; s < 16; s++) {
+            tr.steps[b][s] = { active: !!srcAct[s], degree: srcDeg[s] };
+          }
+        }
+        syncTrackAudioParams(idx);
+      });
+
+      refreshAllUI();
+      showToast(`LOADED PRESET: ${presetKey.toUpperCase()}`);
+    }
+
+    // =========================================================================
+    // INTERACTIVE ROTARY KNOB CONTROLLER
+    // =========================================================================
+    const knobRegistry = {};
+
+    function mountKnob(containerId, onChange) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const min = parseFloat(el.dataset.min);
+      const max = parseFloat(el.dataset.max);
+      let val = parseFloat(el.dataset.val);
+      const label = el.dataset.label || '';
+      const isSmall = el.closest('#knob-swing') || el.closest('#knob-master');
+
+      el.innerHTML = `
+        <div class="knob-dial ${isSmall ? 'knob-sm' : ''}">
+          <div class="knob-pointer"></div>
+        </div>
+        <span class="text-[9px] font-tech font-bold tracking-wider text-[#b5ada0] uppercase">${label}</span>
+        <span class="knob-val-text text-[9px] font-mono-led text-[#ffaa00]"></span>
+      `;
+
+      const dial = el.querySelector('.knob-dial');
+      const pointer = el.querySelector('.knob-pointer');
+      const valText = el.querySelector('.knob-val-text');
+
+      function updateVisual(newVal) {
+        val = Math.min(max, Math.max(min, newVal));
+        const ratio = (val - min) / (max - min);
+        const angle = -135 + ratio * 270;
+        pointer.style.transform = `rotate(${angle}deg)`;
+        if (max >= 1000) {
+          valText.textContent = val >= 1000 ? `${(val / 1000).toFixed(1)}k` : `${Math.round(val)}`;
+        } else if (max <= 2) {
+          valText.textContent = val.toFixed(2);
+        } else {
+          valText.textContent = `${Math.round(val)}`;
+        }
+      }
+
+      updateVisual(val);
+
+      let startY = 0;
+      let startVal = val;
+
+      function onMove(clientY) {
+        const deltaY = startY - clientY;
+        const sensitivity = (max - min) / 130;
+        const nextVal = startVal + deltaY * sensitivity;
+        updateVisual(nextVal);
+        onChange(val);
+      }
+
+      dial.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        startY = e.clientY;
+        startVal = val;
+        const mouseMoveHandler = (ev) => onMove(ev.clientY);
+        const mouseUpHandler = () => {
+          window.removeEventListener('mousemove', mouseMoveHandler);
+          window.removeEventListener('mouseup', mouseUpHandler);
+        };
+        window.addEventListener('mousemove', mouseMoveHandler);
+        window.addEventListener('mouseup', mouseUpHandler);
+      });
+
+      dial.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 0) {
+          startY = e.touches[0].clientY;
+          startVal = val;
+        }
+      }, { passive: true });
+
+      dial.addEventListener('touchmove', (e) => {
+        if (e.touches.length > 0) {
+          e.preventDefault();
+          onMove(e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      knobRegistry[containerId] = {
+        setValue: (v) => updateVisual(v)
+      };
+    }
+
+    // =========================================================================
+    // UI RENDERING & EVENT WIRING
+    // =========================================================================
+    function renderTrackCards() {
+      const container = document.getElementById('tracks-container');
+      container.innerHTML = '';
+
+      state.tracks.forEach((tr, idx) => {
+        const isSelected = state.selectedTrack === idx;
+        const card = document.createElement('div');
+        card.className = `rounded-xl p-3 transition-all cursor-pointer border-2 flex flex-col justify-between gap-2.5 ${
+          isSelected
+            ? 'bg-[#262320] border-[#e05a2b] shadow-[0_0_16px_rgba(224,90,43,0.35)] text-[#f5efe6]'
+            : 'bg-[#1c1a18] border-[#3b3732] hover:border-[#6e665c] text-[#d6cfc2]'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="track-led-${idx}" class="led-dot ${isSelected ? 'active-amber' : ''}"></span>
+              <span class="font-tech font-bold text-xs tracking-wider uppercase">${tr.name}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button data-action="mute" data-idx="${idx}" class="px-2 py-0.5 rounded text-[10px] font-mono-led font-bold border ${
+                tr.mute ? 'bg-[#ff3b2f] text-white border-[#ff3b2f]' : 'bg-[#2e2b27] text-[#a39b8e] border-[#4a443d]'
+              }">M</button>
+              <button data-action="solo" data-idx="${idx}" class="px-2 py-0.5 rounded text-[10px] font-mono-led font-bold border ${
+                tr.solo ? 'bg-[#ffaa00] text-black border-[#ffaa00]' : 'bg-[#2e2b27] text-[#a39b8e] border-[#4a443d]'
+              }">S</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 items-center">
+            <div>
+              <label class="block text-[9px] text-[#8f877b] uppercase font-bold mb-0.5">ENGINE TYPE</label>
+              <select data-action="type" data-idx="${idx}" class="w-full bg-[#121110] text-[#ffaa00] font-mono-led text-xs px-2 py-1 rounded border border-[#453f38]">
+                <option value="synth" ${tr.type === 'synth' ? 'selected' : ''}>SYNTH ARP</option>
+                <option value="bass" ${tr.type === 'bass' ? 'selected' : ''}>BASS SYNTH</option>
+                <option value="strings" ${tr.type === 'strings' ? 'selected' : ''}>STRING ENS</option>
+                <option value="drums" ${tr.type === 'drums' ? 'selected' : ''}>DRUM KIT</option>
+              </select>
+            </div>
+            <div>
+              <div class="flex justify-between text-[9px] text-[#8f877b] uppercase font-bold mb-0.5">
+                <span>LEVEL</span>
+                <span class="font-mono-led text-[#e6e0d4]">${Math.round(tr.volume * 100)}%</span>
+              </div>
+              <input data-action="vol" data-idx="${idx}" type="range" min="0" max="100" value="${Math.round(tr.volume * 100)}" class="w-full accent-[#e05a2b] h-1.5 cursor-pointer" />
+            </div>
+          </div>
+        `;
+
+        // Select Track on card click
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button') || e.target.closest('select') || e.target.closest('input')) return;
+          state.selectedTrack = idx;
+          refreshAllUI();
+        });
+
+        container.appendChild(card);
+      });
+
+      // Bind card controls
+      container.querySelectorAll('button[data-action]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const idx = parseInt(btn.dataset.idx, 10);
+          const action = btn.dataset.action;
+          if (action === 'mute') state.tracks[idx].mute = !state.tracks[idx].mute;
+          if (action === 'solo') state.tracks[idx].solo = !state.tracks[idx].solo;
+          syncTrackAudioParams(idx);
+          renderTrackCards();
+        });
+      });
+
+      container.querySelectorAll('select[data-action="type"]').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const idx = parseInt(sel.dataset.idx, 10);
+          const newType = e.target.value;
+          const tr = state.tracks[idx];
+          tr.type = newType;
+          tr.patch = PATCH_BANKS[newType][0].id;
+          const labels = {
+            synth: 'SYNTH LEAD ARP',
+            bass: 'ANALOG BASSLINE',
+            strings: 'STRING ENSEMBLE',
+            drums: 'RHYTHM COMPUTER'
+          };
+          tr.name = `TRACK ${idx + 1} // ${labels[newType]}`;
+          state.selectedTrack = idx;
+          refreshAllUI();
+        });
+      });
+
+      container.querySelectorAll('input[data-action="vol"]').forEach(inp => {
+        inp.addEventListener('input', (e) => {
+          const idx = parseInt(inp.dataset.idx, 10);
+          state.tracks[idx].volume = parseInt(e.target.value, 10) / 100;
+          syncTrackAudioParams(idx);
+          const labelSpan = inp.parentElement.querySelector('span.font-mono-led');
+          if (labelSpan) labelSpan.textContent = `${e.target.value}%`;
+        });
+      });
+    }
+
+    function renderChannelStripControls() {
+      const tr = state.tracks[state.selectedTrack];
+      document.getElementById('active-track-banner').textContent = tr.name;
+      document.getElementById('track-engine-badge').textContent = tr.type.toUpperCase();
+
+      // Populate Patch Select
+      const patchSelect = document.getElementById('fx-patch-select');
+      const bank = PATCH_BANKS[tr.type] || PATCH_BANKS.synth;
+      patchSelect.innerHTML = bank.map(p =>
+        `<option value="${p.id}" ${p.id === tr.patch ? 'selected' : ''}>${p.name}</option>`
+      ).join('');
+
+      // Arp vs Drum UI visibility
+      const arpContainer = document.getElementById('arp-mode-container');
+      const arpKnobsRow = document.getElementById('arp-knobs-row');
+      if (tr.type === 'drums') {
+        arpContainer.style.opacity = '0.4';
+        arpKnobsRow.style.opacity = '0.4';
+      } else {
+        arpContainer.style.opacity = '1';
+        arpKnobsRow.style.opacity = '1';
+      }
+
+      document.getElementById('fx-arp-mode').value = tr.arpMode;
+      document.getElementById('fx-octave').value = tr.octave;
+      document.getElementById('fx-arp-range').value = tr.arpRange;
+      document.getElementById('fx-gate').value = tr.gate;
+
+      // Update Knobs
+      if (knobRegistry['knob-cutoff']) knobRegistry['knob-cutoff'].setValue(tr.cutoff);
+      if (knobRegistry['knob-reso']) knobRegistry['knob-reso'].setValue(tr.reso);
+      if (knobRegistry['knob-attack']) knobRegistry['knob-attack'].setValue(tr.attack);
+      if (knobRegistry['knob-decay']) knobRegistry['knob-decay'].setValue(tr.decay);
+      if (knobRegistry['knob-pan']) knobRegistry['knob-pan'].setValue(tr.pan);
+      if (knobRegistry['knob-drive']) knobRegistry['knob-drive'].setValue(tr.drive);
+      if (knobRegistry['knob-chorus']) knobRegistry['knob-chorus'].setValue(tr.chorus);
+      if (knobRegistry['knob-delay']) knobRegistry['knob-delay'].setValue(tr.delay);
+      if (knobRegistry['knob-delay-fb']) knobRegistry['knob-delay-fb'].setValue(tr.delayFb);
+      if (knobRegistry['knob-reverb']) knobRegistry['knob-reverb'].setValue(tr.reverb);
+    }
+
+    function renderBarTabs() {
+      const container = document.getElementById('bar-tabs-container');
+      container.innerHTML = '';
+      for (let b = 0; b < state.songBars; b++) {
+        const btn = document.createElement('button');
+        const isActive = state.currentBarView === b;
+        btn.className = `px-2.5 py-1 rounded text-xs font-mono-led font-bold transition-colors ${
+          isActive ? 'bg-[#e05a2b] text-white' : 'text-[#b5ada0] hover:text-white'
+        }`;
+        btn.textContent = `BAR ${b + 1}`;
+        btn.addEventListener('click', () => {
+          state.currentBarView = b;
+          renderBarTabs();
+          renderSequencerGrid();
+        });
+        container.appendChild(btn);
+      }
+      document.getElementById('crt-bar-readout').textContent = `BAR ${state.currentBarView + 1}/${state.songBars}`;
+    }
+
+    function renderSequencerGrid() {
+      const grid = document.getElementById('sequencer-grid');
+      const tr = state.tracks[state.selectedTrack];
+      const barSteps = tr.steps[state.currentBarView];
+      grid.innerHTML = '';
+
+      for (let s = 0; s < 16; s++) {
+        const stepData = barSteps[s];
+        const groupClass = s < 4 ? 'group-a' : (s < 8 ? 'group-b' : (s < 12 ? 'group-c' : 'group-d'));
+
+        const cell = document.createElement('div');
+        cell.className = 'flex flex-col gap-1';
+
+        const keyBtn = document.createElement('div');
+        keyBtn.id = `seq-key-${s}`;
+        keyBtn.className = `step-key ${groupClass} ${stepData.active ? 'step-on' : ''}`;
+
+        const labelText = tr.type === 'drums'
+          ? DRUM_VOICES[stepData.degree % DRUM_VOICES.length].short
+          : getNoteLabelForDegree(stepData.degree, parseInt(tr.octave, 10));
+
+        keyBtn.innerHTML = `
+          <div class="step-led"></div>
+          <span class="font-mono-led text-xs font-bold tracking-tight">${labelText}</span>
+          <span class="text-[9px] font-mono-led opacity-70">${String(s + 1).padStart(2, '0')}</span>
+        `;
+
+        keyBtn.addEventListener('click', () => {
+          stepData.active = !stepData.active;
+          keyBtn.classList.toggle('step-on', stepData.active);
+          // Preview sound immediately when toggled ON while stopped
+          if (stepData.active && !state.isPlaying) {
+            initAudioEngine();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            if (tr.type === 'drums') {
+              triggerDrumVoice(tr, stepData.degree, audioCtx.currentTime);
+            } else {
+              triggerMelodicVoice(tr, stepData, audioCtx.currentTime, 0.25);
+            }
+          }
+        });
+
+        // Pitch / Drum Voice Mini Selector below each key
+        const pitchSelect = document.createElement('select');
+        pitchSelect.className = 'w-full bg-[#24211e] text-[#f2ece1] font-mono-led text-[10px] py-0.5 px-1 rounded border border-[#524c44] cursor-pointer text-center';
+
+        if (tr.type === 'drums') {
+          pitchSelect.innerHTML = DRUM_VOICES.map((d, dIdx) =>
+            `<option value="${dIdx}" ${stepData.degree % DRUM_VOICES.length === dIdx ? 'selected' : ''}>${d.label}</option>`
+          ).join('');
+        } else {
+          const options = [];
+          for (let deg = 0; deg < 14; deg++) {
+            const noteLbl = getNoteLabelForDegree(deg, parseInt(tr.octave, 10));
+            options.push(`<option value="${deg}" ${stepData.degree === deg ? 'selected' : ''}>${noteLbl}</option>`);
+          }
+          pitchSelect.innerHTML = options.join('');
+        }
+
+        pitchSelect.addEventListener('change', (e) => {
+          stepData.degree = parseInt(e.target.value, 10);
+          stepData.active = true;
+          renderSequencerGrid();
+        });
+
+        cell.appendChild(keyBtn);
+        cell.appendChild(pitchSelect);
+        grid.appendChild(cell);
+      }
+    }
+
+    function updatePlaybackUI(barIdx, stepInBar) {
+      document.getElementById('crt-bar-readout').textContent = `BAR ${barIdx + 1}/${state.songBars}`;
+
+      if (state.followPlayback && state.currentBarView !== barIdx) {
+        state.currentBarView = barIdx;
+        renderBarTabs();
+        renderSequencerGrid();
+      }
+
+      clearStepPlayHighlights();
+      if (state.currentBarView === barIdx) {
+        const keyEl = document.getElementById(`seq-key-${stepInBar}`);
+        if (keyEl) keyEl.classList.add('step-playing');
+      }
+    }
+
+    function clearStepPlayHighlights() {
+      document.querySelectorAll('.step-key.step-playing').forEach(el => el.classList.remove('step-playing'));
+    }
+
+    function flashTrackLed(trackIdx) {
+      const led = document.getElementById(`track-led-${trackIdx}`);
+      if (!led) return;
+      led.classList.add('active-red');
+      setTimeout(() => led.classList.remove('active-red'), 90);
+    }
+
+    function refreshAllUI() {
+      document.getElementById('bpm-display').textContent = state.bpm;
+      document.getElementById('bpm-slider').value = state.bpm;
+      document.getElementById('root-select').value = state.rootNote;
+      document.getElementById('scale-select').value = state.scaleName;
+
+      if (knobRegistry['knob-swing']) knobRegistry['knob-swing'].setValue(state.swing);
+      if (knobRegistry['knob-master']) knobRegistry['knob-master'].setValue(Math.round(state.masterVol * 100));
+
+      document.querySelectorAll('.bar-len-btn').forEach(btn => {
+        const b = parseInt(btn.dataset.bars, 10);
+        if (b === state.songBars) {
+          btn.classList.remove('btn-dark');
+          btn.classList.add('btn-active-amber');
+        } else {
+          btn.classList.remove('btn-active-amber');
+          btn.classList.add('btn-dark');
+        }
+      });
+
+      renderTrackCards();
+      renderChannelStripControls();
+      renderBarTabs();
+      renderSequencerGrid();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+      }, 2200);
+    }
+
+    // =========================================================================
+    // CRT OSCILLOSCOPE ANIMATION LOOP
+    // =========================================================================
+    function startOscilloscope() {
+      const canvas = document.getElementById('scope-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function draw() {
+        requestAnimationFrame(draw);
+        const w = canvas.width = canvas.clientWidth;
+        const h = canvas.height = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle center grid line
+        ctx.strokeStyle = 'rgba(57, 255, 156, 0.16)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#39ff9c';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+
+        if (analyserNode && state.isPlaying) {
+          const bufferLength = analyserNode.frequencyBinCount;
+          const dataArray = new Uint8Array(bufferLength);
+          analyserNode.getByteTimeDomainData(dataArray);
+
+          const sliceWidth = w / bufferLength;
+          let x = 0;
+          for (let i = 0; i < bufferLength; i++) {
+            const v = dataArray[i] / 128.0;
+            const y = (v * h) / 2;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+            x += sliceWidth;
+          }
+        } else {
+          ctx.moveTo(0, h / 2);
+          ctx.lineTo(w, h / 2);
+        }
+        ctx.stroke();
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // INITIALIZATION & GLOBAL EVENT LISTENERS
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      // Mount Master Knobs
+      mountKnob('knob-swing', (val) => {
+        state.swing = Math.round(val);
+      });
+      mountKnob('knob-master', (val) => {
+        state.masterVol = val / 100;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(state.masterVol, audioCtx.currentTime, 0.02);
+        }
+      });
+
+      // Mount Channel Strip / FX Knobs
+      mountKnob('knob-cutoff', (val) => {
+        state.tracks[state.selectedTrack].cutoff = val;
+        syncTrackAudioParams(state.selectedTrack);
+      });
+      mountKnob('knob-reso', (val) => {
+        state.tracks[state.selectedTrack].reso = val;
+        syncTrackAudioParams(state.selectedTrack);
+      });
+      mountKnob('knob-attack', (val) => {
+        state.tracks[state.selectedTrack].attack = val;
+      });
+      mountKnob('knob-decay', (val) => {
+        state.tracks[state.selectedTrack].decay = val;
+      });
+      mountKnob('knob-pan', (val) => {
+        state.tracks[state.selectedTrack].pan = val;
+        syncTrackAudioParams(state.selectedTrack);
+      });
+      mountKnob('knob-drive', (val) => {
+        state.tracks[state.selectedTrack].drive = val;
+        syncTrackAudioParams(state.selectedTrack);
+      });
+      mountKnob('knob-chorus', (val) => {
+        state.tracks[state.selectedTrack].chorus = val;
+        syncTrackAudioParams(state.selectedTrack);
+      });
+      mountKnob('knob-delay', (val) => {
+        state.tracks[state.selectedTrack].delay = val;
+        syncTrackAudioParams(state.selectedTrack);
+      });
+      mountKnob('knob-delay-fb', (val) => {
+        state.tracks[state.selectedTrack].delayFb = val;
+        syncTrackAudioParams(state.selectedTrack);
+      });
+      mountKnob('knob-reverb', (val) => {
+        state.tracks[state.selectedTrack].reverb = val;
+        syncTrackAudioParams(state.selectedTrack);
+      });
+
+      // Transport Controls
+      document.getElementById('btn-play').addEventListener('click', togglePlay);
+
+      // Spacebar Play/Stop shortcut
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && e.target.tagName !== 'SELECT' && e.target.tagName !== 'INPUT') {
+          e.preventDefault();
+          togglePlay();
+        }
+      });
+
+      // Tap Tempo
+      let lastTap = 0;
+      document.getElementById('btn-tap').addEventListener('click', () => {
+        const now = performance.now();
+        if (lastTap > 0 && now - lastTap < 2000) {
+          const newBpm = Math.min(200, Math.max(60, Math.round(60000 / (now - lastTap))));
+          state.bpm = newBpm;
+          document.getElementById('bpm-display').textContent = newBpm;
+          document.getElementById('bpm-slider').value = newBpm;
+          state.tracks.forEach((_, idx) => syncTrackAudioParams(idx));
+        }
+        lastTap = now;
+      });
+
+      // BPM Slider & Stepper Buttons
+      const updateBpm = (newBpm) => {
+        state.bpm = Math.min(200, Math.max(60, parseInt(newBpm, 10)));
+        document.getElementById('bpm-display').textContent = state.bpm;
+        document.getElementById('bpm-slider').value = state.bpm;
+        state.tracks.forEach((_, idx) => syncTrackAudioParams(idx));
+      };
+      document.getElementById('bpm-slider').addEventListener('input', (e) => updateBpm(e.target.value));
+      document.getElementById('bpm-down').addEventListener('click', () => updateBpm(state.bpm - 1));
+      document.getElementById('bpm-up').addEventListener('click', () => updateBpm(state.bpm + 1));
+
+      // Song Bars Selector
+      document.querySelectorAll('.bar-len-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.songBars = parseInt(btn.dataset.bars, 10);
+          if (state.currentBarView >= state.songBars) {
+            state.currentBarView = 0;
+          }
+          refreshAllUI();
+          showToast(`SONG LENGTH SET TO ${state.songBars} BAR(S)`);
+        });
+      });
+
+      document.getElementById('chk-follow').addEventListener('change', (e) => {
+        state.followPlayback = e.target.checked;
+      });
+
+      // Channel Strip Patch & Arp Dropdowns
+      document.getElementById('fx-patch-select').addEventListener('change', (e) => {
+        state.tracks[state.selectedTrack].patch = e.target.value;
+      });
+      document.getElementById('fx-arp-mode').addEventListener('change', (e) => {
+        state.tracks[state.selectedTrack].arpMode = e.target.value;
+      });
+      document.getElementById('fx-octave').addEventListener('change', (e) => {
+        state.tracks[state.selectedTrack].octave = parseInt(e.target.value, 10);
+        renderSequencerGrid();
+      });
+      document.getElementById('fx-arp-range').addEventListener('change', (e) => {
+        state.tracks[state.selectedTrack].arpRange = parseInt(e.target.value, 10);
+      });
+      document.getElementById('fx-gate').addEventListener('change', (e) => {
+        state.tracks[state.selectedTrack].gate = parseFloat(e.target.value);
+      });
+
+      // Key & Scale Selectors
+      document.getElementById('root-select').addEventListener('change', (e) => {
+        state.rootNote = parseInt(e.target.value, 10);
+        renderSequencerGrid();
+      });
+      document.getElementById('scale-select').addEventListener('change', (e) => {
+        state.scaleName = e.target.value;
+        renderSequencerGrid();
+      });
+
+      // Preset Loader
+      document.getElementById('btn-load-preset').addEventListener('click', () => {
+        const key = document.getElementById('preset-select').value;
+        loadPreset(key);
+      });
+
+      // Copy Current Bar to Next Bar
+      document.getElementById('btn-copy-bar').addEventListener('click', () => {
+        if (state.songBars <= 1) {
+          showToast('INCREASE SONG LENGTH TO 2+ BARS FIRST');
+          return;
+        }
+        const srcBar = state.currentBarView;
+        const dstBar = (srcBar + 1) % state.songBars;
+        state.tracks.forEach(tr => {
+          tr.steps[dstBar] = tr.steps[srcBar].map(st => ({ ...st }));
+        });
+        state.currentBarView = dstBar;
+        refreshAllUI();
+        showToast(`COPIED BAR ${srcBar + 1} TO BAR ${dstBar + 1}`);
+      });
+
+      // Randomize Active Track Pattern
+      document.getElementById('btn-random-track').addEventListener('click', () => {
+        const tr = state.tracks[state.selectedTrack];
+        const b = state.currentBarView;
+        for (let s = 0; s < 16; s++) {
+          if (tr.type === 'drums') {
+            if (s % 4 === 0) tr.steps[b][s] = { active: true, degree: 0 };
+            else if (s === 4 || s === 12) tr.steps[b][s] = { active: true, degree: 1 };
+            else tr.steps[b][s] = { active: Math.random() > 0.45, degree: [2, 3, 4, 5][Math.floor(Math.random() * 4)] };
+          } else {
+            tr.steps[b][s] = {
+              active: Math.random() > 0.35,
+              degree: [0, 2, 3, 4, 5, 7, 9][Math.floor(Math.random() * 7)]
+            };
+          }
+        }
+        renderSequencerGrid();
+        showToast(`RANDOMIZED ${tr.shortName} (BAR ${b + 1})`);
+      });
+
+      // Clear Active Track Pattern
+      document.getElementById('btn-clear-track').addEventListener('click', () => {
+        const tr = state.tracks[state.selectedTrack];
+        const b = state.currentBarView;
+        for (let s = 0; s < 16; s++) {
+          tr.steps[b][s].active = false;
+        }
+        renderSequencerGrid();
+        showToast(`CLEARED ${tr.shortName} (BAR ${b + 1})`);
+      });
+
+      // Export / Copy JSON Patch to Clipboard
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const patchJson = JSON.stringify({
+          model: 'ARP-78 MK-IV',
+          bpm: state.bpm,
+          swing: state.swing,
+          songBars: state.songBars,
+          rootNote: state.rootNote,
+          scaleName: state.scaleName,
+          tracks: state.tracks
+        });
+        const tempArea = document.createElement('textarea');
+        tempArea.value = patchJson;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          showToast('PATCH DATA COPIED TO CLIPBOARD!');
+        } catch (err) {
+          showToast('PATCH READY');
+        }
+        document.body.removeChild(tempArea);
+      });
+
+      // Load Initial 1977 Moroder Preset & Start Scope
+      loadPreset('moroder');
+      startOscilloscope();
+    });
+  </script>
+</body>
+</html>

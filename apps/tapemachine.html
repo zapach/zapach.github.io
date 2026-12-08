@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMPEX-55 // Vintage 1950s Magnetic Tape & Effects Console</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Vintage Serif & Technical Monospace Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --mahogany-dark: #231109;
+      --mahogany-mid: #3e1e10;
+      --mahogany-light: #5c2d18;
+      --steel-dark: #25282c;
+      --steel-mid: #3a3f45;
+      --steel-light: #5a6169;
+      --cream-plate: #e8dec8;
+      --amber-glow: #ffae34;
+      --crt-green: #39ff88;
+      --crt-bg: #071911;
+      --rec-red: #ff2a2a;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background-color: #120e0c;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(75, 45, 25, 0.35), rgba(10, 8, 7, 0.95)),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 4px);
+      font-family: 'Courier Prime', monospace;
+      color: #e6dcc8;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    .font-vintage-title {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.14em;
+    }
+    .font-plate {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Mahogany Wood Side Panels & Frame */
+    .mahogany-cabinet {
+      background:
+        repeating-linear-gradient(
+          92deg,
+          rgba(0, 0, 0, 0.18) 0px,
+          rgba(0, 0, 0, 0.04) 4px,
+          rgba(120, 55, 25, 0.12) 9px,
+          rgba(0, 0, 0, 0.22) 16px
+        ),
+        linear-gradient(135deg, var(--mahogany-light) 0%, var(--mahogany-mid) 45%, var(--mahogany-dark) 100%);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.85),
+        inset 0 2px 3px rgba(255, 195, 140, 0.25),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.8);
+      border: 2px solid #1a0b05;
+    }
+
+    /* Brushed Steel Faceplate */
+    .brushed-steel {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          rgba(0, 0, 0, 0.04) 1px,
+          rgba(0, 0, 0, 0.04) 2px
+        ),
+        linear-gradient(180deg, #464c54 0%, #33383e 45%, #262a2f 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        inset 0 -2px 6px rgba(0, 0, 0, 0.65),
+        0 6px 16px rgba(0, 0, 0, 0.6);
+      border: 1px solid #1b1e22;
+    }
+
+    /* Recessed Dark Module Bay */
+    .recessed-bay {
+      background: linear-gradient(180deg, #1b1e22 0%, #24282d 100%);
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+      border: 1px solid #121417;
+    }
+
+    /* Engraved Brass / Cream Nameplate */
+    .brass-badge {
+      background: linear-gradient(180deg, #e7cfa0 0%, #c6a468 50%, #9b7a42 100%);
+      color: #1f1408;
+      border: 1px solid #59411b;
+      box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    /* Corner Slotted Screws */
+    .screw {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #b8c0c8, #555c63 65%, #24272b 100%);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.4);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .screw::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 15%;
+      width: 70%;
+      height: 1.5px;
+      background: #1d2024;
+      transform: translateY(-50%) rotate(32deg);
+    }
+
+    /* Glowing Jewel Indicator Lights */
+    .jewel-housing {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #9ca3af, #374151 70%, #111827);
+      padding: 4px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.4);
+    }
+    .jewel-red {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #7f1d1d, #450a0a 75%, #220404);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+      transition: all 0.2s ease;
+    }
+    .jewel-red.active {
+      background: radial-gradient(circle at 35% 35%, #ff9999, #ff1e1e 45%, #b91c1c 85%, #7f1d1d);
+      box-shadow:
+        0 0 14px #ff2a2a,
+        0 0 28px rgba(255, 42, 42, 0.85),
+        inset 0 1px 3px rgba(255, 255, 255, 0.85);
+      animation: jewelPulse 1.1s infinite alternate ease-in-out;
+    }
+    .jewel-amber {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #78350f, #451a03 75%);
+      transition: all 0.2s ease;
+    }
+    .jewel-amber.active {
+      background: radial-gradient(circle at 35% 35%, #fef08a, #f59e0b 50%, #b45309 90%);
+      box-shadow:
+        0 0 12px #f59e0b,
+        0 0 22px rgba(245, 158, 11, 0.7),
+        inset 0 1px 2px rgba(255,255,255,0.8);
+    }
+    @keyframes jewelPulse {
+      from { filter: brightness(0.92); }
+      to { filter: brightness(1.22); }
+    }
+
+    /* Warm Analog VU Meter */
+    .vu-meter-bezel {
+      background: linear-gradient(180deg, #1b1d20, #2d3136);
+      border: 2px solid #121316;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.9), 0 2px 4px rgba(255,255,255,0.1);
+    }
+    .vu-meter-face {
+      background: radial-gradient(ellipse at 50% 85%, #ffdf9e 0%, #f5be62 55%, #c7862c 100%);
+      box-shadow: inset 0 4px 14px rgba(65, 30, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+    .vu-meter-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 45%);
+      pointer-events: none;
+    }
+
+    /* CRT Oscilloscope Bezel */
+    .crt-bezel {
+      background: linear-gradient(145deg, #1a1c1e, #2b2f33);
+      border: 3px solid #111315;
+      box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.95),
+        0 2px 5px rgba(255, 255, 255, 0.1);
+    }
+    .crt-screen {
+      background: radial-gradient(circle at 50% 50%, #0d2b1d 0%, #05130c 85%, #020805 100%);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.95);
+      position: relative;
+      overflow: hidden;
+    }
+    .crt-scanlines {
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.35) 50%
+      ), linear-gradient(
+        90deg,
+        rgba(255, 0, 0, 0.03),
+        rgba(0, 255, 0, 0.01),
+        rgba(0, 0, 255, 0.03)
+      );
+      background-size: 100% 3px, 6px 100%;
+      pointer-events: none;
+    }
+
+    /* Bakelite Rotary Knob */
+    .knob-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      touch-action: none;
+    }
+    .knob-dial-ring {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bakelite-knob {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 32% 28%, #4b4744 0%, #24211f 48%, #12100f 85%, #090807 100%);
+      box-shadow:
+        0 8px 14px rgba(0, 0, 0, 0.8),
+        0 2px 4px rgba(0, 0, 0, 0.9),
+        inset 0 1px 2px rgba(255, 255, 255, 0.25),
+        inset 0 -3px 5px rgba(0, 0, 0, 0.85);
+      border: 2px solid #181615;
+      position: relative;
+      cursor: ns-resize;
+      transition: transform 0.03s linear;
+    }
+    /* Fluted Bakelite Ridges */
+    .bakelite-knob::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.08);
+      background: radial-gradient(circle at 40% 35%, #383431, #191716 75%);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.7);
+    }
+    /* White Ivory Pointer Line */
+    .bakelite-knob::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      width: 3.5px;
+      height: 18px;
+      margin-left: -1.75px;
+      background: linear-gradient(180deg, #fffdf7 0%, #d8cbb0 100%);
+      border-radius: 2px;
+      box-shadow: 0 0 4px rgba(255, 245, 220, 0.5);
+    }
+
+    /* Tactile Metal Toggle Switch */
+    .toggle-switch-housing {
+      width: 32px;
+      height: 52px;
+      background: linear-gradient(180deg, #1b1d20, #2f3338);
+      border-radius: 6px;
+      border: 1px solid #101214;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+    .toggle-hex-nut {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #d1d5db, #6b7280 70%, #374151);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .toggle-bat {
+      width: 7px;
+      height: 24px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #9ca3af 0%, #f3f4f6 45%, #6b7280 100%);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.75);
+      transform-origin: center center;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: translateY(6px) rotateX(28deg);
+    }
+    .toggle-switch-housing.on .toggle-bat {
+      transform: translateY(-6px) rotateX(-28deg);
+      background: linear-gradient(90deg, #fde68a 0%, #ffffff 45%, #d97706 100%);
+    }
+
+    /* Mechanical Transport Push-Buttons */
+    .mech-btn {
+      background: linear-gradient(180deg, #e5dec9 0%, #c8bea4 85%, #9e9379 100%);
+      color: #1f1b16;
+      border: 1px solid #3a342b;
+      border-bottom-width: 4px;
+      box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      transition: all 0.08s ease;
+    }
+    .mech-btn:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+    .mech-btn:active:not(:disabled), .mech-btn.active {
+      transform: translateY(3px);
+      border-bottom-width: 1px;
+      background: linear-gradient(180deg, #b8ae94 0%, #cfc5ac 100%);
+      box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.8),
+        inset 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+    .mech-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .mech-btn-rec {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 85%, #7f1d1d 100%);
+      color: #fff5f5;
+      border: 1px solid #450a0a;
+      border-bottom-width: 4px;
+      box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 180, 180, 0.5);
+    }
+    .mech-btn-rec.active {
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.75), inset 0 2px 5px rgba(0,0,0,0.4);
+    }
+
+    /* Spinning Reel Animation */
+    @keyframes spinReel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .reel-spinning {
+      animation: spinReel var(--reel-duration, 3.2s) linear infinite;
+    }
+
+    /* Dropzone highlight */
+    .drop-active {
+      outline: 3px dashed #ffae34;
+      outline-offset: -6px;
+      background-color: rgba(255, 174, 52, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-2 sm:px-6 flex items-center justify-center">
+
+  <!-- Main Mahogany Wood Studio Console -->
+  <main id="consoleRoot" class="mahogany-cabinet w-full max-w-6xl rounded-2xl p-3 sm:p-6 relative transition-all">
+
+    <!-- Top Header & Brass Manufacturer Plaque -->
+    <header class="brushed-steel rounded-xl p-3 sm:p-4 mb-4 flex flex-wrap items-center justify-between gap-3 relative">
+      <div class="flex items-center gap-3">
+        <div class="screw hidden sm:block"></div>
+        <!-- Power / On-Air Jewel Indicators -->
+        <div class="flex items-center gap-3 bg-black/40 px-3 py-1.5 rounded-lg border border-white/10">
+          <div class="flex flex-col items-center">
+            <div class="jewel-housing">
+              <div id="powerJewel" class="jewel-amber active"></div>
+            </div>
+            <span class="font-plate text-[10px] text-amber-200/80 mt-1">TUBE PWR</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="jewel-housing">
+              <div id="recJewel" class="jewel-red"></div>
+            </div>
+            <span class="font-plate text-[10px] text-red-300/90 mt-1">ON AIR / REC</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="brass-badge px-3 py-1 rounded inline-block">
+            <h1 class="font-vintage-title text-sm sm:text-xl font-black tracking-widest leading-none">
+              AMPEX-55 MAGNETOPHONIC
+            </h1>
+          </div>
+          <p class="text-[11px] sm:text-xs text-stone-300 mt-1 tracking-wider">
+            MODEL 502-B VACUUM TUBE TAPE RECORDER &amp; ANALOG SIGNAL CONSOLE
+          </p>
+        </div>
+      </div>
+
+      <!-- Status & File I/O Controls -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3 ml-auto">
+        <div id="statusReadout" class="bg-black/60 border border-amber-500/30 rounded px-3 py-1.5 text-xs text-amber-300 font-mono min-w-[190px] text-center shadow-inner">
+          READY // NO TAPE LOADED
+        </div>
+
+        <label for="audioFileInput" class="mech-btn font-plate text-xs px-3 py-2 rounded cursor-pointer flex items-center gap-1.5" title="Load WAV, MP3, OGG, or M4A audio file">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12"/></svg>
+          LOAD TAPE
+        </label>
+        <input id="audioFileInput" type="file" accept="audio/*" class="hidden" />
+
+        <button id="exportWavBtn" disabled class="mech-btn font-plate text-xs px-3 py-2 rounded flex items-center gap-1.5" title="Render 1950s analog effects and save as WAV">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 14l5 5m0 0l5-5m-5 5V4"/></svg>
+          SAVE WAV (WITH FX)
+        </button>
+        <div class="screw hidden sm:block"></div>
+      </div>
+    </header>
+
+    <!-- Middle Deck: Reels + VU Meters + CRT Oscilloscope & Track Waveform -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">
+
+      <!-- Left 5 Cols: Open-Reel Tape Transport & Analog VU Meters -->
+      <div class="lg:col-span-5 brushed-steel rounded-xl p-3 sm:p-4 flex flex-col justify-between relative">
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-plate text-xs text-stone-300 bg-black/40 px-2 py-0.5 rounded border border-white/10">MAGNETIC TAPE TRANSPORT // 7.5 IPS</span>
+          <span id="timeCounter" class="font-mono text-sm font-bold text-amber-400 bg-black/75 px-2.5 py-0.5 rounded border border-amber-500/30">
+            00:00.0 / 00:00.0
+          </span>
+        </div>
+
+        <!-- Dual Spinning Tape Reels -->
+        <div class="recessed-bay rounded-xl p-3 my-1 relative flex items-center justify-around overflow-hidden">
+          <!-- Magnetic Tape Path SVG Line -->
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 150" preserveAspectRatio="none">
+            <!-- Tape Ribbon from Left Reel to Headblock to Right Reel -->
+            <path d="M 85 112 L 125 134 L 235 134 L 275 112" stroke="#4a2511" stroke-width="4" fill="none" />
+            <path d="M 85 112 L 125 134 L 235 134 L 275 112" stroke="#7c3f1d" stroke-width="1.5" fill="none" />
+            <!-- Tape Guide Rollers -->
+            <circle cx="125" cy="130" r="6" fill="#9ca3af" stroke="#1f2937" stroke-width="2" />
+            <circle cx="235" cy="130" r="6" fill="#9ca3af" stroke="#1f2937" stroke-width="2" />
+            <!-- Magnetic Head Housing -->
+            <rect x="155" y="118" width="50" height="22" rx="3" fill="#4b5563" stroke="#111827" stroke-width="1.5" />
+            <rect x="163" y="122" width="34" height="8" rx="1" fill="#d4af37" />
+          </svg>
+
+          <!-- Left Supply Reel -->
+          <div class="relative z-10 flex flex-col items-center">
+            <div id="leftReel" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full shadow-2xl">
+              <svg viewBox="0 0 120 120" class="w-full h-full">
+                <!-- Tape Pack -->
+                <circle cx="60" cy="60" r="52" fill="#3b1d0e" stroke="#1c0d06" stroke-width="2" />
+                <circle cx="60" cy="60" r="44" fill="none" stroke="#522914" stroke-width="1" stroke-dasharray="4 3" />
+                <!-- Brushed Aluminum Reel Flange -->
+                <circle cx="60" cy="60" r="56" fill="none" stroke="#cbd5e1" stroke-width="4" />
+                <circle cx="60" cy="60" r="54" fill="rgba(203, 213, 225, 0.22)" />
+                <!-- 3 Classic Cutout Windows -->
+                <path d="M 60 22 L 74 44 L 46 44 Z" fill="#1b1e22" />
+                <path d="M 93 79 L 67 74 L 81 52 Z" fill="#1b1e22" />
+                <path d="M 27 79 L 39 52 L 53 74 Z" fill="#1b1e22" />
+                <!-- Center Hub -->
+                <circle cx="60" cy="60" r="16" fill="#94a3b8" stroke="#1e293b" stroke-width="2" />
+                <circle cx="60" cy="60" r="6" fill="#1e293b" />
+                <circle cx="60" cy="49" r="2" fill="#1e293b" />
+                <circle cx="70" cy="65" r="2" fill="#1e293b" />
+                <circle cx="50" cy="65" r="2" fill="#1e293b" />
+              </svg>
+            </div>
+            <span class="font-plate text-[10px] text-stone-400 mt-1">SUPPLY REEL</span>
+          </div>
+
+          <!-- Center Model Badge -->
+          <div class="z-10 text-center px-1 hidden sm:block">
+            <div class="text-[9px] font-plate text-amber-300/80 border border-amber-400/30 rounded px-1.5 py-0.5 bg-black/50">
+              DUAL-TRACK<br/>HEAD ASSEMBLY
+            </div>
+          </div>
+
+          <!-- Right Take-Up Reel -->
+          <div class="relative z-10 flex flex-col items-center">
+            <div id="rightReel" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full shadow-2xl">
+              <svg viewBox="0 0 120 120" class="w-full h-full">
+                <!-- Tape Pack -->
+                <circle cx="60" cy="60" r="38" fill="#3b1d0e" stroke="#1c0d06" stroke-width="2" />
+                <!-- Brushed Aluminum Reel Flange -->
+                <circle cx="60" cy="60" r="56" fill="none" stroke="#cbd5e1" stroke-width="4" />
+                <circle cx="60" cy="60" r="54" fill="rgba(203, 213, 225, 0.22)" />
+                <!-- 3 Classic Cutout Windows -->
+                <path d="M 60 22 L 74 44 L 46 44 Z" fill="#1b1e22" />
+                <path d="M 93 79 L 67 74 L 81 52 Z" fill="#1b1e22" />
+                <path d="M 27 79 L 39 52 L 53 74 Z" fill="#1b1e22" />
+                <!-- Center Hub -->
+                <circle cx="60" cy="60" r="16" fill="#94a3b8" stroke="#1e293b" stroke-width="2" />
+                <circle cx="60" cy="60" r="6" fill="#1e293b" />
+                <circle cx="60" cy="49" r="2" fill="#1e293b" />
+                <circle cx="70" cy="65" r="2" fill="#1e293b" />
+                <circle cx="50" cy="65" r="2" fill="#1e293b" />
+              </svg>
+            </div>
+            <span class="font-plate text-[10px] text-stone-400 mt-1">TAKE-UP REEL</span>
+          </div>
+        </div>
+
+        <!-- Dual Analog VU Meters -->
+        <div class="grid grid-cols-2 gap-3 mt-2">
+          <!-- Left / Input VU Meter -->
+          <div class="vu-meter-bezel rounded-lg p-1.5">
+            <div class="vu-meter-face h-20 rounded flex flex-col justify-between p-1.5">
+              <div class="flex justify-between text-[9px] font-bold text-stone-900 px-1">
+                <span>-20</span><span>-10</span><span>-5</span><span>0</span><span class="text-red-700">+3</span>
+              </div>
+              <svg viewBox="0 0 140 60" class="w-full h-12 overflow-visible">
+                <!-- Scale Arc -->
+                <path d="M 15 48 A 65 65 0 0 1 102 35" stroke="#291d0e" stroke-width="1.5" fill="none" />
+                <path d="M 102 35 A 65 65 0 0 1 125 48" stroke="#b91c1c" stroke-width="2.5" fill="none" />
+                <!-- Animated Needle -->
+                <g id="vuNeedleLeft" style="transform-origin: 70px 72px; transform: rotate(-42deg); transition: transform 0.06s ease-out;">
+                  <line x1="70" y1="72" x2="70" y2="12" stroke="#1c1917" stroke-width="2" />
+                </g>
+                <circle cx="70" cy="58" r="7" fill="#292524" />
+              </svg>
+              <div class="text-center font-plate text-[10px] font-bold text-stone-900 tracking-widest -mt-2">
+                VU // CH-1 (INPUT)
+              </div>
+            </div>
+          </div>
+
+          <!-- Right / Output VU Meter -->
+          <div class="vu-meter-bezel rounded-lg p-1.5">
+            <div class="vu-meter-face h-20 rounded flex flex-col justify-between p-1.5">
+              <div class="flex justify-between text-[9px] font-bold text-stone-900 px-1">
+                <span>-20</span><span>-10</span><span>-5</span><span>0</span><span class="text-red-700">+3</span>
+              </div>
+              <svg viewBox="0 0 140 60" class="w-full h-12 overflow-visible">
+                <!-- Scale Arc -->
+                <path d="M 15 48 A 65 65 0 0 1 102 35" stroke="#291d0e" stroke-width="1.5" fill="none" />
+                <path d="M 102 35 A 65 65 0 0 1 125 48" stroke="#b91c1c" stroke-width="2.5" fill="none" />
+                <!-- Animated Needle -->
+                <g id="vuNeedleRight" style="transform-origin: 70px 72px; transform: rotate(-42deg); transition: transform 0.06s ease-out;">
+                  <line x1="70" y1="72" x2="70" y2="12" stroke="#1c1917" stroke-width="2" />
+                </g>
+                <circle cx="70" cy="58" r="7" fill="#292524" />
+              </svg>
+              <div class="text-center font-plate text-[10px] font-bold text-stone-900 tracking-widest -mt-2">
+                VU // CH-2 (OUTPUT)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mechanical Transport Buttons -->
+        <div class="grid grid-cols-5 gap-2 mt-3 pt-2 border-t border-white/10">
+          <button id="recordBtn" class="mech-btn-rec font-plate text-xs py-2.5 rounded flex flex-col items-center justify-center gap-0.5" title="Record from Microphone">
+            <span class="w-2.5 h-2.5 rounded-full bg-white inline-block"></span>
+            <span>REC</span>
+          </button>
+          <button id="playBtn" disabled class="mech-btn font-plate text-xs py-2.5 rounded flex flex-col items-center justify-center gap-0.5" title="Play Tape">
+            <span>&#9654;</span>
+            <span>PLAY</span>
+          </button>
+          <button id="pauseBtn" disabled class="mech-btn font-plate text-xs py-2.5 rounded flex flex-col items-center justify-center gap-0.5" title="Pause Tape">
+            <span>&#10074;&#10074;</span>
+            <span>PAUSE</span>
+          </button>
+          <button id="stopBtn" disabled class="mech-btn font-plate text-xs py-2.5 rounded flex flex-col items-center justify-center gap-0.5" title="Stop &amp; Rewind">
+            <span>&#9632;</span>
+            <span>STOP</span>
+          </button>
+          <button id="loopBtn" class="mech-btn font-plate text-xs py-2.5 rounded flex flex-col items-center justify-center gap-0.5" title="Toggle Continuous Tape Loop">
+            <span>&#8635;</span>
+            <span id="loopLabel">LOOP: OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right 7 Cols: CRT Oscilloscope + Interactive Recorded Tape Waveform -->
+      <div class="lg:col-span-7 brushed-steel rounded-xl p-3 sm:p-4 flex flex-col justify-between gap-3">
+        <!-- Real-time CRT Oscilloscope -->
+        <div>
+          <div class="flex justify-between items-center mb-1.5">
+            <span class="font-plate text-xs text-emerald-300/90 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              CATHODE-RAY OSCILLOSCOPE // LIVE SIGNAL BEAM
+            </span>
+            <span class="text-[11px] text-stone-400">60Hz SWEEP // PHOSPHOR P31</span>
+          </div>
+          <div class="crt-bezel rounded-xl p-2">
+            <div class="crt-screen rounded-lg h-36 sm:h-40 w-full relative">
+              <canvas id="scopeCanvas" class="w-full h-full block"></canvas>
+              <div class="crt-scanlines absolute inset-0"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recorded / Loaded Master Tape Waveform & Scrubbing Deck -->
+        <div>
+          <div class="flex flex-wrap justify-between items-center mb-1.5 gap-2">
+            <span class="font-plate text-xs text-amber-300">
+              MAGNETIC TRACK WAVEFORM // CLICK OR DRAG TO SCRUB PLAYHEAD
+            </span>
+            <span id="trackInfoLabel" class="text-[11px] text-stone-300">
+              Drag &amp; drop an audio file anywhere or press REC
+            </span>
+          </div>
+          <div class="crt-bezel rounded-xl p-2">
+            <div id="waveformContainer" class="crt-screen rounded-lg h-28 sm:h-32 w-full relative cursor-pointer">
+              <canvas id="waveformCanvas" class="w-full h-full block"></canvas>
+              <div class="crt-scanlines absolute inset-0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Section: 1950s Analog Effects Rack, Toggle Switches & Bakelite Dials -->
+    <section class="brushed-steel rounded-xl p-3 sm:p-5 relative">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-white/15">
+        <div class="flex items-center gap-2">
+          <div class="screw"></div>
+          <h2 class="font-plate text-sm sm:text-base text-amber-200 tracking-wider">
+            VACUUM-TUBE SIGNAL PROCESSOR &amp; NOISE GENERATOR
+          </h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="resetDialsBtn" class="mech-btn font-plate text-[11px] px-2.5 py-1 rounded">
+            CALIBRATE ZERO
+          </button>
+          <div class="screw"></div>
+        </div>
+      </div>
+
+      <!-- Switches Row + 6 Bakelite Rotary Knobs -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+
+        <!-- Left 3 Cols: Physical Metal Toggle Switches -->
+        <div class="md:col-span-3 recessed-bay rounded-xl p-3 flex justify-around items-center gap-2">
+          <!-- Switch 1: FX Bypass / Active -->
+          <div class="flex flex-col items-center">
+            <span class="font-plate text-[10px] text-amber-300 mb-1">ACTIVE</span>
+            <div id="fxBypassSwitch" class="toggle-switch-housing on" role="switch" aria-checked="true" tabindex="0" title="Engage or Bypass 1950s Analog Effects">
+              <div class="toggle-hex-nut">
+                <div class="toggle-bat"></div>
+              </div>
+            </div>
+            <span class="font-plate text-[10px] text-stone-400 mt-1">BYPASS</span>
+            <span class="font-plate text-[11px] text-stone-200 mt-1 border-t border-white/10 pt-0.5">TUBE FX</span>
+          </div>
+
+          <!-- Switch 2: 1950s AM Radio / Telephone Bandpass Filter -->
+          <div class="flex flex-col items-center">
+            <span class="font-plate text-[10px] text-amber-300 mb-1">1954 AM</span>
+            <div id="radioFilterSwitch" class="toggle-switch-housing" role="switch" aria-checked="false" tabindex="0" title="Engage 1950s Narrowband AM Radio Filter">
+              <div class="toggle-hex-nut">
+                <div class="toggle-bat"></div>
+              </div>
+            </div>
+            <span class="font-plate text-[10px] text-stone-400 mt-1">HI-FI</span>
+            <span class="font-plate text-[11px] text-stone-200 mt-1 border-t border-white/10 pt-0.5">BANDPASS</span>
+          </div>
+
+          <!-- Switch 3: Mic Monitor -->
+          <div class="flex flex-col items-center">
+            <span class="font-plate text-[10px] text-amber-300 mb-1">LIVE</span>
+            <div id="monitorSwitch" class="toggle-switch-housing" role="switch" aria-checked="false" tabindex="0" title="Monitor Live Microphone Input (Use headphones to prevent feedback)">
+              <div class="toggle-hex-nut">
+                <div class="toggle-bat"></div>
+              </div>
+            </div>
+            <span class="font-plate text-[10px] text-stone-400 mt-1">MUTE</span>
+            <span class="font-plate text-[11px] text-stone-200 mt-1 border-t border-white/10 pt-0.5">MONITOR</span>
+          </div>
+        </div>
+
+        <!-- Right 9 Cols: 6 Bakelite Rotary Dials -->
+        <div class="md:col-span-9 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+
+          <!-- Knob 1: Tape Saturation / Warmth -->
+          <div class="recessed-bay rounded-xl p-2.5 knob-wrapper" data-param="saturation" data-min="0" data-max="100" data-value="35" data-default="35">
+            <span class="font-plate text-[11px] text-amber-200 tracking-wider">TAPE WARMTH</span>
+            <div class="knob-dial-ring my-1">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 80 80">
+                <g stroke="#d6cbb5" stroke-width="1.5" opacity="0.7">
+                  <line x1="14" y1="62" x2="19" y2="58" />
+                  <line x1="8" y1="40" x2="14" y2="40" />
+                  <line x1="16" y1="18" x2="21" y2="22" />
+                  <line x1="40" y1="7" x2="40" y2="13" />
+                  <line x1="64" y1="18" x2="59" y2="22" />
+                  <line x1="72" y1="40" x2="66" y2="40" />
+                  <line x1="66" y1="62" x2="61" y2="58" />
+                </g>
+              </svg>
+              <div class="bakelite-knob" tabindex="0"></div>
+            </div>
+            <span class="knob-value font-mono text-xs text-amber-400 font-bold">35%</span>
+            <span class="text-[9px] text-stone-400">SATURATION</span>
+          </div>
+
+          <!-- Knob 2: Vintage EQ / Tone -->
+          <div class="recessed-bay rounded-xl p-2.5 knob-wrapper" data-param="tone" data-min="0" data-max="100" data-value="55" data-default="55">
+            <span class="font-plate text-[11px] text-amber-200 tracking-wider">VINTAGE TONE</span>
+            <div class="knob-dial-ring my-1">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 80 80">
+                <g stroke="#d6cbb5" stroke-width="1.5" opacity="0.7">
+                  <line x1="14" y1="62" x2="19" y2="58" />
+                  <line x1="8" y1="40" x2="14" y2="40" />
+                  <line x1="16" y1="18" x2="21" y2="22" />
+                  <line x1="40" y1="7" x2="40" y2="13" />
+                  <line x1="64" y1="18" x2="59" y2="22" />
+                  <line x1="72" y1="40" x2="66" y2="40" />
+                  <line x1="66" y1="62" x2="61" y2="58" />
+                </g>
+              </svg>
+              <div class="bakelite-knob" tabindex="0"></div>
+            </div>
+            <span class="knob-value font-mono text-xs text-amber-400 font-bold">55%</span>
+            <span class="text-[9px] text-stone-400">WARM / BRIGHT</span>
+          </div>
+
+          <!-- Knob 3: Spring Reverb / Tape Echo -->
+          <div class="recessed-bay rounded-xl p-2.5 knob-wrapper" data-param="echo" data-min="0" data-max="100" data-value="25" data-default="25">
+            <span class="font-plate text-[11px] text-amber-200 tracking-wider">SPRING ECHO</span>
+            <div class="knob-dial-ring my-1">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 80 80">
+                <g stroke="#d6cbb5" stroke-width="1.5" opacity="0.7">
+                  <line x1="14" y1="62" x2="19" y2="58" />
+                  <line x1="8" y1="40" x2="14" y2="40" />
+                  <line x1="16" y1="18" x2="21" y2="22" />
+                  <line x1="40" y1="7" x2="40" y2="13" />
+                  <line x1="64" y1="18" x2="59" y2="22" />
+                  <line x1="72" y1="40" x2="66" y2="40" />
+                  <line x1="66" y1="62" x2="61" y2="58" />
+                </g>
+              </svg>
+              <div class="bakelite-knob" tabindex="0"></div>
+            </div>
+            <span class="knob-value font-mono text-xs text-amber-400 font-bold">25%</span>
+            <span class="text-[9px] text-stone-400">SLAPBACK / TANK</span>
+          </div>
+
+          <!-- Knob 4: Tape Hiss & Vinyl Crackle -->
+          <div class="recessed-bay rounded-xl p-2.5 knob-wrapper" data-param="noise" data-min="0" data-max="100" data-value="20" data-default="20">
+            <span class="font-plate text-[11px] text-amber-200 tracking-wider">TAPE HISS / AGE</span>
+            <div class="knob-dial-ring my-1">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 80 80">
+                <g stroke="#d6cbb5" stroke-width="1.5" opacity="0.7">
+                  <line x1="14" y1="62" x2="19" y2="58" />
+                  <line x1="8" y1="40" x2="14" y2="40" />
+                  <line x1="16" y1="18" x2="21" y2="22" />
+                  <line x1="40" y1="7" x2="40" y2="13" />
+                  <line x1="64" y1="18" x2="59" y2="22" />
+                  <line x1="72" y1="40" x2="66" y2="40" />
+                  <line x1="66" y1="62" x2="61" y2="58" />
+                </g>
+              </svg>
+              <div class="bakelite-knob" tabindex="0"></div>
+            </div>
+            <span class="knob-value font-mono text-xs text-amber-400 font-bold">20%</span>
+            <span class="text-[9px] text-stone-400">HISS + CRACKLE</span>
+          </div>
+
+          <!-- Knob 5: Motor Pitch / Tape Speed -->
+          <div class="recessed-bay rounded-xl p-2.5 knob-wrapper" data-param="speed" data-min="50" data-max="150" data-value="100" data-default="100">
+            <span class="font-plate text-[11px] text-amber-200 tracking-wider">TAPE SPEED</span>
+            <div class="knob-dial-ring my-1">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 80 80">
+                <g stroke="#d6cbb5" stroke-width="1.5" opacity="0.7">
+                  <line x1="14" y1="62" x2="19" y2="58" />
+                  <line x1="8" y1="40" x2="14" y2="40" />
+                  <line x1="16" y1="18" x2="21" y2="22" />
+                  <line x1="40" y1="7" x2="40" y2="13" />
+                  <line x1="64" y1="18" x2="59" y2="22" />
+                  <line x1="72" y1="40" x2="66" y2="40" />
+                  <line x1="66" y1="62" x2="61" y2="58" />
+                </g>
+              </svg>
+              <div class="bakelite-knob" tabindex="0"></div>
+            </div>
+            <span class="knob-value font-mono text-xs text-amber-400 font-bold">1.00x</span>
+            <span class="text-[9px] text-stone-400">MOTOR PITCH</span>
+          </div>
+
+          <!-- Knob 6: Master Output Gain -->
+          <div class="recessed-bay rounded-xl p-2.5 knob-wrapper" data-param="gain" data-min="0" data-max="150" data-value="100" data-default="100">
+            <span class="font-plate text-[11px] text-amber-200 tracking-wider">MASTER GAIN</span>
+            <div class="knob-dial-ring my-1">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 80 80">
+                <g stroke="#d6cbb5" stroke-width="1.5" opacity="0.7">
+                  <line x1="14" y1="62" x2="19" y2="58" />
+                  <line x1="8" y1="40" x2="14" y2="40" />
+                  <line x1="16" y1="18" x2="21" y2="22" />
+                  <line x1="40" y1="7" x2="40" y2="13" />
+                  <line x1="64" y1="18" x2="59" y2="22" />
+                  <line x1="72" y1="40" x2="66" y2="40" />
+                  <line x1="66" y1="62" x2="61" y2="58" />
+                </g>
+              </svg>
+              <div class="bakelite-knob" tabindex="0"></div>
+            </div>
+            <span class="knob-value font-mono text-xs text-amber-400 font-bold">100%</span>
+            <span class="text-[9px] text-stone-400">OUTPUT LEVEL</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Non-Blocking Vintage Notification Toast -->
+    <div id="toastBanner" class="fixed bottom-4 right-4 z-50 hidden bg-stone-900/95 border-2 border-amber-500/70 text-amber-200 px-4 py-3 rounded-xl shadow-2xl max-w-sm text-xs">
+      <div class="flex items-start gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 mt-1 shrink-0"></span>
+        <p id="toastMessage" class="leading-relaxed"></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * AMPEX-55 Vintage 1950s Magnetic Tape & Effects Console
+     * Complete single-file Web Audio API studio with recording, loading,
+     * real-time DSP effects, CRT oscilloscope, interactive waveform scrubbing,
+     * and offline WAV rendering with baked-in analog effects.
+     */
+    (() => {
+      // ==========================================
+      // 1. STATE & PARAMETERS
+      // ==========================================
+      const state = {
+        audioCtx: null,
+        audioBuffer: null,       // Decoded AudioBuffer of recorded or loaded audio
+        trackName: 'UNTITLED_REEL_01',
+        isRecording: false,
+        isPlaying: false,
+        isPaused: false,
+        isLooping: false,
+        playbackOffset: 0,       // Current position in seconds (in buffer time)
+        playStartTime: 0,        // AudioContext.currentTime when playback started
+        sourceNode: null,        // Active AudioBufferSourceNode
+
+        // Microphone Recording Nodes
+        mediaStream: null,
+        micSourceNode: null,
+        recorderNode: null,
+        recordedChunksL: [],
+        recordedChunksR: [],
+        recordingSampleRate: 44100,
+        recordingStartTime: 0,
+
+        // Real-time DSP Effect Parameters
+        fxEnabled: true,
+        radioFilter: false,
+        monitorMic: false,
+        params: {
+          saturation: 35,        // 0 - 100
+          tone: 55,              // 0 - 100
+          echo: 25,              // 0 - 100
+          noise: 20,             // 0 - 100
+          speed: 100,            // 50 - 150 (%)
+          gain: 100              // 0 - 150 (%)
+        },
+
+        // Real-time Web Audio Graph Nodes
+        nodes: {
+          inputBus: null,
+          preAnalyser: null,     // Input VU meter
+          postAnalyser: null,    // Output VU meter + CRT Oscilloscope
+          saturationNode: null,
+          lowShelfFilter: null,
+          highShelfFilter: null,
+          radioBandpass: null,
+          dryGain: null,
+          delayNode: null,
+          delayFeedback: null,
+          delayFilter: null,
+          wetEchoGain: null,
+          springConvolver: null,
+          springGain: null,
+          noiseSource: null,
+          noiseGain: null,
+          masterGain: null,
+          monitorGain: null
+        },
+
+        // Cached Waveform Peaks for Fast Rendering
+        waveformPeaks: []
+      };
+
+      // ==========================================
+      // 2. DOM REFERENCES
+      // ==========================================
+      const dom = {
+        consoleRoot: document.getElementById('consoleRoot'),
+        recJewel: document.getElementById('recJewel'),
+        statusReadout: document.getElementById('statusReadout'),
+        timeCounter: document.getElementById('timeCounter'),
+        trackInfoLabel: document.getElementById('trackInfoLabel'),
+        audioFileInput: document.getElementById('audioFileInput'),
+        exportWavBtn: document.getElementById('exportWavBtn'),
+
+        // Transport Buttons
+        recordBtn: document.getElementById('recordBtn'),
+        playBtn: document.getElementById('playBtn'),
+        pauseBtn: document.getElementById('pauseBtn'),
+        stopBtn: document.getElementById('stopBtn'),
+        loopBtn: document.getElementById('loopBtn'),
+        loopLabel: document.getElementById('loopLabel'),
+
+        // Reels & VU Needles
+        leftReel: document.getElementById('leftReel'),
+        rightReel: document.getElementById('rightReel'),
+        vuNeedleLeft: document.getElementById('vuNeedleLeft'),
+        vuNeedleRight: document.getElementById('vuNeedleRight'),
+
+        // Canvases
+        scopeCanvas: document.getElementById('scopeCanvas'),
+        waveformCanvas: document.getElementById('waveformCanvas'),
+        waveformContainer: document.getElementById('waveformContainer'),
+
+        // Switches & Knobs
+        fxBypassSwitch: document.getElementById('fxBypassSwitch'),
+        radioFilterSwitch: document.getElementById('radioFilterSwitch'),
+        monitorSwitch: document.getElementById('monitorSwitch'),
+        resetDialsBtn: document.getElementById('resetDialsBtn'),
+        knobWrappers: document.querySelectorAll('.knob-wrapper'),
+
+        // Toast
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage')
+      };
+
+      let toastTimer = null;
+      function showToast(msg, duration = 4000) {
+        dom.toastMessage.textContent = msg;
+        dom.toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          dom.toastBanner.classList.add('hidden');
+        }, duration);
+      }
+
+      function setStatus(text) {
+        dom.statusReadout.textContent = text;
+      }
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) sec = 0;
+        const mins = Math.floor(sec / 60);
+        const secs = Math.floor(sec % 60);
+        const tenths = Math.floor((sec % 1) * 10);
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${tenths}`;
+      }
+
+      // ==========================================
+      // 3. WEB AUDIO API ENGINE & ANALOG DSP GRAPH
+      // ==========================================
+      function ensureAudioContext() {
+        if (!state.audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          state.audioCtx = new AudioContextClass();
+          buildRealtimeDSPGraph(state.audioCtx);
+        }
+        if (state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume();
+        }
+        return state.audioCtx;
+      }
+
+      /**
+       * Creates a warm tube/tape saturation curve for WaveShaperNode
+       */
+      function makeTapeSaturationCurve(amount) {
+        const samples = 44100;
+        const curve = new Float32Array(samples);
+        // Subtle warmth even at 0, rich harmonic compression at 100
+        const k = 1 + (amount / 100) * 18;
+        const norm = Math.tanh(k);
+        for (let i = 0; i < samples; i++) {
+          const x = (i * 2) / samples - 1;
+          // Asymmetric tube-like soft clipping
+          const shaped = Math.tanh(x * k + 0.08 * x * x) / norm;
+          curve[i] = shaped;
+        }
+        return curve;
+      }
+
+      /**
+       * Generates a synthesized vintage spring reverb impulse response
+       */
+      function createSpringImpulseResponse(ctx, duration = 1.4, decay = 3.2) {
+        const rate = ctx.sampleRate;
+        const length = Math.floor(rate * duration);
+        const impulse = ctx.createBuffer(2, length, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < length; i++) {
+            const t = i / rate;
+            // Metallic spring dispersion chirps + exponential decay
+            const env = Math.pow(1 - i / length, decay);
+            const springMod = Math.sin(t * 210 + Math.sin(t * 45) * 4) * 0.35;
+            const noise = (Math.random() * 2 - 1);
+            data[i] = (noise * 0.7 + springMod) * env;
+          }
+        }
+        return impulse;
+      }
+
+      /**
+       * Generates a looping buffer of authentic 1950s tape hiss + warm vinyl crackle
+       */
+      function createVintageNoiseBuffer(ctx, seconds = 6) {
+        const rate = ctx.sampleRate;
+        const length = rate * seconds;
+        const buffer = ctx.createBuffer(2, length, rate);
+
+        for (let ch = 0; ch < 2; ch++) {
+          const data = buffer.getChannelData(ch);
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < length; i++) {
+            const white = Math.random() * 2 - 1;
+            // Paul Kellet's pink noise filter for warm magnetic tape hiss
+            b0 = 0.99886 * b0 + white * 0.0555179;
+            b1 = 0.99332 * b1 + white * 0.0750759;
+            b2 = 0.96900 * b2 + white * 0.1538520;
+            b3 = 0.86650 * b3 + white * 0.3104856;
+            b4 = 0.55000 * b4 + white * 0.5329522;
+            b5 = -0.7616 * b5 - white * 0.0168980;
+            let sample = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.025;
+            b6 = white * 0.115926;
+
+            // Occasional subtle dust pop / vinyl crackle
+            if (Math.random() < 0.00045) {
+              sample += (Math.random() * 2 - 1) * (0.28 + Math.random() * 0.35);
+            }
+            data[i] = sample;
+          }
+        }
+        return buffer;
+      }
+
+      /**
+       * Builds the real-time Web Audio DSP routing graph
+       */
+      function buildRealtimeDSPGraph(ctx) {
+        const n = state.nodes;
+
+        n.inputBus = ctx.createGain();
+        n.preAnalyser = ctx.createAnalyser();
+        n.preAnalyser.fftSize = 1024;
+
+        n.postAnalyser = ctx.createAnalyser();
+        n.postAnalyser.fftSize = 2048;
+
+        // Tape Saturation
+        n.saturationNode = ctx.createWaveShaper();
+        n.saturationNode.oversample = '4x';
+
+        // Vintage EQ (Low warmth + High rolloff/boost)
+        n.lowShelfFilter = ctx.createBiquadFilter();
+        n.lowShelfFilter.type = 'lowshelf';
+        n.lowShelfFilter.frequency.value = 180;
+
+        n.highShelfFilter = ctx.createBiquadFilter();
+        n.highShelfFilter.type = 'highshelf';
+        n.highShelfFilter.frequency.value = 3400;
+
+        // Optional 1954 AM Radio Bandpass Character
+        n.radioBandpass = ctx.createBiquadFilter();
+        n.radioBandpass.type = 'bandpass';
+        n.radioBandpass.frequency.value = 1350;
+        n.radioBandpass.Q.value = 0.85;
+
+        // Tape Slapback Echo + Spring Reverb
+        n.dryGain = ctx.createGain();
+        n.delayNode = ctx.createDelay(1.0);
+        n.delayNode.delayTime.value = 0.165; // Classic 165ms 1950s slapback tape delay
+
+        n.delayFeedback = ctx.createGain();
+        n.delayFeedback.gain.value = 0.28;
+
+        n.delayFilter = ctx.createBiquadFilter();
+        n.delayFilter.type = 'lowpass';
+        n.delayFilter.frequency.value = 2400;
+
+        n.wetEchoGain = ctx.createGain();
+
+        n.springConvolver = ctx.createConvolver();
+        n.springConvolver.buffer = createSpringImpulseResponse(ctx);
+        n.springGain = ctx.createGain();
+
+        // Continuous Tape Hiss & Vinyl Crackle Generator
+        n.noiseSource = ctx.createBufferSource();
+        n.noiseSource.buffer = createVintageNoiseBuffer(ctx, 6);
+        n.noiseSource.loop = true;
+        n.noiseGain = ctx.createGain();
+        n.noiseGain.gain.value = 0;
+        n.noiseSource.start();
+
+        // Master Output Gain
+        n.masterGain = ctx.createGain();
+
+        // Wiring: inputBus -> preAnalyser
+        n.inputBus.connect(n.preAnalyser);
+
+        // Echo feedback loop
+        n.delayNode.connect(n.delayFilter);
+        n.delayFilter.connect(n.delayFeedback);
+        n.delayFeedback.connect(n.delayNode);
+        n.delayFilter.connect(n.wetEchoGain);
+
+        // Spring reverb path
+        n.springConvolver.connect(n.springGain);
+
+        // Noise generator -> masterGain
+        n.noiseSource.connect(n.noiseGain);
+        n.noiseGain.connect(n.masterGain);
+
+        // Master -> postAnalyser -> Speakers
+        n.masterGain.connect(n.postAnalyser);
+        n.postAnalyser.connect(ctx.destination);
+
+        reconnectSignalChain();
+        updateDSPParameters();
+      }
+
+      /**
+       * Re-wires active vs bypassed analog effects path cleanly
+       */
+      function reconnectSignalChain() {
+        const n = state.nodes;
+        if (!n.inputBus) return;
+
+        try {
+          n.inputBus.disconnect();
+          n.saturationNode.disconnect();
+          n.lowShelfFilter.disconnect();
+          n.highShelfFilter.disconnect();
+          n.radioBandpass.disconnect();
+          n.dryGain.disconnect();
+          n.wetEchoGain.disconnect();
+          n.springGain.disconnect();
+        } catch (e) {
+          // Ignore disconnect errors on unlinked nodes
+        }
+
+        // Keep input VU meter fed
+        n.inputBus.connect(n.preAnalyser);
+
+        if (!state.fxEnabled) {
+          // Clean Bypass
+          n.inputBus.connect(n.masterGain);
+        } else {
+          // 1950s Analog Signal Chain
+          n.inputBus.connect(n.saturationNode);
+          n.saturationNode.connect(n.lowShelfFilter);
+          n.lowShelfFilter.connect(n.highShelfFilter);
+
+          const postEqNode = state.radioFilter ? n.radioBandpass : n.highShelfFilter;
+          if (state.radioFilter) {
+            n.highShelfFilter.connect(n.radioBandpass);
+          }
+
+          // Dry + Slapback Echo + Spring Reverb
+          postEqNode.connect(n.dryGain);
+          postEqNode.connect(n.delayNode);
+          postEqNode.connect(n.springConvolver);
+
+          n.dryGain.connect(n.masterGain);
+          n.wetEchoGain.connect(n.masterGain);
+          n.springGain.connect(n.masterGain);
+        }
+      }
+
+      /**
+       * Applies current dial values to Web Audio nodes
+       */
+      function updateDSPParameters() {
+        const n = state.nodes;
+        if (!state.audioCtx || !n.masterGain) return;
+        const now = state.audioCtx.currentTime;
+        const p = state.params;
+
+        // 1. Saturation
+        n.saturationNode.curve = makeTapeSaturationCurve(p.saturation);
+
+        // 2. Vintage EQ Tone (0 = dark warm muffling, 50 = balanced vintage, 100 = bright presence)
+        const toneNorm = (p.tone - 50) / 50; // -1 to +1
+        n.lowShelfFilter.gain.setTargetAtTime(4.5 - toneNorm * 3.5, now, 0.02);
+        n.highShelfFilter.gain.setTargetAtTime(toneNorm * 9 - 2.5, now, 0.02);
+
+        // 3. Spring Reverb & Slapback Echo
+        const echoAmt = p.echo / 100;
+        n.dryGain.gain.setTargetAtTime(1.0, now, 0.02);
+        n.wetEchoGain.gain.setTargetAtTime(echoAmt * 0.45, now, 0.02);
+        n.springGain.gain.setTargetAtTime(echoAmt * 0.55, now, 0.02);
+
+        // 4. Tape Hiss & Vinyl Crackle (audible when playing, recording, or when FX enabled & hiss > 0)
+        const noiseAmt = state.fxEnabled ? Math.pow(p.noise / 100, 1.5) * 0.55 : 0;
+        const activeTransportMultiplier = (state.isPlaying || state.isRecording) ? 1.0 : 0.18;
+        n.noiseGain.gain.setTargetAtTime(noiseAmt * activeTransportMultiplier, now, 0.05);
+
+        // 5. Playback Speed / Pitch
+        const rate = p.speed / 100;
+        if (state.sourceNode) {
+          state.sourceNode.playbackRate.setTargetAtTime(rate, now, 0.02);
+        }
+        updateReelAnimationSpeed(rate);
+
+        // 6. Master Output Gain
+        const outGain = p.gain / 100;
+        n.masterGain.gain.setTargetAtTime(outGain, now, 0.02);
+      }
+
+      // ==========================================
+      // 4. MICROPHONE RECORDING (WEB AUDIO API)
+      // ==========================================
+      async function startRecording() {
+        if (state.isRecording) return;
+        if (state.isPlaying) stopPlayback();
+
+        const ctx = ensureAudioContext();
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            }
+          });
+
+          state.mediaStream = stream;
+          state.recordingSampleRate = ctx.sampleRate;
+          state.recordedChunksL = [];
+          state.recordedChunksR = [];
+
+          state.micSourceNode = ctx.createMediaStreamSource(stream);
+
+          // ScriptProcessorNode captures raw uncompressed PCM samples reliably across all browsers
+          const bufferSize = 4096;
+          state.recorderNode = ctx.createScriptProcessor(bufferSize, 2, 2);
+
+          state.recorderNode.onaudioprocess = (e) => {
+            if (!state.isRecording) return;
+            const left = e.inputBuffer.getChannelData(0);
+            const right = e.inputBuffer.numberOfChannels > 1
+              ? e.inputBuffer.getChannelData(1)
+              : left;
+            state.recordedChunksL.push(new Float32Array(left));
+            state.recordedChunksR.push(new Float32Array(right));
+          };
+
+          // Route mic to preAnalyser (VU meter) & recorderNode
+          state.micSourceNode.connect(state.nodes.preAnalyser);
+          state.micSourceNode.connect(state.recorderNode);
+
+          // Silent keep-alive connection so onaudioprocess fires without feedback
+          const silentGain = ctx.createGain();
+          silentGain.gain.value = 0;
+          state.recorderNode.connect(silentGain);
+          silentGain.connect(ctx.destination);
+
+          // Optional live mic monitoring through DSP chain (only if user toggled Monitor ON)
+          if (state.monitorMic) {
+            state.micSourceNode.connect(state.nodes.inputBus);
+          }
+
+          state.isRecording = true;
+          state.recordingStartTime = ctx.currentTime;
+
+          dom.recJewel.classList.add('active');
+          dom.recordBtn.classList.add('active');
+          dom.stopBtn.disabled = false;
+          dom.playBtn.disabled = true;
+          dom.pauseBtn.disabled = true;
+
+          setStatus('ON AIR // RECORDING TO TAPE');
+          updateReelAnimationSpeed(1.0);
+          updateDSPParameters();
+          showToast('Recording live from microphone. Press STOP when finished.');
+        } catch (err) {
+          console.error('Microphone error:', err);
+          setStatus('ERR // MIC ACCESS DENIED');
+          showToast('Could not access microphone. Please allow microphone permissions or load an audio file.');
+        }
+      }
+
+      function stopRecording() {
+        if (!state.isRecording) return;
+        state.isRecording = false;
+
+        dom.recJewel.classList.remove('active');
+        dom.recordBtn.classList.remove('active');
+
+        if (state.recorderNode) {
+          state.recorderNode.disconnect();
+          state.recorderNode = null;
+        }
+        if (state.micSourceNode) {
+          state.micSourceNode.disconnect();
+          state.micSourceNode = null;
+        }
+        if (state.mediaStream) {
+          state.mediaStream.getTracks().forEach(t => t.stop());
+          state.mediaStream = null;
+        }
+
+        // Merge recorded PCM chunks into an AudioBuffer
+        const totalLength = state.recordedChunksL.reduce((acc, chunk) => acc + chunk.length, 0);
+        if (totalLength > 0) {
+          const ctx = ensureAudioContext();
+          const newBuffer = ctx.createBuffer(2, totalLength, state.recordingSampleRate);
+          const chL = newBuffer.getChannelData(0);
+          const chR = newBuffer.getChannelData(1);
+          let offset = 0;
+          for (let i = 0; i < state.recordedChunksL.length; i++) {
+            chL.set(state.recordedChunksL[i], offset);
+            chR.set(state.recordedChunksR[i], offset);
+            offset += state.recordedChunksL[i].length;
+          }
+
+          const timestamp = new Date().toTimeString().slice(0, 5).replace(':', '');
+          loadBufferIntoDeck(newBuffer, `MIC_TAKE_${timestamp}`);
+          showToast(`Recorded ${newBuffer.duration.toFixed(1)}s to magnetic tape!`);
+        } else {
+          setStatus('READY // NO AUDIO CAPTURED');
+        }
+
+        updateReelAnimationSpeed(0);
+        updateDSPParameters();
+      }
+
+      // ==========================================
+      // 5. FILE LOADING & PLAYBACK TRANSPORT
+      // ==========================================
+      function loadBufferIntoDeck(buffer, name) {
+        state.audioBuffer = buffer;
+        state.trackName = name;
+        state.playbackOffset = 0;
+        state.isPlaying = false;
+        state.isPaused = false;
+
+        computeWaveformPeaks(buffer);
+        drawStaticWaveform();
+
+        dom.playBtn.disabled = false;
+        dom.pauseBtn.disabled = true;
+        dom.stopBtn.disabled = false;
+        dom.exportWavBtn.disabled = false;
+
+        dom.trackInfoLabel.textContent = `${name} (${buffer.duration.toFixed(1)}s // ${buffer.sampleRate}Hz)`;
+        dom.timeCounter.textContent = `00:00.0 / ${formatTime(buffer.duration)}`;
+        setStatus(`TAPE LOADED // ${name.slice(0, 18)}`);
+      }
+
+      async function handleAudioFile(file) {
+        if (!file) return;
+        if (state.isRecording) stopRecording();
+        if (state.isPlaying) stopPlayback();
+
+        const ctx = ensureAudioContext();
+        setStatus('THREADING TAPE // DECODING...');
+        try {
+          const arrayBuffer = await file.arrayBuffer();
+          const decoded = await ctx.decodeAudioData(arrayBuffer);
+          const cleanName = file.name.replace(/\.[^/.]+$/, '').toUpperCase();
+          loadBufferIntoDeck(decoded, cleanName);
+          showToast(`Loaded "${file.name}" onto the tape deck.`);
+        } catch (err) {
+          console.error('Audio decode error:', err);
+          setStatus('ERR // UNSUPPORTED AUDIO');
+          showToast('Unable to decode that audio file. Please try WAV, MP3, OGG, or M4A.');
+        }
+      }
+
+      function startPlayback() {
+        if (!state.audioBuffer || state.isPlaying) return;
+        if (state.isRecording) stopRecording();
+
+        const ctx = ensureAudioContext();
+
+        // If at end of track, restart from beginning
+        if (state.playbackOffset >= state.audioBuffer.duration - 0.05) {
+          state.playbackOffset = 0;
+        }
+
+        const source = ctx.createBufferSource();
+        source.buffer = state.audioBuffer;
+        source.loop = state.isLooping;
+        const rate = state.params.speed / 100;
+        source.playbackRate.value = rate;
+
+        source.connect(state.nodes.inputBus);
+
+        source.onended = () => {
+          // Only trigger natural stop if this source wasn't manually stopped/scrubbed
+          if (state.sourceNode === source && state.isPlaying && !state.isLooping) {
+            state.isPlaying = false;
+            state.isPaused = false;
+            state.playbackOffset = 0;
+            state.sourceNode = null;
+            updateTransportButtonsUI();
+            updateReelAnimationSpeed(0);
+            updateDSPParameters();
+            setStatus('STOPPED // END OF REEL');
+          }
+        };
+
+        state.sourceNode = source;
+        state.playStartTime = ctx.currentTime;
+        state.isPlaying = true;
+        state.isPaused = false;
+
+        source.start(0, state.playbackOffset);
+
+        updateTransportButtonsUI();
+        updateReelAnimationSpeed(rate);
+        updateDSPParameters();
+        setStatus('PLAYING // 7.5 IPS ANALOG OUT');
+      }
+
+      function pausePlayback() {
+        if (!state.isPlaying || !state.sourceNode) return;
+        const ctx = state.audioCtx;
+        const rate = state.params.speed / 100;
+        const elapsed = (ctx.currentTime - state.playStartTime) * rate;
+        state.playbackOffset = (state.playbackOffset + elapsed) % state.audioBuffer.duration;
+
+        const oldSource = state.sourceNode;
+        state.sourceNode = null;
+        try { oldSource.stop(); } catch (e) {}
+
+        state.isPlaying = false;
+        state.isPaused = true;
+
+        updateTransportButtonsUI();
+        updateReelAnimationSpeed(0);
+        updateDSPParameters();
+        setStatus('PAUSED // CAPSTAN ENGAGED');
+      }
+
+      function stopPlayback() {
+        if (state.isRecording) {
+          stopRecording();
+          return;
+        }
+        if (state.sourceNode) {
+          const oldSource = state.sourceNode;
+          state.sourceNode = null;
+          try { oldSource.stop(); } catch (e) {}
+        }
+        state.isPlaying = false;
+        state.isPaused = false;
+        state.playbackOffset = 0;
+
+        updateTransportButtonsUI();
+        updateReelAnimationSpeed(0);
+        updateDSPParameters();
+        drawStaticWaveform();
+        if (state.audioBuffer) {
+          dom.timeCounter.textContent = `00:00.0 / ${formatTime(state.audioBuffer.duration)}`;
+          setStatus('STOPPED // REWOUND TO 00:00');
+        }
+      }
+
+      function scrubToFraction(fraction) {
+        if (!state.audioBuffer) return;
+        const clamped = Math.max(0, Math.min(0.999, fraction));
+        const wasPlaying = state.isPlaying;
+
+        if (state.sourceNode) {
+          const oldSource = state.sourceNode;
+          state.sourceNode = null;
+          try { oldSource.stop(); } catch (e) {}
+          state.isPlaying = false;
+        }
+
+        state.playbackOffset = clamped * state.audioBuffer.duration;
+        dom.timeCounter.textContent = `${formatTime(state.playbackOffset)} / ${formatTime(state.audioBuffer.duration)}`;
+        drawStaticWaveform();
+
+        if (wasPlaying) {
+          startPlayback();
+        }
+      }
+
+      function updateTransportButtonsUI() {
+        dom.playBtn.classList.toggle('active', state.isPlaying);
+        dom.pauseBtn.classList.toggle('active', state.isPaused);
+        dom.playBtn.disabled = !state.audioBuffer || state.isPlaying;
+        dom.pauseBtn.disabled = !state.isPlaying;
+        dom.stopBtn.disabled = !state.audioBuffer && !state.isRecording;
+      }
+
+      function updateReelAnimationSpeed(rate) {
+        if (!rate || rate <= 0) {
+          dom.leftReel.classList.remove('reel-spinning');
+          dom.rightReel.classList.remove('reel-spinning');
+        } else {
+          const durationSec = (3.2 / rate).toFixed(2) + 's';
+          dom.leftReel.style.setProperty('--reel-duration', durationSec);
+          dom.rightReel.style.setProperty('--reel-duration', durationSec);
+          dom.leftReel.classList.add('reel-spinning');
+          dom.rightReel.classList.add('reel-spinning');
+        }
+      }
+
+      // ==========================================
+      // 6. OFFLINE RENDER & WAV FILE EXPORT (WITH FX)
+      // ==========================================
+      async function exportProcessedWav() {
+        if (!state.audioBuffer) return;
+
+        dom.exportWavBtn.disabled = true;
+        setStatus('MASTERING // RENDERING 50s FX...');
+        showToast('Rendering audio through vacuum-tube effects chain to WAV...');
+
+        try {
+          const srcBuf = state.audioBuffer;
+          const rate = state.params.speed / 100;
+          // Add 1.2s tail for spring reverb & slapback echo decay if FX enabled
+          const tailSeconds = state.fxEnabled && state.params.echo > 0 ? 1.2 : 0.05;
+          const outDuration = (srcBuf.duration / rate) + tailSeconds;
+          const sampleRate = srcBuf.sampleRate;
+          const outLength = Math.ceil(outDuration * sampleRate);
+
+          const offlineCtx = new OfflineAudioContext(2, outLength, sampleRate);
+
+          // Source
+          const source = offlineCtx.createBufferSource();
+          source.buffer = srcBuf;
+          source.playbackRate.value = rate;
+
+          const masterGain = offlineCtx.createGain();
+          masterGain.gain.value = state.params.gain / 100;
+          masterGain.connect(offlineCtx.destination);
+
+          if (!state.fxEnabled) {
+            source.connect(masterGain);
+          } else {
+            // Replicate 1950s DSP graph offline
+            const sat = offlineCtx.createWaveShaper();
+            sat.oversample = '4x';
+            sat.curve = makeTapeSaturationCurve(state.params.saturation);
+
+            const lowShelf = offlineCtx.createBiquadFilter();
+            lowShelf.type = 'lowshelf';
+            lowShelf.frequency.value = 180;
+            const toneNorm = (state.params.tone - 50) / 50;
+            lowShelf.gain.value = 4.5 - toneNorm * 3.5;
+
+            const highShelf = offlineCtx.createBiquadFilter();
+            highShelf.type = 'highshelf';
+            highShelf.frequency.value = 3400;
+            highShelf.gain.value = toneNorm * 9 - 2.5;
+
+            source.connect(sat);
+            sat.connect(lowShelf);
+            lowShelf.connect(highShelf);
+
+            let postEq = highShelf;
+            if (state.radioFilter) {
+              const bp = offlineCtx.createBiquadFilter();
+              bp.type = 'bandpass';
+              bp.frequency.value = 1350;
+              bp.Q.value = 0.85;
+              highShelf.connect(bp);
+              postEq = bp;
+            }
+
+            // Dry
+            const dry = offlineCtx.createGain();
+            dry.gain.value = 1.0;
+            postEq.connect(dry);
+            dry.connect(masterGain);
+
+            // Slapback Delay
+            const echoAmt = state.params.echo / 100;
+            const delay = offlineCtx.createDelay(1.0);
+            delay.delayTime.value = 0.165;
+            const fb = offlineCtx.createGain();
+            fb.gain.value = 0.28;
+            const dFilter = offlineCtx.createBiquadFilter();
+            dFilter.type = 'lowpass';
+            dFilter.frequency.value = 2400;
+            const wetEcho = offlineCtx.createGain();
+            wetEcho.gain.value = echoAmt * 0.45;
+
+            postEq.connect(delay);
+            delay.connect(dFilter);
+            dFilter.connect(fb);
+            fb.connect(delay);
+            dFilter.connect(wetEcho);
+            wetEcho.connect(masterGain);
+
+            // Spring Reverb
+            const conv = offlineCtx.createConvolver();
+            conv.buffer = createSpringImpulseResponse(offlineCtx);
+            const wetSpring = offlineCtx.createGain();
+            wetSpring.gain.value = echoAmt * 0.55;
+            postEq.connect(conv);
+            conv.connect(wetSpring);
+            wetSpring.connect(masterGain);
+
+            // Tape Hiss & Vinyl Crackle
+            if (state.params.noise > 0) {
+              const noiseSrc = offlineCtx.createBufferSource();
+              noiseSrc.buffer = createVintageNoiseBuffer(offlineCtx, 6);
+              noiseSrc.loop = true;
+              const nGain = offlineCtx.createGain();
+              nGain.gain.value = Math.pow(state.params.noise / 100, 1.5) * 0.55;
+              noiseSrc.connect(nGain);
+              nGain.connect(masterGain);
+              noiseSrc.start(0);
+            }
+          }
+
+          source.start(0);
+          const renderedBuffer = await offlineCtx.startRendering();
+          const wavBlob = audioBufferToWavBlob(renderedBuffer);
+
+          // Trigger Download
+          const url = URL.createObjectURL(wavBlob);
+          const a = document.createElement('a');
+          a.style.display = 'none';
+          a.href = url;
+          a.download = `${state.trackName}_1950s_MASTER.wav`;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }, 200);
+
+          setStatus('MASTER SAVED // WAV EXPORTED');
+          showToast(`Saved "${state.trackName}_1950s_MASTER.wav" to your downloads!`);
+        } catch (err) {
+          console.error('WAV export failed:', err);
+          setStatus('ERR // MASTERING FAILED');
+          showToast('Error exporting WAV file.');
+        } finally {
+          dom.exportWavBtn.disabled = false;
+        }
+      }
+
+      /**
+       * Encodes a stereo AudioBuffer into a standard 16-bit PCM WAV Blob
+       */
+      function audioBufferToWavBlob(buffer) {
+        const numChannels = buffer.numberOfChannels;
+        const sampleRate = buffer.sampleRate;
+        const format = 1; // PCM
+        const bitDepth = 16;
+
+        const left = buffer.getChannelData(0);
+        const right = numChannels > 1 ? buffer.getChannelData(1) : left;
+        const samples = left.length;
+        const blockAlign = numChannels * (bitDepth / 8);
+        const byteRate = sampleRate * blockAlign;
+        const dataSize = samples * blockAlign;
+        const bufferLength = 44 + dataSize;
+
+        const arrayBuffer = new ArrayBuffer(bufferLength);
+        const view = new DataView(arrayBuffer);
+
+        function writeString(offset, str) {
+          for (let i = 0; i < str.length; i++) {
+            view.setUint8(offset + i, str.charCodeAt(i));
+          }
+        }
+
+        writeString(0, 'RIFF');
+        view.setUint32(4, 36 + dataSize, true);
+        writeString(8, 'WAVE');
+        writeString(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, format, true);
+        view.setUint16(22, numChannels, true);
+        view.setUint32(24, sampleRate, true);
+        view.setUint32(28, byteRate, true);
+        view.setUint16(32, blockAlign, true);
+        view.setUint16(34, bitDepth, true);
+        writeString(36, 'data');
+        view.setUint32(40, dataSize, true);
+
+        let offset = 44;
+        for (let i = 0; i < samples; i++) {
+          const sL = Math.max(-1, Math.min(1, left[i]));
+          view.setInt16(offset, sL < 0 ? sL * 0x8000 : sL * 0x7FFF, true);
+          offset += 2;
+          if (numChannels > 1) {
+            const sR = Math.max(-1, Math.min(1, right[i]));
+            view.setInt16(offset, sR < 0 ? sR * 0x8000 : sR * 0x7FFF, true);
+            offset += 2;
+          }
+        }
+
+        return new Blob([arrayBuffer], { type: 'audio/wav' });
+      }
+
+      // ==========================================
+      // 7. OSCILLOSCOPE, WAVEFORM & VU METER VISUALS
+      // ==========================================
+      function resizeCanvases() {
+        [dom.scopeCanvas, dom.waveformCanvas].forEach(canvas => {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+          canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        });
+        drawStaticWaveform();
+      }
+
+      function computeWaveformPeaks(buffer) {
+        const channelData = buffer.getChannelData(0);
+        const buckets = 320;
+        const blockSize = Math.max(1, Math.floor(channelData.length / buckets));
+        const peaks = new Float32Array(buckets);
+
+        for (let i = 0; i < buckets; i++) {
+          let max = 0;
+          const start = i * blockSize;
+          const end = Math.min(channelData.length, start + blockSize);
+          for (let j = start; j < end; j += 4) {
+            const val = Math.abs(channelData[j]);
+            if (val > max) max = val;
+          }
+          peaks[i] = max;
+        }
+        state.waveformPeaks = peaks;
+      }
+
+      function drawStaticWaveform() {
+        const canvas = dom.waveformCanvas;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Draw CRT Graticule Grid
+        ctx.strokeStyle = 'rgba(255, 174, 52, 0.12)';
+        ctx.lineWidth = 1;
+        const cols = 12;
+        const rows = 4;
+        for (let c = 1; c < cols; c++) {
+          const x = (w / cols) * c;
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let r = 1; r < rows; r++) {
+          const y = (h / rows) * r;
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Center Zero Line
+        ctx.strokeStyle = 'rgba(255, 174, 52, 0.28)';
+        ctx.beginPath();
+        ctx.moveTo(0, h / 2);
+        ctx.lineTo(w, h / 2);
+        ctx.stroke();
+
+        if (!state.audioBuffer || state.waveformPeaks.length === 0) {
+          ctx.fillStyle = 'rgba(255, 190, 85, 0.45)';
+          ctx.font = `${Math.max(12, Math.floor(h * 0.12))}px "Courier Prime", monospace`;
+          ctx.textAlign = 'center';
+          ctx.fillText('[ MAGNETIC TAPE EMPTY — PRESS REC OR LOAD AUDIO ]', w / 2, h / 2 + 4);
+          return;
+        }
+
+        const peaks = state.waveformPeaks;
+        const barWidth = w / peaks.length;
+        const progress = state.audioBuffer.duration > 0
+          ? state.playbackOffset / state.audioBuffer.duration
+          : 0;
+
+        for (let i = 0; i < peaks.length; i++) {
+          const x = i * barWidth;
+          const amp = Math.max(2, peaks[i] * (h * 0.85));
+          const y = (h - amp) / 2;
+          const barFrac = i / peaks.length;
+
+          if (barFrac <= progress) {
+            ctx.fillStyle = '#ffae34';
+            ctx.shadowColor = '#ffae34';
+            ctx.shadowBlur = 6;
+          } else {
+            ctx.fillStyle = 'rgba(57, 255, 136, 0.55)';
+            ctx.shadowBlur = 0;
+          }
+          ctx.fillRect(x, y, Math.max(1.5, barWidth - 1), amp);
+        }
+        ctx.shadowBlur = 0;
+
+        // Glowing Playhead Needle
+        const playheadX = progress * w;
+        ctx.strokeStyle = '#ff3b3b';
+        ctx.lineWidth = 2.5;
+        ctx.shadowColor = '#ff3b3b';
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.moveTo(playheadX, 0);
+        ctx.lineTo(playheadX, h);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+
+      /**
+       * Main 60fps Animation Loop: CRT Oscilloscope, VU Meter Needles, & Playhead Time
+       */
+      function renderAnimationLoop() {
+        requestAnimationFrame(renderAnimationLoop);
+
+        // 1. Update Playback Time & Playhead
+        if (state.isPlaying && state.audioBuffer && state.audioCtx) {
+          const rate = state.params.speed / 100;
+          const elapsed = (state.audioCtx.currentTime - state.playStartTime) * rate;
+          let currentPos = state.playbackOffset + elapsed;
+          if (state.isLooping) {
+            currentPos = currentPos % state.audioBuffer.duration;
+          } else {
+            currentPos = Math.min(state.audioBuffer.duration, currentPos);
+          }
+
+          dom.timeCounter.textContent = `${formatTime(currentPos)} / ${formatTime(state.audioBuffer.duration)}`;
+
+          // Temporarily render playhead at live currentPos
+          const savedOffset = state.playbackOffset;
+          state.playbackOffset = currentPos;
+          drawStaticWaveform();
+          state.playbackOffset = savedOffset;
+        } else if (state.isRecording && state.audioCtx) {
+          const recDur = state.audioCtx.currentTime - state.recordingStartTime;
+          dom.timeCounter.textContent = `REC ${formatTime(recDur)}`;
+        }
+
+        // 2. Render Real-Time CRT Oscilloscope
+        const scope = dom.scopeCanvas;
+        const sCtx = scope.getContext('2d');
+        const sw = scope.width;
+        const sh = scope.height;
+
+        // Subtle phosphor persistence trail
+        sCtx.fillStyle = 'rgba(5, 19, 12, 0.36)';
+        sCtx.fillRect(0, 0, sw, sh);
+
+        // Graticule lines
+        sCtx.strokeStyle = 'rgba(57, 255, 136, 0.14)';
+        sCtx.lineWidth = 1;
+        for (let i = 1; i < 10; i++) {
+          const gx = (sw / 10) * i;
+          sCtx.beginPath(); sCtx.moveTo(gx, 0); sCtx.lineTo(gx, sh); sCtx.stroke();
+        }
+        for (let j = 1; j < 4; j++) {
+          const gy = (sh / 4) * j;
+          sCtx.beginPath(); sCtx.moveTo(0, gy); sCtx.lineTo(sw, gy); sCtx.stroke();
+        }
+
+        // Choose active analyser (postAnalyser during playback, preAnalyser during mic recording)
+        const analyser = state.isRecording
+          ? state.nodes.preAnalyser
+          : (state.nodes.postAnalyser || state.nodes.preAnalyser);
+
+        sCtx.lineWidth = 2.5;
+        sCtx.strokeStyle = state.isRecording ? '#ff5555' : '#39ff88';
+        sCtx.shadowColor = state.isRecording ? '#ff3333' : '#39ff88';
+        sCtx.shadowBlur = 10;
+        sCtx.beginPath();
+
+        if (analyser) {
+          const bufferLen = analyser.fftSize;
+          const timeData = new Uint8Array(bufferLen);
+          analyser.getByteTimeDomainData(timeData);
+
+          const sliceWidth = sw / bufferLen;
+          let x = 0;
+          for (let i = 0; i < bufferLen; i++) {
+            const v = timeData[i] / 128.0;
+            const y = (v * sh) / 2;
+            if (i === 0) sCtx.moveTo(x, y);
+            else sCtx.lineTo(x, y);
+            x += sliceWidth;
+          }
+        } else {
+          // Idle 60Hz subtle tube hum trace
+          const t = performance.now() * 0.004;
+          for (let x = 0; x <= sw; x += 6) {
+            const y = sh / 2 + Math.sin(x * 0.03 + t) * 2.5;
+            if (x === 0) sCtx.moveTo(x, y);
+            else sCtx.lineTo(x, y);
+          }
+        }
+        sCtx.stroke();
+        sCtx.shadowBlur = 0;
+
+        // 3. Update Analog VU Meter Needles (Ballistic physics feel)
+        updateVUNeedle(state.nodes.preAnalyser, dom.vuNeedleLeft);
+        updateVUNeedle(state.nodes.postAnalyser, dom.vuNeedleRight);
+      }
+
+      function updateVUNeedle(analyser, needleEl) {
+        if (!analyser) {
+          needleEl.style.transform = 'rotate(-42deg)';
+          return;
+        }
+        const data = new Uint8Array(analyser.frequencyBinCount);
+        analyser.getByteTimeDomainData(data);
+
+        let sumSquares = 0;
+        for (let i = 0; i < data.length; i++) {
+          const norm = (data[i] - 128) / 128;
+          sumSquares += norm * norm;
+        }
+        const rms = Math.sqrt(sumSquares / data.length);
+        // Convert RMS to VU needle angle (-42 deg resting to +42 deg peak)
+        const dbBoost = Math.min(1, Math.pow(rms * 3.6, 0.72));
+        const angle = -42 + dbBoost * 84;
+        needleEl.style.transform = `rotate(${angle.toFixed(1)}deg)`;
+      }
+
+      // ==========================================
+      // 8. TACTILE BAKELITE KNOBS & SWITCHES
+      // ==========================================
+      function initKnobs() {
+        dom.knobWrappers.forEach(wrapper => {
+          const knob = wrapper.querySelector('.bakelite-knob');
+          const valueDisplay = wrapper.querySelector('.knob-value');
+          const param = wrapper.dataset.param;
+          const min = parseFloat(wrapper.dataset.min);
+          const max = parseFloat(wrapper.dataset.max);
+          let val = parseFloat(wrapper.dataset.value);
+
+          function applyKnobValue(newVal) {
+            val = Math.max(min, Math.min(max, Math.round(newVal)));
+            wrapper.dataset.value = val;
+            state.params[param] = val;
+
+            // Map value to -135 deg .. +135 deg rotation
+            const pct = (val - min) / (max - min);
+            const deg = -135 + pct * 270;
+            knob.style.transform = `rotate(${deg}deg)`;
+
+            if (param === 'speed') {
+              valueDisplay.textContent = `${(val / 100).toFixed(2)}x`;
+            } else {
+              valueDisplay.textContent = `${val}%`;
+            }
+            updateDSPParameters();
+          }
+
+          // Initialize rotation
+          applyKnobValue(val);
+
+          // Mouse & Touch Vertical Dragging
+          let isDragging = false;
+          let startY = 0;
+          let startVal = val;
+
+          const onPointerDown = (e) => {
+            ensureAudioContext();
+            isDragging = true;
+            startY = e.clientY ?? e.touches?.[0]?.clientY ?? 0;
+            startVal = val;
+            document.body.style.cursor = 'ns-resize';
+            e.preventDefault();
+          };
+
+          const onPointerMove = (e) => {
+            if (!isDragging) return;
+            const currentY = e.clientY ?? e.touches?.[0]?.clientY ?? startY;
+            const deltaY = startY - currentY;
+            const range = max - min;
+            const sensitivity = range / 130; // 130px drag = full sweep
+            applyKnobValue(startVal + deltaY * sensitivity);
+          };
+
+          const onPointerUp = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            document.body.style.cursor = '';
+          };
+
+          knob.addEventListener('mousedown', onPointerDown);
+          knob.addEventListener('touchstart', onPointerDown, { passive: false });
+          window.addEventListener('mousemove', onPointerMove);
+          window.addEventListener('touchmove', onPointerMove, { passive: false });
+          window.addEventListener('mouseup', onPointerUp);
+          window.addEventListener('touchend', onPointerUp);
+
+          // Mouse Wheel Support
+          knob.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            ensureAudioContext();
+            const step = (max - min) * 0.04;
+            applyKnobValue(val + (e.deltaY < 0 ? step : -step));
+          }, { passive: false });
+
+          // Double-click to reset single knob
+          knob.addEventListener('dblclick', () => {
+            applyKnobValue(parseFloat(wrapper.dataset.default));
+          });
+
+          // Expose helper for global reset
+          wrapper._resetKnob = () => applyKnobValue(parseFloat(wrapper.dataset.default));
+        });
+      }
+
+      function toggleSwitchElement(el, boolState) {
+        el.classList.toggle('on', boolState);
+        el.setAttribute('aria-checked', String(boolState));
+      }
+
+      // ==========================================
+      // 9. EVENT BINDINGS
+      // ==========================================
+      dom.recordBtn.addEventListener('click', () => {
+        if (state.isRecording) stopRecording();
+        else startRecording();
+      });
+
+      dom.playBtn.addEventListener('click', startPlayback);
+      dom.pauseBtn.addEventListener('click', pausePlayback);
+      dom.stopBtn.addEventListener('click', stopPlayback);
+
+      dom.loopBtn.addEventListener('click', () => {
+        state.isLooping = !state.isLooping;
+        dom.loopBtn.classList.toggle('active', state.isLooping);
+        dom.loopLabel.textContent = state.isLooping ? 'LOOP: ON' : 'LOOP: OFF';
+        if (state.sourceNode) {
+          state.sourceNode.loop = state.isLooping;
+        }
+      });
+
+      // File Input & Drag-and-Drop
+      dom.audioFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleAudioFile(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+
+      dom.consoleRoot.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dom.consoleRoot.classList.add('drop-active');
+      });
+      dom.consoleRoot.addEventListener('dragleave', () => {
+        dom.consoleRoot.classList.remove('drop-active');
+      });
+      dom.consoleRoot.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dom.consoleRoot.classList.remove('drop-active');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleAudioFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      // Export WAV button
+      dom.exportWavBtn.addEventListener('click', exportProcessedWav);
+
+      // Interactive Waveform Scrubbing
+      let isScrubbing = false;
+      function scrubFromPointerEvent(e) {
+        if (!state.audioBuffer) return;
+        const rect = dom.waveformContainer.getBoundingClientRect();
+        const clientX = e.clientX ?? e.touches?.[0]?.clientX ?? 0;
+        const frac = (clientX - rect.left) / rect.width;
+        scrubToFraction(frac);
+      }
+
+      dom.waveformContainer.addEventListener('mousedown', (e) => {
+        isScrubbing = true;
+        scrubFromPointerEvent(e);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (isScrubbing) scrubFromPointerEvent(e);
+      });
+      window.addEventListener('mouseup', () => {
+        isScrubbing = false;
+      });
+      dom.waveformContainer.addEventListener('touchstart', (e) => {
+        isScrubbing = true;
+        scrubFromPointerEvent(e);
+      }, { passive: true });
+      dom.waveformContainer.addEventListener('touchmove', (e) => {
+        if (isScrubbing) scrubFromPointerEvent(e);
+      }, { passive: true });
+      dom.waveformContainer.addEventListener('touchend', () => {
+        isScrubbing = false;
+      });
+
+      // Physical Toggle Switches
+      dom.fxBypassSwitch.addEventListener('click', () => {
+        ensureAudioContext();
+        state.fxEnabled = !state.fxEnabled;
+        toggleSwitchElement(dom.fxBypassSwitch, state.fxEnabled);
+        reconnectSignalChain();
+        updateDSPParameters();
+        showToast(state.fxEnabled ? '1950s Tube FX Engaged' : 'Tube FX Bypassed (Clean Direct Tape)');
+      });
+
+      dom.radioFilterSwitch.addEventListener('click', () => {
+        ensureAudioContext();
+        state.radioFilter = !state.radioFilter;
+        toggleSwitchElement(dom.radioFilterSwitch, state.radioFilter);
+        reconnectSignalChain();
+        showToast(state.radioFilter ? '1954 AM Radio Bandpass Filter ON' : 'Full-Range Magnetic Tape Mode');
+      });
+
+      dom.monitorSwitch.addEventListener('click', () => {
+        ensureAudioContext();
+        state.monitorMic = !state.monitorMic;
+        toggleSwitchElement(dom.monitorSwitch, state.monitorMic);
+        if (state.isRecording && state.micSourceNode && state.nodes.inputBus) {
+          if (state.monitorMic) {
+            state.micSourceNode.connect(state.nodes.inputBus);
+          } else {
+            try { state.micSourceNode.disconnect(state.nodes.inputBus); } catch (e) {}
+          }
+        }
+        showToast(state.monitorMic
+          ? 'Live Mic Monitor ON (Use headphones to avoid speaker feedback)'
+          : 'Live Mic Monitor Muted');
+      });
+
+      // Calibrate / Reset Dials
+      dom.resetDialsBtn.addEventListener('click', () => {
+        dom.knobWrappers.forEach(w => w._resetKnob && w._resetKnob());
+        showToast('All console dials calibrated to factory defaults.');
+      });
+
+      // Boot sequence on window load
+      window.addEventListener('load', () => {
+        initKnobs();
+        resizeCanvases();
+        window.addEventListener('resize', resizeCanvases);
+        requestAnimationFrame(renderAnimationLoop);
+      });
+    })();
+  </script>
+</body>
+</html>

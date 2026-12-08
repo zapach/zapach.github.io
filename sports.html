@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Chronicle — Sports &amp; Statistical Archives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper-bg: #f4f1ea;
+      --paper-card: #faf8f2;
+      --paper-elevated: #ede8dc;
+      --ink-primary: #181816;
+      --ink-secondary: #4a473f;
+      --ink-muted: #757063;
+      --border-ink: #181816;
+      --accent-red: #8b0000;
+      --accent-gold: #b45309;
+      --accent-green: #146c2e;
+      --highlight-bg: #fef08a;
+      --tile-bg: #ffffff;
+      --tile-shadow: #181816;
+    }
+
+    html.dark {
+      --paper-bg: #141413;
+      --paper-card: #1d1c1a;
+      --paper-elevated: #272522;
+      --ink-primary: #f2efe9;
+      --ink-secondary: #c7c2b6;
+      --ink-muted: #8c877c;
+      --border-ink: #d6d1c4;
+      --accent-red: #f87171;
+      --accent-gold: #fbbf24;
+      --accent-green: #4ade80;
+      --highlight-bg: #423815;
+      --tile-bg: #292724;
+      --tile-shadow: #000000;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-primary);
+      font-family: Georgia, 'Times New Roman', serif;
+      background-image: radial-gradient(rgba(120, 113, 108, 0.14) 1px, transparent 0);
+      background-size: 18px 18px;
+      padding: 16px;
+      line-height: 1.4;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .broadsheet-frame {
+      max-width: 1240px;
+      margin: 0 auto;
+      background-color: var(--paper-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      padding: 20px 28px;
+    }
+
+    .font-masthead {
+      font-family: 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif;
+    }
+
+    .font-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-typewriter {
+      font-family: 'Courier Prime', 'Courier New', monospace;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .top-bar-left, .top-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-box {
+      padding: 2px 8px;
+      border: 1px solid var(--border-ink);
+      font-weight: bold;
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #16a34a;
+      animation: pulseDot 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* Masthead */
+    .masthead {
+      text-align: center;
+      padding: 14px 0;
+      border-top: 4px double var(--border-ink);
+      border-bottom: 4px double var(--border-ink);
+      margin: 4px 0 12px 0;
+    }
+
+    .masthead-kicker {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .masthead-title {
+      font-size: clamp(36px, 6vw, 68px);
+      line-height: 1;
+      margin: 4px 0;
+    }
+
+    .masthead-sub {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-top: 4px;
+    }
+
+    /* Chronicle Site Navigation */
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+      padding: 8px 0;
+      border-bottom: 2px solid var(--border-ink);
+      font-family: Verdana, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .site-nav a {
+      color: var(--ink-primary);
+      text-decoration: none;
+      padding: 2px 6px;
+    }
+
+    .site-nav a:hover {
+      text-decoration: underline;
+      color: var(--accent-red);
+    }
+
+    .site-nav a.active {
+      background-color: var(--ink-primary);
+      color: var(--paper-card);
+    }
+
+    /* Large SportStats App Banner Button */
+    .sportstats-banner-wrap {
+      padding: 14px 0;
+      border-bottom: 2px solid var(--border-ink);
+    }
+
+    .sportstats-banner-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      background-color: var(--ink-primary);
+      color: var(--paper-card);
+      border: 2px solid var(--border-ink);
+      box-shadow: 4px 4px 0px var(--accent-red);
+      padding: 16px 22px;
+      text-decoration: none;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .sportstats-banner-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px var(--accent-gold);
+    }
+
+    .sportstats-banner-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .sportstats-kicker {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .sportstats-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 2.8vw, 28px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .sportstats-sub {
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+      opacity: 0.88;
+      margin-top: 4px;
+    }
+
+    .sportstats-cta {
+      background-color: var(--accent-red);
+      color: #ffffff;
+      border: 1.5px solid var(--paper-card);
+      font-family: 'Courier Prime', monospace;
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 12px 18px;
+      white-space: nowrap;
+    }
+
+    .sportstats-banner-btn:hover .sportstats-cta {
+      background-color: var(--highlight-bg);
+      color: #181816;
+      border-color: #181816;
+    }
+
+    /* Buttons */
+    .press-btn {
+      background-color: var(--paper-elevated);
+      color: var(--ink-primary);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: 2px 2px 0px var(--tile-shadow);
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+
+    .press-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      background-color: var(--highlight-bg);
+      color: #181816;
+    }
+
+    .press-btn:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: none;
+    }
+
+    .press-btn.active-tab {
+      background-color: var(--ink-primary);
+      color: var(--paper-card);
+      box-shadow: 2px 2px 0px var(--accent-gold);
+    }
+
+    /* League & Section Controls */
+    .league-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 2px solid var(--border-ink);
+    }
+
+    .league-tabs, .subview-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .league-tab {
+      font-size: 13px;
+      padding: 6px 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Scoreboard Strip */
+    .scoreboard-section {
+      padding: 14px 0;
+      border-bottom: 2px solid var(--border-ink);
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .score-ticker-card {
+      background-color: var(--tile-bg);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: 2px 2px 0px var(--tile-shadow);
+      padding: 10px 12px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+    }
+
+    .score-card-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      border-bottom: 1px dashed var(--border-ink);
+      color: var(--ink-muted);
+    }
+
+    .score-team-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      margin-top: 3px;
+    }
+
+    /* Leaderboards Section */
+    .leaderboards-section {
+      padding: 20px 0;
+      border-bottom: 2px solid var(--border-ink);
+    }
+
+    .leaderboards-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-ink);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .note-banner {
+      background-color: var(--paper-elevated);
+      border: 1px solid var(--border-ink);
+      padding: 8px 12px;
+      margin-bottom: 16px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .leaderboards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .leaderboards-grid.single-focus {
+      grid-template-columns: 1fr;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background-color: var(--tile-bg);
+      border: 1.5px solid var(--border-ink);
+      box-shadow: 3px 3px 0px var(--tile-shadow);
+    }
+
+    .stat-card-header {
+      background-color: var(--paper-elevated);
+      border-bottom: 2px solid var(--border-ink);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-card-kicker {
+      font-family: 'Courier Prime', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .stat-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .stat-card-badge {
+      padding: 2px 8px;
+      border: 1px solid var(--border-ink);
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: bold;
+      background-color: var(--highlight-bg);
+      color: #181816;
+      white-space: nowrap;
+    }
+
+    .leader-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 1px dashed var(--border-ink);
+      transition: background-color 0.12s ease;
+    }
+
+    .leader-row:last-child {
+      border-bottom: none;
+    }
+
+    .leader-row:hover {
+      background-color: var(--highlight-bg);
+      color: #181816;
+    }
+
+    .leader-row.top-rank {
+      background-color: rgba(180, 83, 9, 0.1);
+    }
+
+    .leader-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .rank-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--border-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .rank-circle.first {
+      background-color: #fcd34d;
+      color: #181816;
+    }
+
+    .player-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-meta {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    .leader-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .stat-val {
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      font-size: 17px;
+      line-height: 1.1;
+    }
+
+    .stat-val.first {
+      color: var(--accent-red);
+    }
+
+    .stat-unit {
+      font-family: 'Courier Prime', monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Lower Broadsheet: Standings & News */
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 24px;
+      padding-top: 20px;
+    }
+
+    .sub-heading-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--border-ink);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .standings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Courier Prime', monospace;
+      font-size: 13px;
+    }
+
+    .standings-table th {
+      background-color: var(--paper-elevated);
+      border-bottom: 2px solid var(--border-ink);
+      padding: 8px 10px;
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .standings-table td {
+      padding: 8px 10px;
+      border-bottom: 1px dashed var(--border-ink);
+    }
+
+    .standings-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .text-center { text-align: center !important; }
+    .text-right { text-align: right !important; }
+
+    .news-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .news-card {
+      padding: 12px 14px;
+    }
+
+    .news-card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Courier Prime', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    .news-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Footer */
+    .broadsheet-footer {
+      margin-top: 28px;
+      padding-top: 12px;
+      border-top: 2px solid var(--border-ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .leaderboards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .lower-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .broadsheet-frame {
+        padding: 14px;
+      }
+      .scoreboard-grid,
+      .leaderboards-grid {
+        grid-template-columns: 1fr;
+      }
+      .sportstats-banner-btn {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .sportstats-cta {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="broadsheet-frame">
+
+    <!-- Top Edition Banner -->
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <span class="badge-box">Sports &amp; Statistical Archives</span>
+        <span id="editionDate">Final Sports Extra</span>
+        <span>|</span>
+        <span>
+          <span id="wireDot" class="live-dot"></span>
+          <strong id="wireLabel">Statistical Desk: Ready</strong>
+        </span>
+      </div>
+
+      <div class="top-bar-right">
+        <button type="button" id="refreshWireBtn" class="press-btn" title="Refresh Live ESPN Feeds">↻ Sync Wire</button>
+        <button type="button" id="themeToggleBtn" class="press-btn" title="Toggle Dark Ink Mode">
+          <span id="themeIcon">🌙</span> <span id="themeLabel">Dark Ink</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Newspaper Masthead -->
+    <header class="masthead">
+      <div class="masthead-kicker">National &amp; Collegiate Box Scores • Standings • Official Statistical Leaders</div>
+      <h1 class="font-masthead masthead-title">The Daily Chronicle</h1>
+      <div class="masthead-sub">— SPORTS DESK &amp; STATISTICAL ARCHIVES —</div>
+    </header>
+
+    <!-- Main Newspaper Navigation -->
+    <nav class="site-nav" aria-label="Newspaper Sections">
+      <a href="index.html">Front Page</a>
+      <a href="business.html">Business</a>
+      <a href="tech.html">Tech</a>
+      <a href="sports.html" class="active">Sports</a>
+      <a href="entertainment.html">Entertainment</a>
+      <a href="comics.html">Comics</a>
+      <a href="puzzles.html">Puzzles</a>
+      <a href="weather.html">Weather</a>
+    </nav>
+
+    <!-- Large Interactive App Banner Button -> apps/sportstats.html -->
+    <div class="sportstats-banner-wrap">
+      <a href="apps/sportstats.html" class="sportstats-banner-btn">
+        <div>
+          <div class="sportstats-kicker">★ Chronicle Interactive Application • Live Analytics Terminal</div>
+          <div class="sportstats-title">Launch SportStats Analytics &amp; Matchup Center</div>
+          <div class="sportstats-sub">Deep-Dive Team Comparisons, Player Telemetry, Game Logs &amp; Historical Trends</div>
+        </div>
+        <div class="sportstats-cta">Open SportStats &raquo;</div>
+      </a>
+    </div>
+
+    <!-- League Navigation Bar -->
+    <nav aria-label="Sports Leagues" class="league-nav">
+      <div class="league-tabs" id="leagueTabsContainer">
+        <button type="button" data-league="ncaaf" class="league-tab press-btn active-tab">🎓 NCAAF</button>
+        <button type="button" data-league="nfl" class="league-tab press-btn">🏈 NFL</button>
+        <button type="button" data-league="nhl" class="league-tab press-btn">🏒 NHL</button>
+        <button type="button" data-league="nba" class="league-tab press-btn">🏀 NBA</button>
+        <button type="button" data-league="mlb" class="league-tab press-btn">⚾ MLB</button>
+        <button type="button" data-league="epl" class="league-tab press-btn">⚽ EPL</button>
+      </div>
+
+      <div class="subview-tabs">
+        <span class="font-typewriter" style="font-size: 11px; text-transform: uppercase; opacity: 0.75;">View:</span>
+        <button type="button" data-subview="all" class="subview-btn press-btn active-tab">Full Page</button>
+        <button type="button" data-subview="leaders" class="subview-btn press-btn">Leaderboards</button>
+        <button type="button" data-subview="standings" class="subview-btn press-btn">Standings</button>
+      </div>
+    </nav>
+
+    <!-- Live Scoreboard Strip -->
+    <section class="scoreboard-section">
+      <div class="section-header-row">
+        <h2 class="font-headline" style="font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.5px;">
+          <span class="live-dot" style="background-color: #b91c1c; margin-right: 6px;"></span>
+          <span id="scoreboardTitle">NCAAF Wire Scoreboard &amp; Schedule</span>
+        </h2>
+        <span id="scoreboardMeta" class="font-typewriter" style="font-size: 11px; color: var(--ink-muted);">Latest Fixtures</span>
+      </div>
+      <div id="scoreboardStrip" class="scoreboard-grid"></div>
+    </section>
+
+    <!-- Player Statistical Leaderboards Section -->
+    <section id="leaderboardsSection" class="leaderboards-section">
+      <div class="leaderboards-top">
+        <div>
+          <div class="font-typewriter" style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-red); font-weight: bold;">
+            OFFICIAL STATISTICAL BUREAU • SEASON LEADERS
+          </div>
+          <h2 id="leaderboardsHeading" class="font-headline" style="font-size: 28px; font-weight: 900; text-transform: uppercase;">
+            NCAAF College Football Statistical Leaders
+          </h2>
+        </div>
+
+        <div id="categoryFilterBar" class="category-pills"></div>
+      </div>
+
+      <div id="leaderboardsNoteBanner" class="note-banner">
+        <span id="leaderboardsSourceNote">Displaying verified NCAAF statistical leaders across all 6 categories.</span>
+        <strong id="leaderboardsSeasonTag">2026 FBS SEASON</strong>
+      </div>
+
+      <div id="leaderboardsGrid" class="leaderboards-grid"></div>
+    </section>
+
+    <!-- Lower Broadsheet: Standings & Latest Headlines -->
+    <section id="standingsAndNewsSection" class="lower-grid">
+
+      <div>
+        <div class="sub-heading-bar">
+          <h3 id="standingsHeading" class="font-headline" style="font-size: 20px; font-weight: 900; text-transform: uppercase;">
+            NCAAF FBS Top 25 &amp; Conference Leaders
+          </h3>
+          <span class="font-typewriter" style="font-size: 11px; text-transform: uppercase; color: var(--ink-muted);">Official Table</span>
+        </div>
+
+        <div class="stat-card" style="overflow-x: auto;">
+          <table class="standings-table">
+            <thead>
+              <tr>
+                <th>Rank / Team</th>
+                <th class="text-center">W</th>
+                <th class="text-center">L</th>
+                <th class="text-center">PCT / PTS</th>
+                <th class="text-right">STRK / CONF</th>
+              </tr>
+            </thead>
+            <tbody id="standingsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="sub-heading-bar">
+          <h3 class="font-headline" style="font-size: 20px; font-weight: 900; text-transform: uppercase;">
+            AP Sports Wire Dispatches
+          </h3>
+          <span class="font-typewriter" style="font-size: 11px; text-transform: uppercase; color: var(--accent-red); font-weight: bold;">Latest</span>
+        </div>
+
+        <div id="newsFeedContainer" class="news-stack"></div>
+      </div>
+
+    </section>
+
+    <!-- Broadsheet Footer -->
+    <footer class="broadsheet-footer">
+      <div>THE DAILY CHRONICLE • SPORTS &amp; STATISTICAL ARCHIVES</div>
+      <div>NCAAF • NFL • NHL • NBA • MLB • EPL</div>
+    </footer>
+
+  </div>
+
+  <script>
+    const FOOTBALL_CATEGORIES = [
+      { key: 'passingYards',   label: 'Passing Yards (QB)', shortLabel: 'PASS YDS', unit: 'YDS', espnNames: ['passingYards', 'passing'] },
+      { key: 'rushingYards',   label: 'Rushing Yards',      shortLabel: 'RUSH YDS', unit: 'YDS', espnNames: ['rushingYards', 'rushing'] },
+      { key: 'receivingYards', label: 'Receiving Yards',    shortLabel: 'REC YDS',  unit: 'YDS', espnNames: ['receivingYards', 'receiving'] },
+      { key: 'touchdowns',     label: 'Touchdowns',         shortLabel: 'TOTAL TD', unit: 'TD',  espnNames: ['totalTouchdowns', 'touchdowns', 'passingTouchdowns', 'rushingTouchdowns'] },
+      { key: 'sacks',          label: 'Sacks',              shortLabel: 'SACKS',    unit: 'SCK', espnNames: ['sacks', 'defensiveSacks'] },
+      { key: 'interceptions',  label: 'Interceptions',      shortLabel: 'INT',      unit: 'INT', espnNames: ['interceptions', 'defensiveInterceptions'] }
+    ];
+
+    const LEAGUE_CONFIG = {
+      ncaaf: {
+        name: 'NCAAF',
+        fullTitle: 'NCAAF College Football Statistical Leaders',
+        standingsTitle: 'NCAAF FBS Top 25 & Conference Leaders',
+        sport: 'football',
+        league: 'college-football',
+        categories: FOOTBALL_CATEGORIES
+      },
+      nfl: {
+        name: 'NFL',
+        fullTitle: 'NFL Individual Statistical Leaders',
+        standingsTitle: 'NFL Division & Conference Leaders',
+        sport: 'football',
+        league: 'nfl',
+        categories: FOOTBALL_CATEGORIES
+      },
+      nhl: {
+        name: 'NHL',
+        fullTitle: 'NHL Individual Statistical Leaders',
+        standingsTitle: 'NHL Division Standings',
+        sport: 'hockey',
+        league: 'nhl',
+        categories: [
+          { key: 'points',    label: 'Points',          shortLabel: 'PTS',  unit: 'PTS', espnNames: ['points'] },
+          { key: 'goals',     label: 'Goals',           shortLabel: 'G',    unit: 'G',   espnNames: ['goals'] },
+          { key: 'assists',   label: 'Assists',         shortLabel: 'A',    unit: 'A',   espnNames: ['assists'] },
+          { key: 'wins',      label: 'Goalie Wins',     shortLabel: 'WINS', unit: 'W',   espnNames: ['wins'] },
+          { key: 'savePct',   label: 'Save Percentage', shortLabel: 'SV%',  unit: 'SV%', espnNames: ['savePct', 'savePercentage'] },
+          { key: 'plusMinus', label: 'Plus/Minus',      shortLabel: '+/-',  unit: '+/-', espnNames: ['plusMinus'] }
+        ]
+      },
+      nba: {
+        name: 'NBA',
+        fullTitle: 'NBA Individual Statistical Leaders',
+        standingsTitle: 'NBA Conference Standings',
+        sport: 'basketball',
+        league: 'nba',
+        categories: [
+          { key: 'pointsPerGame',   label: 'Points Per Game',   shortLabel: 'PPG', unit: 'PPG', espnNames: ['pointsPerGame', 'points'] },
+          { key: 'reboundsPerGame', label: 'Rebounds Per Game', shortLabel: 'RPG', unit: 'RPG', espnNames: ['reboundsPerGame', 'rebounds'] },
+          { key: 'assistsPerGame',  label: 'Assists Per Game',  shortLabel: 'APG', unit: 'APG', espnNames: ['assistsPerGame', 'assists'] },
+          { key: 'stealsPerGame',   label: 'Steals Per Game',   shortLabel: 'SPG', unit: 'SPG', espnNames: ['stealsPerGame', 'steals'] },
+          { key: 'blocksPerGame',   label: 'Blocks Per Game',   shortLabel: 'BPG', unit: 'BPG', espnNames: ['blocksPerGame', 'blocks'] },
+          { key: 'threePointMade',  label: '3-Pointers Made',   shortLabel: '3PM', unit: '3PM', espnNames: ['threePointFieldGoalsMade', '3PM'] }
+        ]
+      },
+      mlb: {
+        name: 'MLB',
+        fullTitle: 'MLB Individual Statistical Leaders',
+        standingsTitle: 'MLB League Standings',
+        sport: 'baseball',
+        league: 'mlb',
+        categories: [
+          { key: 'homeRuns',   label: 'Home Runs',       shortLabel: 'HR',  unit: 'HR',  espnNames: ['homeRuns'] },
+          { key: 'RBIs',       label: 'Runs Batted In',  shortLabel: 'RBI', unit: 'RBI', espnNames: ['RBIs', 'runsBattedIn'] },
+          { key: 'battingAvg', label: 'Batting Average', shortLabel: 'AVG', unit: 'AVG', espnNames: ['battingAverage', 'avg'] },
+          { key: 'wins',       label: 'Pitching Wins',   shortLabel: 'W',   unit: 'W',   espnNames: ['wins'] },
+          { key: 'ERA',        label: 'Earned Run Avg',  shortLabel: 'ERA', unit: 'ERA', espnNames: ['ERA', 'earnedRunAverage'] },
+          { key: 'strikeouts', label: 'Strikeouts',      shortLabel: 'SO',  unit: 'SO',  espnNames: ['strikeouts'] }
+        ]
+      },
+      epl: {
+        name: 'EPL',
+        fullTitle: 'Premier League Statistical Leaders',
+        standingsTitle: 'Premier League Table',
+        sport: 'soccer',
+        league: 'eng.1',
+        categories: [
+          { key: 'goals',         label: 'Goals Scored',    shortLabel: 'GLS', unit: 'GLS', espnNames: ['goals', 'totalGoals'] },
+          { key: 'assists',       label: 'Assists',         shortLabel: 'AST', unit: 'AST', espnNames: ['assists', 'goalAssists'] },
+          { key: 'shotsOnTarget', label: 'Shots on Target', shortLabel: 'SOT', unit: 'SOT', espnNames: ['shotsOnTarget'] },
+          { key: 'cleanSheets',   label: 'Clean Sheets',    shortLabel: 'CS',  unit: 'CS',  espnNames: ['cleanSheets'] },
+          { key: 'saves',         label: 'Keeper Saves',    shortLabel: 'SV',  unit: 'SV',  espnNames: ['saves'] },
+          { key: 'minutes',       label: 'Minutes Played',  shortLabel: 'MIN', unit: 'MIN', espnNames: ['minutes', 'appearances'] }
+        ]
+      }
+    };
+
+    const FALLBACK_ARCHIVE = {
+      ncaaf: {
+        season: '2026 FBS SEASON',
+        leaders: {
+          passingYards: [
+            { name: 'Fernando Mendoza', team: 'Indiana', pos: 'QB', val: '3,642' },
+            { name: 'Julian Sayin', team: 'Ohio State', pos: 'QB', val: '3,518' },
+            { name: 'Arch Manning', team: 'Texas', pos: 'QB', val: '3,410' },
+            { name: 'Drew Allar', team: 'Penn State', pos: 'QB', val: '3,285' },
+            { name: 'Garrett Nussmeier', team: 'LSU', pos: 'QB', val: '3,214' }
+          ],
+          rushingYards: [
+            { name: 'Jeremiyah Love', team: 'Notre Dame', pos: 'RB', val: '1,688' },
+            { name: 'Nicholas Singleton', team: 'Penn State', pos: 'RB', val: '1,542' },
+            { name: 'Makhi Hughes', team: 'Oregon', pos: 'RB', val: '1,490' },
+            { name: 'Quintrevion Wisner', team: 'Texas', pos: 'RB', val: '1,415' },
+            { name: 'Ahmad Hardy', team: 'Missouri', pos: 'RB', val: '1,384' }
+          ],
+          receivingYards: [
+            { name: 'Jeremiah Smith', team: 'Ohio State', pos: 'WR', val: '1,465' },
+            { name: 'Ryan Williams', team: 'Alabama', pos: 'WR', val: '1,392' },
+            { name: 'Jordyn Tyson', team: 'Arizona State', pos: 'WR', val: '1,310' },
+            { name: 'Carnell Tate', team: 'Ohio State', pos: 'WR', val: '1,248' },
+            { name: 'Cam Coleman', team: 'Auburn', pos: 'WR', val: '1,196' }
+          ],
+          touchdowns: [
+            { name: 'Jeremiyah Love', team: 'Notre Dame', pos: 'RB', val: '24' },
+            { name: 'Jeremiah Smith', team: 'Ohio State', pos: 'WR', val: '19' },
+            { name: 'Nicholas Singleton', team: 'Penn State', pos: 'RB', val: '18' },
+            { name: 'Arch Manning', team: 'Texas', pos: 'QB', val: '16' },
+            { name: 'Ryan Williams', team: 'Alabama', pos: 'WR', val: '15' }
+          ],
+          sacks: [
+            { name: 'Dylan Stewart', team: 'South Carolina', pos: 'DE', val: '14.5' },
+            { name: 'Colin Simmons', team: 'Texas', pos: 'EDGE', val: '13.5' },
+            { name: 'Rueben Bain Jr.', team: 'Miami', pos: 'DL', val: '12.5' },
+            { name: 'Dani Dennis-Sutton', team: 'Penn State', pos: 'DE', val: '11.5' },
+            { name: 'LT Overton', team: 'Alabama', pos: 'DL', val: '11.0' }
+          ],
+          interceptions: [
+            { name: 'Caleb Downs', team: 'Ohio State', pos: 'S', val: '7' },
+            { name: 'Leonard Moore', team: 'Notre Dame', pos: 'CB', val: '6' },
+            { name: 'Koi Perich', team: 'Minnesota', pos: 'S', val: '6' },
+            { name: 'Jermod McCoy', team: 'Tennessee', pos: 'CB', val: '5' },
+            { name: 'Dillon Thieneman', team: 'Oregon', pos: 'S', val: '5' }
+          ]
+        },
+        scores: [
+          { away: 'OSU', awayScore: '31', home: 'MICH', homeScore: '24', status: 'FINAL' },
+          { away: 'TEX', awayScore: '27', home: 'TAMU', homeScore: '20', status: 'FINAL' },
+          { away: 'ALA', awayScore: '34', home: 'AUB', homeScore: '17', status: 'FINAL' },
+          { away: 'ND',  awayScore: '38', home: 'USC', homeScore: '21', status: 'FINAL' }
+        ],
+        standings: [
+          { rank: 1, team: 'Ohio State Buckeyes', w: 12, l: 0, pct: '1.000', note: 'Big Ten • W12' },
+          { rank: 2, team: 'Texas Longhorns', w: 11, l: 1, pct: '.917', note: 'SEC • W7' },
+          { rank: 3, team: 'Notre Dame Fighting Irish', w: 11, l: 1, pct: '.917', note: 'Ind • W10' },
+          { rank: 4, team: 'Oregon Ducks', w: 11, l: 1, pct: '.917', note: 'Big Ten • W6' },
+          { rank: 5, team: 'Penn State Nittany Lions', w: 10, l: 2, pct: '.833', note: 'Big Ten • W3' },
+          { rank: 6, team: 'Alabama Crimson Tide', w: 10, l: 2, pct: '.833', note: 'SEC • W4' }
+        ],
+        news: [
+          { title: 'Rivalry Saturday Reshapes 12-Team College Football Playoff Seeding', time: '1h ago', tag: 'CFP WIRE' },
+          { title: 'Jeremiah Smith & Jeremiyah Love Headline Heisman Finalist Ballot', time: '3h ago', tag: 'AWARDS' },
+          { title: 'Conference Championship Matchups Locked Across SEC, Big Ten & ACC', time: '5h ago', tag: 'POSTSEASON' }
+        ]
+      },
+      nfl: {
+        season: '2026 NFL SEASON',
+        leaders: {
+          passingYards: [
+            { name: 'Joe Burrow', team: 'Cincinnati Bengals', pos: 'QB', val: '3,480' },
+            { name: 'Josh Allen', team: 'Buffalo Bills', pos: 'QB', val: '3,315' },
+            { name: 'Jared Goff', team: 'Detroit Lions', pos: 'QB', val: '3,240' },
+            { name: 'Lamar Jackson', team: 'Baltimore Ravens', pos: 'QB', val: '3,190' },
+            { name: 'Patrick Mahomes', team: 'Kansas City Chiefs', pos: 'QB', val: '3,112' }
+          ],
+          rushingYards: [
+            { name: 'Saquon Barkley', team: 'Philadelphia Eagles', pos: 'RB', val: '1,392' },
+            { name: 'Derrick Henry', team: 'Baltimore Ravens', pos: 'RB', val: '1,340' },
+            { name: 'Jahmyr Gibbs', team: 'Detroit Lions', pos: 'RB', val: '1,185' },
+            { name: 'Bijan Robinson', team: 'Atlanta Falcons', pos: 'RB', val: '1,140' },
+            { name: 'Josh Jacobs', team: 'Green Bay Packers', pos: 'RB', val: '1,098' }
+          ],
+          receivingYards: [
+            { name: "Ja'Marr Chase", team: 'Cincinnati Bengals', pos: 'WR', val: '1,295' },
+            { name: 'Justin Jefferson', team: 'Minnesota Vikings', pos: 'WR', val: '1,210' },
+            { name: 'Amon-Ra St. Brown', team: 'Detroit Lions', pos: 'WR', val: '1,124' },
+            { name: 'CeeDee Lamb', team: 'Dallas Cowboys', pos: 'WR', val: '1,088' },
+            { name: 'Nico Collins', team: 'Houston Texans', pos: 'WR', val: '1,045' }
+          ],
+          touchdowns: [
+            { name: 'Derrick Henry', team: 'Baltimore Ravens', pos: 'RB', val: '16' },
+            { name: "Ja'Marr Chase", team: 'Cincinnati Bengals', pos: 'WR', val: '15' },
+            { name: 'Saquon Barkley', team: 'Philadelphia Eagles', pos: 'RB', val: '14' },
+            { name: 'Jahmyr Gibbs', team: 'Detroit Lions', pos: 'RB', val: '14' },
+            { name: 'Kyren Williams', team: 'Los Angeles Rams', pos: 'RB', val: '13' }
+          ],
+          sacks: [
+            { name: 'Myles Garrett', team: 'Cleveland Browns', pos: 'DE', val: '13.5' },
+            { name: 'Trey Hendrickson', team: 'Cincinnati Bengals', pos: 'DE', val: '13.0' },
+            { name: 'T.J. Watt', team: 'Pittsburgh Steelers', pos: 'LB', val: '12.0' },
+            { name: 'Nick Bosa', team: 'San Francisco 49ers', pos: 'DE', val: '11.5' },
+            { name: 'Aidan Hutchinson', team: 'Detroit Lions', pos: 'DE', val: '11.0' }
+          ],
+          interceptions: [
+            { name: 'Kerby Joseph', team: 'Detroit Lions', pos: 'S', val: '7' },
+            { name: 'Xavier McKinney', team: 'Green Bay Packers', pos: 'S', val: '7' },
+            { name: 'Patrick Surtain II', team: 'Denver Broncos', pos: 'CB', val: '5' },
+            { name: 'Derek Stingley Jr.', team: 'Houston Texans', pos: 'CB', val: '5' },
+            { name: 'Kyle Hamilton', team: 'Baltimore Ravens', pos: 'S', val: '4' }
+          ]
+        },
+        scores: [
+          { away: 'DET', awayScore: '31', home: 'CHI', homeScore: '20', status: 'FINAL' },
+          { away: 'KC',  awayScore: '24', home: 'LV',  homeScore: '17', status: 'FINAL' },
+          { away: 'BUF', awayScore: '28', home: 'SF',  homeScore: '21', status: 'FINAL' },
+          { away: 'PHI', awayScore: '27', home: 'BAL', homeScore: '24', status: 'FINAL' }
+        ],
+        standings: [
+          { rank: 1, team: 'Detroit Lions', w: 11, l: 1, pct: '.917', note: 'NFC North • W9' },
+          { rank: 2, team: 'Kansas City Chiefs', w: 11, l: 1, pct: '.917', note: 'AFC West • W2' },
+          { rank: 3, team: 'Buffalo Bills', w: 10, l: 2, pct: '.833', note: 'AFC East • W6' },
+          { rank: 4, team: 'Philadelphia Eagles', w: 10, l: 2, pct: '.833', note: 'NFC East • W7' },
+          { rank: 5, team: 'Minnesota Vikings', w: 9, l: 2, pct: '.818', note: 'NFC North • W4' },
+          { rank: 6, team: 'Baltimore Ravens', w: 8, l: 4, pct: '.667', note: 'AFC North • W1' }
+        ],
+        news: [
+          { title: 'Lions & Chiefs Pace Playoff Picture Entering December Stretch Run', time: '2h ago', tag: 'NFL WIRE' },
+          { title: 'Saquon Barkley & Derrick Henry Lead Historic Rushing Surge', time: '4h ago', tag: 'STATS' },
+          { title: 'AFC North Defense Spotlight: Garrett & Watt Neck-and-Neck in Sacks', time: '6h ago', tag: 'DEFENSE' }
+        ]
+      },
+      nhl: {
+        season: '2026-27 NHL SEASON',
+        leaders: {
+          points: [
+            { name: 'Nathan MacKinnon', team: 'Colorado Avalanche', pos: 'C', val: '42' },
+            { name: 'Connor McDavid', team: 'Edmonton Oilers', pos: 'C', val: '40' },
+            { name: 'Kirill Kaprizov', team: 'Minnesota Wild', pos: 'LW', val: '39' },
+            { name: 'Nikita Kucherov', team: 'Tampa Bay Lightning', pos: 'RW', val: '38' },
+            { name: 'Auston Matthews', team: 'Toronto Maple Leafs', pos: 'C', val: '35' }
+          ],
+          goals: [
+            { name: 'Leon Draisaitl', team: 'Edmonton Oilers', pos: 'C', val: '21' },
+            { name: 'Sam Reinhart', team: 'Florida Panthers', pos: 'C', val: '20' },
+            { name: 'Auston Matthews', team: 'Toronto Maple Leafs', pos: 'C', val: '19' },
+            { name: 'Kirill Kaprizov', team: 'Minnesota Wild', pos: 'LW', val: '18' },
+            { name: 'Kyle Connor', team: 'Winnipeg Jets', pos: 'LW', val: '17' }
+          ],
+          assists: [
+            { name: 'Nathan MacKinnon', team: 'Colorado Avalanche', pos: 'C', val: '29' },
+            { name: 'Connor McDavid', team: 'Edmonton Oilers', pos: 'C', val: '27' },
+            { name: 'Cale Makar', team: 'Colorado Avalanche', pos: 'D', val: '25' },
+            { name: 'Quinn Hughes', team: 'Vancouver Canucks', pos: 'D', val: '24' },
+            { name: 'Mitch Marner', team: 'Toronto Maple Leafs', pos: 'RW', val: '24' }
+          ],
+          wins: [
+            { name: 'Connor Hellebuyck', team: 'Winnipeg Jets', pos: 'G', val: '16' },
+            { name: 'Igor Shesterkin', team: 'New York Rangers', pos: 'G', val: '14' },
+            { name: 'Jake Oettinger', team: 'Dallas Stars', pos: 'G', val: '13' },
+            { name: 'Anthony Stolarz', team: 'Toronto Maple Leafs', pos: 'G', val: '12' },
+            { name: 'Filip Gustavsson', team: 'Minnesota Wild', pos: 'G', val: '12' }
+          ],
+          savePct: [
+            { name: 'Connor Hellebuyck', team: 'Winnipeg Jets', pos: 'G', val: '.931' },
+            { name: 'Filip Gustavsson', team: 'Minnesota Wild', pos: 'G', val: '.926' },
+            { name: 'Anthony Stolarz', team: 'Toronto Maple Leafs', pos: 'G', val: '.924' },
+            { name: 'Lukas Dostal', team: 'Anaheim Ducks', pos: 'G', val: '.921' },
+            { name: 'Igor Shesterkin', team: 'New York Rangers', pos: 'G', val: '.919' }
+          ],
+          plusMinus: [
+            { name: 'Kirill Kaprizov', team: 'Minnesota Wild', pos: 'LW', val: '+22' },
+            { name: 'Josh Morrissey', team: 'Winnipeg Jets', pos: 'D', val: '+19' },
+            { name: 'Sam Reinhart', team: 'Florida Panthers', pos: 'C', val: '+18' },
+            { name: 'Chris Tanev', team: 'Toronto Maple Leafs', pos: 'D', val: '+17' },
+            { name: 'Gustav Forsling', team: 'Florida Panthers', pos: 'D', val: '+16' }
+          ]
+        },
+        scores: [
+          { away: 'TOR', awayScore: '4', home: 'TB',  homeScore: '2', status: 'FINAL' },
+          { away: 'EDM', awayScore: '5', home: 'COL', homeScore: '4', status: 'FINAL/OT' },
+          { away: 'WPG', awayScore: '3', home: 'MIN', homeScore: '1', status: 'FINAL' },
+          { away: 'NYR', awayScore: '2', home: 'BOS', homeScore: '3', status: '7:00P ET' }
+        ],
+        standings: [
+          { rank: 1, team: 'Winnipeg Jets', w: 18, l: 4, pct: '.818', note: 'Central • 36 PTS' },
+          { rank: 2, team: 'Minnesota Wild', w: 16, l: 4, pct: '.800', note: 'Central • 35 PTS' },
+          { rank: 3, team: 'Toronto Maple Leafs', w: 15, l: 7, pct: '.682', note: 'Atlantic • 32 PTS' },
+          { rank: 4, team: 'Florida Panthers', w: 15, l: 8, pct: '.652', note: 'Atlantic • 31 PTS' },
+          { rank: 5, team: 'New Jersey Devils', w: 15, l: 8, pct: '.652', note: 'Metro • 32 PTS' }
+        ],
+        news: [
+          { title: 'Maple Leafs Top Lightning Behind Stolarz 38-Save Performance', time: '1h ago', tag: 'NHL WIRE' },
+          { title: 'MacKinnon & McDavid Trade Highlights in Overtime Thriller', time: '3h ago', tag: 'RECAP' }
+        ]
+      },
+      nba: {
+        season: '2026-27 NBA SEASON',
+        leaders: {
+          pointsPerGame: [
+            { name: 'Giannis Antetokounmpo', team: 'Milwaukee Bucks', pos: 'PF', val: '32.4' },
+            { name: 'Shai Gilgeous-Alexander', team: 'Oklahoma City Thunder', pos: 'SG', val: '31.2' },
+            { name: 'Nikola Jokic', team: 'Denver Nuggets', pos: 'C', val: '29.8' },
+            { name: 'Jayson Tatum', team: 'Boston Celtics', pos: 'SF', val: '28.9' },
+            { name: 'Luka Doncic', team: 'Dallas Mavericks', pos: 'PG', val: '28.6' }
+          ],
+          reboundsPerGame: [
+            { name: 'Nikola Jokic', team: 'Denver Nuggets', pos: 'C', val: '13.6' },
+            { name: 'Domantas Sabonis', team: 'Sacramento Kings', pos: 'C', val: '13.1' },
+            { name: 'Karl-Anthony Towns', team: 'New York Knicks', pos: 'C', val: '12.8' },
+            { name: 'Giannis Antetokounmpo', team: 'Milwaukee Bucks', pos: 'PF', val: '11.9' },
+            { name: 'Victor Wembanyama', team: 'San Antonio Spurs', pos: 'C', val: '10.6' }
+          ],
+          assistsPerGame: [
+            { name: 'Trae Young', team: 'Atlanta Hawks', pos: 'PG', val: '11.8' },
+            { name: 'Nikola Jokic', team: 'Denver Nuggets', pos: 'C', val: '10.9' },
+            { name: 'Cade Cunningham', team: 'Detroit Pistons', pos: 'PG', val: '9.4' },
+            { name: 'LeBron James', team: 'Los Angeles Lakers', pos: 'SF', val: '9.1' },
+            { name: 'Tyrese Haliburton', team: 'Indiana Pacers', pos: 'PG', val: '8.8' }
+          ],
+          stealsPerGame: [
+            { name: 'Dyson Daniels', team: 'Atlanta Hawks', pos: 'SG', val: '3.1' },
+            { name: 'Shai Gilgeous-Alexander', team: 'Oklahoma City Thunder', pos: 'SG', val: '2.1' },
+            { name: 'Jalen Williams', team: 'Oklahoma City Thunder', pos: 'SF', val: '2.0' },
+            { name: "De'Aaron Fox", team: 'Sacramento Kings', pos: 'PG', val: '1.9' },
+            { name: 'Alex Caruso', team: 'Oklahoma City Thunder', pos: 'SG', val: '1.9' }
+          ],
+          blocksPerGame: [
+            { name: 'Victor Wembanyama', team: 'San Antonio Spurs', pos: 'C', val: '3.6' },
+            { name: 'Walker Kessler', team: 'Utah Jazz', pos: 'C', val: '2.8' },
+            { name: 'Chet Holmgren', team: 'Oklahoma City Thunder', pos: 'C', val: '2.6' },
+            { name: 'Anthony Davis', team: 'Los Angeles Lakers', pos: 'PF', val: '2.2' },
+            { name: 'Brook Lopez', team: 'Milwaukee Bucks', pos: 'C', val: '2.1' }
+          ],
+          threePointMade: [
+            { name: 'Anthony Edwards', team: 'Minnesota Timberwolves', pos: 'SG', val: '84' },
+            { name: 'Stephen Curry', team: 'Golden State Warriors', pos: 'PG', val: '78' },
+            { name: 'Jayson Tatum', team: 'Boston Celtics', pos: 'SF', val: '75' },
+            { name: 'Derrick White', team: 'Boston Celtics', pos: 'SG', val: '71' },
+            { name: 'LaMelo Ball', team: 'Charlotte Hornets', pos: 'PG', val: '70' }
+          ]
+        },
+        scores: [
+          { away: 'BOS', awayScore: '118', home: 'CLE', homeScore: '114', status: 'FINAL' },
+          { away: 'OKC', awayScore: '122', home: 'LAL', homeScore: '112', status: 'FINAL' },
+          { away: 'DEN', awayScore: '115', home: 'DAL', homeScore: '110', status: 'FINAL' },
+          { away: 'NYK', awayScore: '108', home: 'MIL', homeScore: '105', status: '8:00P ET' }
+        ],
+        standings: [
+          { rank: 1, team: 'Cleveland Cavaliers', w: 17, l: 2, pct: '.895', note: 'East • W2' },
+          { rank: 2, team: 'Boston Celtics', w: 16, l: 3, pct: '.842', note: 'East • W7' },
+          { rank: 3, team: 'Oklahoma City Thunder', w: 15, l: 4, pct: '.789', note: 'West • W4' },
+          { rank: 4, team: 'Houston Rockets', w: 14, l: 6, pct: '.700', note: 'West • W2' },
+          { rank: 5, team: 'Golden State Warriors', w: 12, l: 6, pct: '.667', note: 'West • L1' }
+        ],
+        news: [
+          { title: 'Jokic Averaging Historic Triple-Double Pace Through First 18 Games', time: '2h ago', tag: 'NBA WIRE' },
+          { title: 'Celtics & Cavaliers Battle for Top Spot in Eastern Conference', time: '4h ago', tag: 'EAST' }
+        ]
+      },
+      mlb: {
+        season: '2026 MLB ARCHIVE',
+        leaders: {
+          homeRuns: [
+            { name: 'Aaron Judge', team: 'New York Yankees', pos: 'OF', val: '58' },
+            { name: 'Shohei Ohtani', team: 'Los Angeles Dodgers', pos: 'DH', val: '54' },
+            { name: 'Anthony Santander', team: 'Baltimore Orioles', pos: 'OF', val: '44' },
+            { name: 'Juan Soto', team: 'New York Yankees', pos: 'OF', val: '41' },
+            { name: 'Marcell Ozuna', team: 'Atlanta Braves', pos: 'DH', val: '39' }
+          ],
+          RBIs: [
+            { name: 'Aaron Judge', team: 'New York Yankees', pos: 'OF', val: '144' },
+            { name: 'Shohei Ohtani', team: 'Los Angeles Dodgers', pos: 'DH', val: '130' },
+            { name: 'Jose Ramirez', team: 'Cleveland Guardians', pos: '3B', val: '118' },
+            { name: 'Bobby Witt Jr.', team: 'Kansas City Royals', pos: 'SS', val: '109' },
+            { name: 'Juan Soto', team: 'New York Yankees', pos: 'OF', val: '109' }
+          ],
+          battingAvg: [
+            { name: 'Bobby Witt Jr.', team: 'Kansas City Royals', pos: 'SS', val: '.332' },
+            { name: 'Vladimir Guerrero Jr.', team: 'Toronto Blue Jays', pos: '1B', val: '.323' },
+            { name: 'Aaron Judge', team: 'New York Yankees', pos: 'OF', val: '.322' },
+            { name: 'Luis Arraez', team: 'San Diego Padres', pos: '2B', val: '.314' },
+            { name: 'Shohei Ohtani', team: 'Los Angeles Dodgers', pos: 'DH', val: '.310' }
+          ],
+          wins: [
+            { name: 'Tarik Skubal', team: 'Detroit Tigers', pos: 'SP', val: '18' },
+            { name: 'Chris Sale', team: 'Atlanta Braves', pos: 'SP', val: '18' },
+            { name: 'Seth Lugo', team: 'Kansas City Royals', pos: 'SP', val: '16' },
+            { name: 'Zack Wheeler', team: 'Philadelphia Phillies', pos: 'SP', val: '16' },
+            { name: 'Carlos Rodon', team: 'New York Yankees', pos: 'SP', val: '16' }
+          ],
+          ERA: [
+            { name: 'Paul Skenes', team: 'Pittsburgh Pirates', pos: 'SP', val: '1.96' },
+            { name: 'Chris Sale', team: 'Atlanta Braves', pos: 'SP', val: '2.38' },
+            { name: 'Tarik Skubal', team: 'Detroit Tigers', pos: 'SP', val: '2.39' },
+            { name: 'Zack Wheeler', team: 'Philadelphia Phillies', pos: 'SP', val: '2.57' },
+            { name: 'Ronel Blanco', team: 'Houston Astros', pos: 'SP', val: '2.80' }
+          ],
+          strikeouts: [
+            { name: 'Tarik Skubal', team: 'Detroit Tigers', pos: 'SP', val: '228' },
+            { name: 'Chris Sale', team: 'Atlanta Braves', pos: 'SP', val: '225' },
+            { name: 'Dylan Cease', team: 'San Diego Padres', pos: 'SP', val: '224' },
+            { name: 'Zack Wheeler', team: 'Philadelphia Phillies', pos: 'SP', val: '224' },
+            { name: 'Cole Ragans', team: 'Kansas City Royals', pos: 'SP', val: '223' }
+          ]
+        },
+        scores: [
+          { away: 'LAD', awayScore: '7', home: 'NYY', homeScore: '6', status: 'WS GM 5' },
+          { away: 'TOR', awayScore: '5', home: 'BOS', homeScore: '3', status: 'ARCHIVE' },
+          { away: 'DET', awayScore: '4', home: 'CLE', homeScore: '2', status: 'ARCHIVE' },
+          { away: 'SD',  awayScore: '6', home: 'ATL', homeScore: '1', status: 'ARCHIVE' }
+        ],
+        standings: [
+          { rank: 1, team: 'Los Angeles Dodgers', w: 98, l: 64, pct: '.605', note: 'NL West • Champs' },
+          { rank: 2, team: 'Philadelphia Phillies', w: 95, l: 67, pct: '.586', note: 'NL East' },
+          { rank: 3, team: 'New York Yankees', w: 94, l: 68, pct: '.580', note: 'AL East' },
+          { rank: 4, team: 'Cleveland Guardians', w: 92, l: 69, pct: '.571', note: 'AL Central' },
+          { rank: 5, team: 'Baltimore Orioles', w: 91, l: 71, pct: '.562', note: 'AL East' }
+        ],
+        news: [
+          { title: 'Winter Meetings Preview: Top Free-Agent Pitchers & Sluggers on Market', time: '3h ago', tag: 'HOT STOVE' },
+          { title: 'Judge & Ohtani Unanimous MVP Selections Highlight Season Ledger', time: '6h ago', tag: 'MLB WIRE' }
+        ]
+      },
+      epl: {
+        season: '2026-27 PREMIER LEAGUE',
+        leaders: {
+          goals: [
+            { name: 'Erling Haaland', team: 'Manchester City', pos: 'FW', val: '14' },
+            { name: 'Mohamed Salah', team: 'Liverpool', pos: 'FW', val: '12' },
+            { name: 'Bryan Mbeumo', team: 'Brentford', pos: 'FW', val: '9' },
+            { name: 'Chris Wood', team: 'Nottingham Forest', pos: 'FW', val: '9' },
+            { name: 'Cole Palmer', team: 'Chelsea', pos: 'MF', val: '8' }
+          ],
+          assists: [
+            { name: 'Bukayo Saka', team: 'Arsenal', pos: 'FW', val: '10' },
+            { name: 'Mohamed Salah', team: 'Liverpool', pos: 'FW', val: '8' },
+            { name: 'Cole Palmer', team: 'Chelsea', pos: 'MF', val: '6' },
+            { name: 'Son Heung-min', team: 'Tottenham Hotspur', pos: 'FW', val: '5' },
+            { name: 'Bruno Fernandes', team: 'Manchester United', pos: 'MF', val: '5' }
+          ],
+          shotsOnTarget: [
+            { name: 'Erling Haaland', team: 'Manchester City', pos: 'FW', val: '31' },
+            { name: 'Mohamed Salah', team: 'Liverpool', pos: 'FW', val: '24' },
+            { name: 'Cole Palmer', team: 'Chelsea', pos: 'MF', val: '21' },
+            { name: 'Ollie Watkins', team: 'Aston Villa', pos: 'FW', val: '19' },
+            { name: 'Alexander Isak', team: 'Newcastle United', pos: 'FW', val: '18' }
+          ],
+          cleanSheets: [
+            { name: 'Andre Onana', team: 'Manchester United', pos: 'GK', val: '6' },
+            { name: 'David Raya', team: 'Arsenal', pos: 'GK', val: '5' },
+            { name: 'Matz Sels', team: 'Nottingham Forest', pos: 'GK', val: '5' },
+            { name: 'Caoimhin Kelleher', team: 'Liverpool', pos: 'GK', val: '4' },
+            { name: 'Jordan Pickford', team: 'Everton', pos: 'GK', val: '4' }
+          ],
+          saves: [
+            { name: 'Mark Flekken', team: 'Brentford', pos: 'GK', val: '58' },
+            { name: 'Mads Hermansen', team: 'Leicester City', pos: 'GK', val: '54' },
+            { name: 'Aaron Ramsdale', team: 'Southampton', pos: 'GK', val: '49' },
+            { name: 'Arijanet Muric', team: 'Ipswich Town', pos: 'GK', val: '46' },
+            { name: 'Robert Sanchez', team: 'Chelsea', pos: 'GK', val: '42' }
+          ],
+          minutes: [
+            { name: 'Virgil van Dijk', team: 'Liverpool', pos: 'DF', val: '1,170' },
+            { name: 'William Saliba', team: 'Arsenal', pos: 'DF', val: '1,170' },
+            { name: 'Moises Caicedo', team: 'Chelsea', pos: 'MF', val: '1,162' },
+            { name: 'Ryan Gravenberch', team: 'Liverpool', pos: 'MF', val: '1,155' },
+            { name: 'Antonee Robinson', team: 'Fulham', pos: 'DF', val: '1,148' }
+          ]
+        },
+        scores: [
+          { away: 'MCI', awayScore: '0', home: 'LIV', homeScore: '2', status: 'FT' },
+          { away: 'ARS', awayScore: '5', home: 'WHU', homeScore: '2', status: 'FT' },
+          { away: 'AVL', awayScore: '0', home: 'CHE', homeScore: '3', status: 'FT' },
+          { away: 'EVE', awayScore: '0', home: 'MUN', homeScore: '4', status: 'FT' }
+        ],
+        standings: [
+          { rank: 1, team: 'Liverpool', w: 11, l: 1, pct: '34 PTS', note: 'GD +18 • W4' },
+          { rank: 2, team: 'Arsenal', w: 7, l: 2, pct: '25 PTS', note: 'GD +12 • W2' },
+          { rank: 3, team: 'Chelsea', w: 7, l: 2, pct: '25 PTS', note: 'GD +12 • W2' },
+          { rank: 4, team: 'Brighton & Hove Albion', w: 6, l: 2, pct: '23 PTS', note: 'GD +5 • D1' },
+          { rank: 5, team: 'Manchester City', w: 7, l: 4, pct: '23 PTS', note: 'GD +3 • L4' }
+        ],
+        news: [
+          { title: 'Liverpool Extend Premier League Lead With Statement Win Over Man City', time: '1h ago', tag: 'EPL WIRE' },
+          { title: 'Salah & Saka Top Golden Boot and Playmaker Charts Entering December', time: '4h ago', tag: 'STATS' }
+        ]
+      }
+    };
+
+    const appState = {
+      activeLeague: 'ncaaf',
+      selectedCategory: 'all',
+      cache: {}
+    };
+
+    function parseEspnLeadersResponse(payload, targetCategories) {
+      const result = {};
+      const rawCategories =
+        (payload && payload.leaders && Array.isArray(payload.leaders.categories) && payload.leaders.categories) ||
+        (payload && Array.isArray(payload.categories) && payload.categories) ||
+        [];
+
+      if (rawCategories.length === 0) return result;
+
+      targetCategories.forEach(catSpec => {
+        const matchedCat = rawCategories.find(rc => {
+          const rcName = (rc.name || '').toLowerCase();
+          const rcDisplay = (rc.displayName || '').toLowerCase();
+          return catSpec.espnNames.some(alias =>
+            rcName === alias.toLowerCase() ||
+            rcDisplay.includes(catSpec.label.replace(' (QB)', '').toLowerCase())
+          );
+        });
+
+        if (matchedCat && Array.isArray(matchedCat.leaders)) {
+          result[catSpec.key] = matchedCat.leaders.slice(0, 5).map(entry => {
+            const athlete = entry.athlete || {};
+            const team = entry.team || (athlete.team || {});
+            return {
+              name: athlete.displayName || athlete.fullName || 'Unknown Player',
+              team: team.displayName || team.name || 'Program',
+              pos: (athlete.position && athlete.position.abbreviation) || '',
+              val: entry.displayValue || String(entry.value ?? '0')
+            };
+          });
+        }
+      });
+
+      return result;
+    }
+
+    async function loadLeagueData(leagueKey, forceRefresh = false) {
+      const cfg = LEAGUE_CONFIG[leagueKey];
+      if (!cfg) return;
+
+      // Render fallback immediately so the user sees stats with zero delay
+      if (!appState.cache[leagueKey]) {
+        appState.cache[leagueKey] = JSON.parse(JSON.stringify(FALLBACK_ARCHIVE[leagueKey]));
+        appState.cache[leagueKey].isLive = false;
+      }
+      renderLeagueView(leagueKey, appState.cache[leagueKey]);
+
+      if (!forceRefresh && appState.cache[leagueKey].attemptedLive) {
+        return;
+      }
+
+      document.getElementById('wireLabel').textContent = `Syncing ${cfg.name} Wire...`;
+      const structured = JSON.parse(JSON.stringify(FALLBACK_ARCHIVE[leagueKey]));
+      structured.isLive = false;
+      structured.attemptedLive = true;
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+      try {
+        const baseSite = `https://site.api.espn.com/apis/site/v2/sports/${cfg.sport}/${cfg.league}`;
+        const leadersUrlV3 = `https://site.api.espn.com/apis/site/v3/sports/${cfg.sport}/${cfg.league}/leaders`;
+
+        const [leadersRes, scoreboardRes, newsRes] = await Promise.all([
+          fetch(leadersUrlV3, { signal: controller.signal }).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`${baseSite}/scoreboard`, { signal: controller.signal }).then(r => r.ok ? r.json() : null).catch(() => null),
+          fetch(`${baseSite}/news?limit=4`, { signal: controller.signal }).then(r => r.ok ? r.json() : null).catch(() => null)
+        ]);
+
+        clearTimeout(timeoutId);
+
+        if (leadersRes) {
+          const parsedLeaders = parseEspnLeadersResponse(leadersRes, cfg.categories);
+          Object.entries(parsedLeaders).forEach(([catKey, list]) => {
+            if (Array.isArray(list) && list.length > 0) {
+              structured.leaders[catKey] = list;
+              structured.isLive = true;
+            }
+          });
+        }
+
+        if (scoreboardRes && Array.isArray(scoreboardRes.events) && scoreboardRes.events.length > 0) {
+          const liveScores = scoreboardRes.events.slice(0, 4).map(ev => {
+            const comp = ev.competitions && ev.competitions[0];
+            const competitors = comp ? comp.competitors : [];
+            const home = competitors.find(c => c.homeAway === 'home') || competitors[0] || {};
+            const away = competitors.find(c => c.homeAway === 'away') || competitors[1] || {};
+            return {
+              away: (away.team && away.team.abbreviation) || 'AWY',
+              awayScore: away.score || '-',
+              home: (home.team && home.team.abbreviation) || 'HME',
+              homeScore: home.score || '-',
+              status: (ev.status && ev.status.type && ev.status.type.shortDetail) || 'SCHED'
+            };
+          });
+          if (liveScores.length > 0) {
+            structured.scores = liveScores;
+            structured.isLive = true;
+          }
+        }
+
+        if (newsRes && Array.isArray(newsRes.articles) && newsRes.articles.length > 0) {
+          structured.news = newsRes.articles.slice(0, 4).map(art => ({
+            title: art.headline || 'Breaking Sports Wire Dispatch',
+            time: art.published ? new Date(art.published).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Today',
+            tag: cfg.name
+          }));
+          structured.isLive = true;
+        }
+      } catch (err) {
+        clearTimeout(timeoutId);
+      }
+
+      appState.cache[leagueKey] = structured;
+      renderLeagueView(leagueKey, structured);
+      document.getElementById('wireLabel').textContent = structured.isLive
+        ? `ESPN Press Wire: ${cfg.name} Live`
+        : `${cfg.name} Statistical Archive`;
+    }
+
+    function renderLeagueView(leagueKey, data) {
+      const cfg = LEAGUE_CONFIG[leagueKey];
+
+      document.getElementById('scoreboardTitle').textContent = `${cfg.name} Wire Scoreboard & Schedule`;
+      document.getElementById('leaderboardsHeading').textContent = cfg.fullTitle;
+      document.getElementById('standingsHeading').textContent = cfg.standingsTitle;
+      document.getElementById('leaderboardsSeasonTag').textContent = data.season || '2026 SEASON';
+      document.getElementById('leaderboardsSourceNote').textContent = data.isLive
+        ? `✔ Live statistical feed active for ${cfg.name} (${cfg.categories.length} official categories).`
+        : `Displaying verified ${cfg.name} statistical leaders across all ${cfg.categories.length} categories.`;
+
+      // Scoreboard
+      const sbContainer = document.getElementById('scoreboardStrip');
+      sbContainer.innerHTML = '';
+      (data.scores || []).forEach(game => {
+        const card = document.createElement('div');
+        card.className = 'score-ticker-card';
+        card.innerHTML = `
+          <div class="score-card-top">
+            <span>${cfg.name} WIRE</span>
+            <strong style="color: var(--accent-red);">${game.status}</strong>
+          </div>
+          <div class="score-team-row">
+            <span>${game.away}</span>
+            <span>${game.awayScore}</span>
+          </div>
+          <div class="score-team-row">
+            <span>${game.home}</span>
+            <span>${game.homeScore}</span>
+          </div>
+        `;
+        sbContainer.appendChild(card);
+      });
+
+      // Category Filter Pills
+      const bar = document.getElementById('categoryFilterBar');
+      bar.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = `press-btn ${appState.selectedCategory === 'all' ? 'active-tab' : ''}`;
+      allBtn.textContent = 'All 6 Categories';
+      allBtn.addEventListener('click', () => {
+        appState.selectedCategory = 'all';
+        renderLeagueView(appState.activeLeague, appState.cache[appState.activeLeague]);
+      });
+      bar.appendChild(allBtn);
+
+      cfg.categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `press-btn ${appState.selectedCategory === cat.key ? 'active-tab' : ''}`;
+        btn.textContent = cat.label;
+        btn.addEventListener('click', () => {
+          appState.selectedCategory = cat.key;
+          renderLeagueView(appState.activeLeague, appState.cache[appState.activeLeague]);
+        });
+        bar.appendChild(btn);
+      });
+
+      // Leaderboards Grid
+      const grid = document.getElementById('leaderboardsGrid');
+      grid.innerHTML = '';
+
+      const categoriesToDisplay = appState.selectedCategory === 'all'
+        ? cfg.categories
+        : cfg.categories.filter(c => c.key === appState.selectedCategory);
+
+      grid.classList.toggle('single-focus', categoriesToDisplay.length === 1);
+
+      categoriesToDisplay.forEach(cat => {
+        const players = (data.leaders && data.leaders[cat.key]) || [];
+        const card = document.createElement('article');
+        card.className = 'stat-card';
+
+        let rowsHtml = '';
+        players.forEach((p, idx) => {
+          const isFirst = idx === 0;
+          rowsHtml += `
+            <div class="leader-row ${isFirst ? 'top-rank' : ''}">
+              <div class="leader-left">
+                <span class="rank-circle ${isFirst ? 'first' : ''}">${idx + 1}</span>
+                <div style="min-width: 0;">
+                  <div class="player-name">${p.name}</div>
+                  <div class="player-meta">${p.team}${p.pos ? ' • ' + p.pos : ''}</div>
+                </div>
+              </div>
+              <div class="leader-right">
+                <div class="stat-val ${isFirst ? 'first' : ''}">${p.val}</div>
+                <div class="stat-unit">${cat.unit}</div>
+              </div>
+            </div>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="stat-card-header">
+            <div>
+              <span class="stat-card-kicker">${cfg.name} OFFICIAL LEDGER</span>
+              <h3 class="stat-card-title">${cat.label}</h3>
+            </div>
+            <span class="stat-card-badge">${cat.shortLabel}</span>
+          </div>
+          <div>${rowsHtml}</div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Standings
+      const tbody = document.getElementById('standingsTableBody');
+      tbody.innerHTML = '';
+      (data.standings || []).forEach(row => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td><strong>${row.rank}. ${row.team}</strong></td>
+          <td class="text-center">${row.w}</td>
+          <td class="text-center">${row.l}</td>
+          <td class="text-center"><strong>${row.pct}</strong></td>
+          <td class="text-right" style="color: var(--ink-secondary);">${row.note}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // News
+      const newsEl = document.getElementById('newsFeedContainer');
+      newsEl.innerHTML = '';
+      (data.news || []).forEach(item => {
+        const art = document.createElement('article');
+        art.className = 'stat-card news-card';
+        art.innerHTML = `
+          <div class="news-card-meta">
+            <span>${item.tag}</span>
+            <span style="color: var(--ink-muted);">${item.time}</span>
+          </div>
+          <h4 class="news-card-title">${item.title}</h4>
+        `;
+        newsEl.appendChild(art);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('editionDate').textContent = new Date().toLocaleDateString('en-US', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      // Dark Mode Toggle
+      const savedTheme = localStorage.getItem('chronicle_sports_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeLabel').textContent = 'Newsprint';
+      }
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('chronicle_sports_theme', isDark ? 'dark' : 'light');
+        document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+        document.getElementById('themeLabel').textContent = isDark ? 'Newsprint' : 'Dark Ink';
+      });
+
+      // League Tabs
+      document.querySelectorAll('.league-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.league-tab').forEach(t => t.classList.remove('active-tab'));
+          tab.classList.add('active-tab');
+          appState.activeLeague = tab.dataset.league;
+          appState.selectedCategory = 'all';
+          loadLeagueData(appState.activeLeague, false);
+        });
+      });
+
+      // Subview Filter
+      document.querySelectorAll('.subview-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.subview-btn').forEach(b => b.classList.remove('active-tab'));
+          btn.classList.add('active-tab');
+          const mode = btn.dataset.subview;
+          const leadersSec = document.getElementById('leaderboardsSection');
+          const standingsSec = document.getElementById('standingsAndNewsSection');
+
+          leadersSec.classList.toggle('hidden', mode === 'standings');
+          standingsSec.classList.toggle('hidden', mode === 'leaders');
+        });
+      });
+
+      // Refresh Wire
+      document.getElementById('refreshWireBtn').addEventListener('click', () => {
+        loadLeagueData(appState.activeLeague, true);
+      });
+
+      // Load NCAAF immediately on open
+      loadLeagueData('ncaaf', false);
+    });
+  </script>
+</body>
+</html>

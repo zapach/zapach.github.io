@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПОЛИГРАФ М-74 // Soviet Psychophysiological Lie Detector (1974)</title>
+  <style>
+    /* ==========================================================================
+       1970s SOVIET ANALOG INSTRUMENTATION DESIGN SYSTEM
+       Hammer-tone olive/grey steel, Bakelite knobs, Nixie tubes, thermal paper
+       ========================================================================== */
+    :root {
+      --chassis-dark: #1d221e;
+      --chassis-olive: #384239;
+      --chassis-olive-light: #4a574b;
+      --panel-grey: #575e58;
+      --panel-recess: #232824;
+      --metal-bezel: #7d857e;
+      --metal-highlight: #a8b0a9;
+      --bakelite: #181412;
+      --bakelite-shine: #362e2a;
+      --nixie-glow: #ff6a1a;
+      --nixie-bg: #1c0b04;
+      --amber-crt: #ffb02e;
+      --lamp-red: #ff2a1f;
+      --lamp-green: #24e05a;
+      --lamp-amber: #ffae19;
+      --paper-bg: #f3ebd9;
+      --paper-grid-major: rgba(185, 65, 50, 0.36);
+      --paper-grid-minor: rgba(185, 65, 50, 0.14);
+      --ink-blue: #163875;
+      --ink-red: #b51f1f;
+      --ink-green: #145e32;
+      --ink-purple: #591c6e;
+      --label-cream: #e8e2d0;
+      --label-text: #161816;
+      --font-tech: "Courier New", Courier, "Lucida Console", monospace;
+      --font-stencil: Impact, "Arial Black", "Helvetica Neue", sans-serif;
+      --font-manual: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 12px;
+      background-color: #111412;
+      background-image:
+        radial-gradient(circle at 50% 20%, #242b25 0%, #0e110f 85%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 6px);
+      color: var(--label-cream);
+      font-family: var(--font-tech);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Main Steel Enclosure */
+    .machine-chassis {
+      width: 100%;
+      max-width: 1340px;
+      background:
+        radial-gradient(rgba(255,255,255,0.04) 1px, transparent 0) 0 0 / 6px 6px,
+        radial-gradient(rgba(0,0,0,0.18) 1px, transparent 0) 3px 3px / 6px 6px,
+        linear-gradient(160deg, var(--chassis-olive-light) 0%, var(--chassis-olive) 48%, #283029 100%);
+      border: 4px solid #161a17;
+      border-radius: 14px;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.85),
+        inset 0 2px 3px rgba(255, 255, 255, 0.22),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.65);
+      padding: 16px;
+      position: relative;
+    }
+
+    /* Corner Slotted Machine Screws */
+    .screw {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #b8c0b9, #5a615b 65%, #2b302c 100%);
+      border: 1px solid #191c1a;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.7), inset 0 1px 1px rgba(255,255,255,0.5);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .screw::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 15%;
+      width: 70%;
+      height: 2px;
+      background: #1f2420;
+      transform: translateY(-50%) rotate(var(--rot, 32deg));
+      box-shadow: 0 1px 0 rgba(255,255,255,0.3);
+    }
+
+    /* Top Header / Nameplate Bar */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(180deg, #272d28 0%, #1b201c 100%);
+      border: 2px solid #121513;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 3px 6px rgba(0,0,0,0.45);
+    }
+
+    .nameplate {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(180deg, #222522, #111311);
+      border: 2px solid var(--metal-bezel);
+      border-radius: 6px;
+      padding: 6px 14px;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.8);
+    }
+
+    .soviet-emblem {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: clamp(1rem, 2.2vw, 1.45rem);
+      letter-spacing: 2px;
+      color: #f0ead8;
+      text-shadow: 0 1px 2px #000;
+      font-weight: 900;
+    }
+
+    .title-block .subtitle {
+      font-size: 0.72rem;
+      color: #aeb8af;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Engraved Metal Plate Labels */
+    .plate-label {
+      display: inline-block;
+      background: linear-gradient(180deg, #e5dec9 0%, #cbc3ad 100%);
+      color: #161816;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 2px 7px;
+      border-radius: 3px;
+      border: 1px solid #3c403c;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.7);
+      text-transform: uppercase;
+    }
+
+    .plate-label.dark {
+      background: linear-gradient(180deg, #222623, #141715);
+      color: #e8e2d0;
+      border-color: #6b736c;
+    }
+
+    /* Navigation Mode Tabs */
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: linear-gradient(180deg, #4b524c 0%, #2f3530 100%);
+      color: #e8e2d0;
+      border: 2px solid #161917;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-tech);
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #121413, inset 0 1px 0 rgba(255,255,255,0.25);
+      transition: transform 0.08s, background 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #121413;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, #753027 0%, #4d1c16 100%);
+      border-color: #ff7c5c;
+      color: #fff5e6;
+      box-shadow: 0 2px 0 #121413, 0 0 12px rgba(255, 85, 45, 0.35);
+    }
+
+    /* Main Instrument Grid */
+    .instrument-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .instrument-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sub-Panels */
+    .sub-panel {
+      background: linear-gradient(180deg, #323933 0%, #242925 100%);
+      border: 2px solid #151816;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 4px 10px rgba(0,0,0,0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       STRIP-CHART RECORDER (MOVING NEEDLES ON GRAPH PAPER)
+       ========================================================================== */
+    .chart-bezel {
+      background: #141715;
+      border: 4px solid #636b64;
+      border-radius: 8px;
+      padding: 6px;
+      box-shadow:
+        inset 0 4px 14px rgba(0,0,0,0.95),
+        0 2px 5px rgba(0,0,0,0.6);
+      position: relative;
+    }
+
+    .chart-glass-overlay {
+      position: absolute;
+      inset: 6px;
+      pointer-events: none;
+      border-radius: 4px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.11) 0%,
+        rgba(255, 255, 255, 0.02) 35%,
+        rgba(0, 0, 0, 0.08) 100%
+      );
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.45);
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      height: 360px;
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--paper-bg);
+    }
+
+    @media (max-width: 600px) {
+      .chart-canvas-wrap {
+        height: 290px;
+      }
+    }
+
+    canvas#polygraphCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .channel-legend {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    @media (max-width: 680px) {
+      .channel-legend {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .ch-badge {
+      background: #1a1e1b;
+      border: 1px solid #484f49;
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 0.68rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .ch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       NIXIE TUBES, ANALOG METER & INDICATOR LAMPS
+       ========================================================================== */
+    .telemetry-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .telemetry-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Analog Deception Meter */
+    .analog-meter-box {
+      background: #171a18;
+      border: 3px solid #6c756d;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: inset 0 3px 10px rgba(0,0,0,0.9);
+    }
+
+    .meter-canvas-wrap {
+      width: 100%;
+      height: 135px;
+      position: relative;
+    }
+
+    canvas#meterCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Nixie Tube Bank */
+    .nixie-bank {
+      background: #141615;
+      border: 3px solid #59615a;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: inset 0 3px 10px rgba(0,0,0,0.9);
+    }
+
+    .nixie-group {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #1b1512;
+      border: 1px solid #3b302a;
+      border-radius: 6px;
+      padding: 5px 10px;
+    }
+
+    .nixie-digits {
+      font-family: "Courier New", monospace;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--nixie-glow);
+      background: var(--nixie-bg);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #4a2311;
+      text-shadow:
+        0 0 6px rgba(255, 106, 26, 0.9),
+        0 0 14px rgba(255, 68, 0, 0.65);
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.9);
+      min-width: 78px;
+      text-align: right;
+    }
+
+    /* Glowing Jewelled Indicator Lamps */
+    .lamp-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+      background: #1b1f1c;
+      border: 1px solid #454d46;
+      border-radius: 7px;
+      padding: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lamp-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.65rem;
+      color: #c5cdc6;
+      text-align: center;
+    }
+
+    .jewel-lamp {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 3px solid #7d857e;
+      background: #2b1818;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.6);
+      transition: all 0.15s ease;
+    }
+
+    .jewel-lamp.green.on {
+      background: radial-gradient(circle at 35% 35%, #b8ffcb, var(--lamp-green) 55%, #0c6e27 100%);
+      box-shadow: 0 0 14px var(--lamp-green), inset 0 1px 3px #fff;
+    }
+
+    .jewel-lamp.amber.on {
+      background: radial-gradient(circle at 35% 35%, #fff0b8, var(--lamp-amber) 55%, #8a5300 100%);
+      box-shadow: 0 0 14px var(--lamp-amber), inset 0 1px 3px #fff;
+    }
+
+    .jewel-lamp.red.on {
+      background: radial-gradient(circle at 35% 35%, #ffc2bd, var(--lamp-red) 55%, #7a0c06 100%);
+      box-shadow: 0 0 16px var(--lamp-red), inset 0 1px 3px #fff;
+    }
+
+    /* ==========================================================================
+       CONTROLS, TOGGLE SWITCHES, SLIDERS & TAPE ARCHIVE
+       ========================================================================== */
+    .control-section {
+      background: #212622;
+      border: 1px solid #454d46;
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .soviet-btn {
+      flex: 1;
+      min-width: 115px;
+      background: linear-gradient(180deg, #5c645d 0%, #3b423c 100%);
+      color: #f4efe0;
+      border: 2px solid #141715;
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-family: var(--font-tech);
+      font-size: 0.76rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #111312, inset 0 1px 0 rgba(255,255,255,0.28);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.06s, filter 0.12s;
+    }
+
+    .soviet-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .soviet-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #111312;
+    }
+
+    .soviet-btn.danger {
+      background: linear-gradient(180deg, #9c2b23 0%, #631712 100%);
+      border-color: #240806;
+    }
+
+    .soviet-btn.active-rec {
+      background: linear-gradient(180deg, #d63227 0%, #871810 100%);
+      box-shadow: 0 2px 0 #111312, 0 0 14px rgba(255, 55, 40, 0.65);
+      animation: pulseRec 1.1s infinite alternate;
+    }
+
+    @keyframes pulseRec {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.25); }
+    }
+
+    /* Tactile Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #181c19;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #383f39;
+      font-size: 0.75rem;
+    }
+
+    .switch-btn {
+      width: 54px;
+      height: 26px;
+      background: #101211;
+      border: 2px solid #6b736c;
+      border-radius: 14px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .switch-btn::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #d6ded7, #6d756e);
+      transition: transform 0.16s ease;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.8);
+    }
+
+    .switch-btn.on {
+      background: #1b3d24;
+      border-color: var(--lamp-green);
+    }
+
+    .switch-btn.on::after {
+      transform: translateX(26px);
+      background: radial-gradient(circle at 35% 35%, #b8ffcb, var(--lamp-green));
+    }
+
+    /* Range Slider Styled as Soviet Potentiometer Fader */
+    input[type="range"].soviet-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      background: #111412;
+      border: 1px solid #59615a;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    input[type="range"].soviet-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 24px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #3a312c, #181412);
+      border: 2px solid #9da69e;
+      cursor: pointer;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+    }
+
+    /* Sample Library & Reel List */
+    .reel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .reel-list::-webkit-scrollbar {
+      width: 7px;
+    }
+    .reel-list::-webkit-scrollbar-track {
+      background: #151816;
+      border-radius: 4px;
+    }
+    .reel-list::-webkit-scrollbar-thumb {
+      background: #4e574f;
+      border-radius: 4px;
+    }
+
+    .reel-item {
+      background: #181c19;
+      border: 1px solid #3f4740;
+      border-radius: 6px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .reel-item:hover {
+      border-color: #828c83;
+      background: #202621;
+    }
+
+    .reel-item.playing {
+      border-color: var(--amber-crt);
+      background: #292318;
+    }
+
+    .reel-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .reel-title {
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #f0ead8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reel-sub {
+      font-size: 0.67rem;
+      color: #9ea89f;
+    }
+
+    .verdict-pill {
+      font-size: 0.64rem;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .verdict-pill.truth {
+      background: rgba(36, 224, 90, 0.18);
+      color: #6eff96;
+      border: 1px solid #24e05a;
+    }
+
+    .verdict-pill.lie {
+      background: rgba(255, 42, 31, 0.22);
+      color: #ff857d;
+      border: 1px solid #ff2a1f;
+    }
+
+    .verdict-pill.inconclusive {
+      background: rgba(255, 174, 25, 0.2);
+      color: #ffd075;
+      border: 1px solid #ffae19;
+    }
+
+    .verdict-pill.pending {
+      background: rgba(160, 170, 162, 0.15);
+      color: #c2cbc3;
+      border: 1px solid #6b736c;
+    }
+
+    /* ==========================================================================
+       OFFICIAL SOVIET TELETYPE DOSSIER / VERDICT CARD
+       ========================================================================== */
+    .dossier-paper {
+      background: var(--paper-bg);
+      color: #191b19;
+      border: 2px solid #8a816c;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: var(--font-tech);
+      box-shadow: inset 0 0 18px rgba(120, 102, 74, 0.25), 0 3px 8px rgba(0,0,0,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dossier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px dashed #6b6352;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      font-size: 0.72rem;
+    }
+
+    .stamp-box {
+      border: 3px solid #9e1f1f;
+      color: #9e1f1f;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      transform: rotate(-2deg);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: inline-block;
+      margin: 4px 0;
+    }
+
+    .stamp-box.truth {
+      border-color: #146b32;
+      color: #146b32;
+    }
+
+    .stamp-box.inconclusive {
+      border-color: #9e6208;
+      color: #9e6208;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 12px;
+      font-size: 0.73rem;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(0,0,0,0.2);
+    }
+
+    /* ==========================================================================
+       HISTORY & THEORY VIEW (SOVIET TECHNICAL MANUAL)
+       ========================================================================== */
+    .manual-view {
+      display: none;
+      background: #efe7d3;
+      color: #1c1d1b;
+      border: 3px solid #595243;
+      border-radius: 10px;
+      padding: 22px 26px;
+      font-family: var(--font-manual);
+      line-height: 1.62;
+      box-shadow: inset 0 0 35px rgba(110, 95, 68, 0.25);
+    }
+
+    .manual-view.active {
+      display: block;
+    }
+
+    .manual-view h2 {
+      font-family: var(--font-tech);
+      border-bottom: 2px solid #2b2923;
+      padding-bottom: 6px;
+      margin-top: 0;
+      color: #7d1919;
+      letter-spacing: 1px;
+    }
+
+    .manual-view h3 {
+      font-family: var(--font-tech);
+      color: #1c3523;
+      margin-top: 20px;
+      margin-bottom: 6px;
+      border-left: 4px solid #7d1919;
+      padding-left: 10px;
+    }
+
+    .manual-callout {
+      background: rgba(125, 25, 25, 0.08);
+      border: 1px solid #7d1919;
+      border-left: 5px solid #7d1919;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 0.95rem;
+    }
+
+    .manual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .manual-card {
+      background: rgba(255, 255, 255, 0.45);
+      border: 1px solid #9c927c;
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+
+    /* Status Toast / Message Banner (No alert() used) */
+    .status-banner {
+      background: #141815;
+      border: 1px solid #5c665d;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.75rem;
+      color: var(--amber-crt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="machine-chassis">
+    <!-- TOP HEADER & SOVIET NAMEPLATE -->
+    <header class="top-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="screw" style="--rot: 24deg;"></div>
+        <div class="nameplate">
+          <!-- Custom SVG Soviet Scientific Instrument Crest -->
+          <svg class="soviet-emblem" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="#7d1c16" stroke="#e8c568" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="22" fill="none" stroke="#e8c568" stroke-width="1" stroke-dasharray="3 2"/>
+            <!-- Oscilloscope wave + Star -->
+            <polygon points="32,8 35.5,18 46,18 37.5,24 40.5,34 32,28 23.5,34 26.5,24 18,18 28.5,18" fill="#f2cf66"/>
+            <polyline points="12,44 21,44 25,35 30,52 35,38 39,46 52,46" fill="none" stroke="#f2cf66" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="title-block">
+            <h1>ПОЛИГРАФ М-74 // LIE DETECTOR</h1>
+            <div class="subtitle">НИИ ПСИХОФИЗИОЛОГИИ СССР • VOICE STRESS &amp; BIOMETRIC ANALYZER • 1974</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <nav class="mode-tabs" aria-label="Machine Sections">
+        <button class="tab-btn active" id="tabConsole" onclick="switchView('console')">
+          <span>🎛️</span> КОНСОЛЬ / CONSOLE
+        </button>
+        <button class="tab-btn" id="tabManual" onclick="switchView('manual')">
+          <span>📖</span> ИСТОРИЯ И ТЕОРИЯ / HISTORY &amp; THEORY
+        </button>
+        <button class="tab-btn" id="btnMute" onclick="toggleAudioMute()" title="Toggle mechanical clicks and motor hum">
+          <span id="muteIcon">🔊</span> <span id="muteLabel">SFX: ON</span>
+        </button>
+        <div class="screw" style="--rot: -40deg;"></div>
+      </nav>
+    </header>
+
+    <!-- STATUS TELETYPE BAR -->
+    <div class="status-banner" style="margin-bottom: 12px;">
+      <span id="statusText">СИСТЕМА ГОТОВА // SYSTEM READY — SELECT A SPEECH REEL, UPLOAD AUDIO, OR ACTIVATE MICROPHONE.</span>
+      <span class="plate-label dark" id="paperSpeedLabel">FEED: 25 MM/S</span>
+    </div>
+
+    <!-- ======================================================================
+         VIEW 1: MAIN INSTRUMENT CONSOLE
+         ====================================================================== -->
+    <main id="consoleView" class="instrument-grid">
+      <!-- LEFT COLUMN: 4-CHANNEL STRIP CHART RECORDER & DOSSIER -->
+      <section class="sub-panel">
+        <div class="panel-header">
+          <span class="plate-label">САМОПИСЕЦ Н-327-4 // 4-CHANNEL INK GALVANOMETER</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="soviet-btn" style="padding:4px 9px; min-width:auto; font-size:0.68rem;" onclick="togglePaperFeed()">
+              ⏯ <span id="feedBtnText">PAUSE FEED</span>
+            </button>
+            <button class="soviet-btn" style="padding:4px 9px; min-width:auto; font-size:0.68rem;" onclick="clearChartPaper()">
+              🧻 NEW ROLL
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrolling Thermal Graph Paper + Moving Needles Canvas -->
+        <div class="chart-bezel">
+          <div class="chart-canvas-wrap">
+            <canvas id="polygraphCanvas"></canvas>
+          </div>
+          <div class="chart-glass-overlay"></div>
+        </div>
+
+        <!-- 4 Channel Ink Legend -->
+        <div class="channel-legend">
+          <div class="ch-badge">
+            <span><span class="ch-dot" style="background:var(--ink-blue);"></span> CH-1 VOICE TREMOR</span>
+            <strong id="valCh1">8.4Hz</strong>
+          </div>
+          <div class="ch-badge">
+            <span><span class="ch-dot" style="background:var(--ink-purple);"></span> CH-2 PITCH JITTER</span>
+            <strong id="valCh2">12%</strong>
+          </div>
+          <div class="ch-badge">
+            <span><span class="ch-dot" style="background:var(--ink-red);"></span> CH-3 CARDIO PULSE</span>
+            <strong id="valCh3">72 BPM</strong>
+          </div>
+          <div class="ch-badge">
+            <span><span class="ch-dot" style="background:var(--ink-green);"></span> CH-4 GSR / BREATH</span>
+            <strong id="valCh4">2.1 µS</strong>
+          </div>
+        </div>
+
+        <!-- Official Printed Verdict & Analysis Dossier -->
+        <div class="dossier-paper" id="dossierCard">
+          <div class="dossier-header">
+            <div>
+              <strong>ПРОТОКОЛ ДОПРОСА // INTERROGATION ANALYSIS REPORT</strong><br/>
+              <span id="dossierSubject">SUBJECT / SOURCE: AWAITING AUDIO INPUT...</span>
+            </div>
+            <div style="text-align:right;">
+              <span id="dossierTimestamp">DATE: 1974-11-07</span><br/>
+              <button onclick="copyDossierText()" style="margin-top:3px; cursor:pointer; font-family:inherit; font-size:0.66rem; background:#ded5be; border:1px solid #595243; border-radius:3px; padding:2px 6px;">
+                📋 COPY DOSSIER
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div>
+              <div class="stamp-box inconclusive" id="verdictStamp">ОЖИДАНИЕ // STANDBY</div>
+              <div id="verdictSummary" style="font-size:0.76rem; margin-top:4px; max-width:520px;">
+                Speak into the microphone, load an audio file, or play an archival sample reel to compute vocal micro-tremor and simulated autonomic stress markers.
+              </div>
+            </div>
+            <div style="text-align:right; min-width:120px;">
+              <div style="font-size:0.68rem; color:#4f493d;">DECEPTION PROBABILITY</div>
+              <div id="verdictScore" style="font-size:1.75rem; font-weight:900; color:#7d1919;">--%</div>
+            </div>
+          </div>
+
+          <div class="metrics-grid" id="dossierMetrics">
+            <div>• <strong>Vocal Micro-Tremor (8–12Hz):</strong> <span id="mTremor">--</span></div>
+            <div>• <strong>Pitch / F0 Instability:</strong> <span id="mPitch">--</span></div>
+            <div>• <strong>Cardiac Acceleration (Sim):</strong> <span id="mCardio">--</span></div>
+            <div>• <strong>Electrodermal / GSR Spike (Sim):</strong> <span id="mGsr">--</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: TELEMETRY METERS, BIOMETRIC SIMULATOR, AUDIO & TAPE LIBRARY -->
+      <section class="sub-panel">
+        <div class="panel-header">
+          <span class="plate-label">БЛОК ТЕЛЕМЕТРИИ // BIOMETRIC &amp; VOICE TELEMETRY</span>
+          <span class="plate-label dark" id="inputModeBadge">IDLE</span>
+        </div>
+
+        <!-- Analog Dial Meter + Nixie Tube Readouts -->
+        <div class="telemetry-row">
+          <div class="analog-meter-box">
+            <span class="plate-label" style="margin-bottom:4px;">ИНДЕКС ЛЖИ // DECEPTION METER</span>
+            <div class="meter-canvas-wrap">
+              <canvas id="meterCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="nixie-bank">
+            <div class="nixie-group">
+              <div>
+                <div style="font-size:0.68rem; color:#c9b8a3; font-weight:bold;">ПУЛЬС / HEART</div>
+                <div style="font-size:0.6rem; color:#8c7d6b;">BEATS PER MIN</div>
+              </div>
+              <div class="nixie-digits" id="nixieBpm">072</div>
+            </div>
+
+            <div class="nixie-group">
+              <div>
+                <div style="font-size:0.68rem; color:#c9b8a3; font-weight:bold;">НАПРЯЖЕНИЕ</div>
+                <div style="font-size:0.6rem; color:#8c7d6b;">STRESS INDEX %</div>
+              </div>
+              <div class="nixie-digits" id="nixieStress">014</div>
+            </div>
+
+            <div class="nixie-group">
+              <div>
+                <div style="font-size:0.68rem; color:#c9b8a3; font-weight:bold;">МИКРОТРЕМОР</div>
+                <div style="font-size:0.6rem; color:#8c7d6b;">TREMOR MOD %</div>
+              </div>
+              <div class="nixie-digits" id="nixieTremor">082</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicator Lamps -->
+        <div class="lamp-strip">
+          <div class="lamp-unit">
+            <div class="jewel-lamp green on" id="lampPower"></div>
+            <span>СЕТЬ<br/>POWER</span>
+          </div>
+          <div class="lamp-unit">
+            <div class="jewel-lamp amber" id="lampAudio"></div>
+            <span>СИГНАЛ<br/>AUDIO IN</span>
+          </div>
+          <div class="lamp-unit">
+            <div class="jewel-lamp green" id="lampPulse"></div>
+            <span>ПУЛЬС<br/>CUFF SENSOR</span>
+          </div>
+          <div class="lamp-unit">
+            <div class="jewel-lamp green" id="lampTruth"></div>
+            <span>ПРАВДА<br/>TRUTHFUL</span>
+          </div>
+          <div class="lamp-unit">
+            <div class="jewel-lamp red" id="lampLie"></div>
+            <span>ЛОЖЬ!<br/>DECEPTION</span>
+          </div>
+        </div>
+
+        <!-- Simulated Biometric Sensors (Answering the Heartbeat Question) -->
+        <div class="control-section">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="plate-label">ДАТЧИКИ ТЕЛА // BIOMETRIC CUFF &amp; GSR SIMULATOR</span>
+            <span style="font-size:0.66rem; color:#a8b5aa;">FUSES WITH VOICE</span>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <strong>Simulated Pulse &amp; GSR Cuff (Кардио + КГР)</strong><br/>
+              <span style="font-size:0.66rem; color:#9da89f;">Couples simulated heart rate &amp; skin conductance to vocal stress</span>
+            </div>
+            <button class="switch-btn on" id="biometricToggle" onclick="toggleBiometrics()" aria-label="Toggle Biometric Simulation"></button>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:4px; font-size:0.72rem;">
+            <div style="display:flex; justify-content:space-between;">
+              <span>Subject Baseline Nervousness / Agitation (Волнение):</span>
+              <strong id="agitationVal" style="color:var(--amber-crt);">25% (CALM)</strong>
+            </div>
+            <input type="range" min="0" max="100" value="25" class="soviet-slider" id="agitationSlider" oninput="updateAgitation(this.value)" />
+          </div>
+        </div>
+
+        <!-- Live Microphone & Audio File Input -->
+        <div class="control-section">
+          <span class="plate-label">ВВОД АУДИО // LIVE INTERROGATION &amp; FILE INPUT</span>
+          <div class="btn-row">
+            <button class="soviet-btn danger" id="btnMic" onclick="toggleMicrophone()">
+              🎙️ <span id="micBtnLabel">TALK TO MACHINE (MIC)</span>
+            </button>
+            <button class="soviet-btn" onclick="document.getElementById('audioFileInput').click()">
+              📂 LOAD AUDIO FILE
+            </button>
+            <button class="soviet-btn" id="btnStopAudio" onclick="stopAllAudio()" style="min-width:85px; flex:0.6;">
+              ⏹ STOP
+            </button>
+            <input type="file" id="audioFileInput" accept="audio/*" style="display:none;" onchange="handleFileUpload(event)" />
+          </div>
+        </div>
+
+        <!-- Sample Speech Library & Evidence Reels -->
+        <div class="control-section" style="flex:1;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <span class="plate-label">АРХИВ ОБРАЗЦОВ // SPEECH SAMPLE LIBRARY</span>
+            <button class="soviet-btn" id="btnFetchWiki" onclick="fetchWikimediaSpeeches()" style="padding:4px 8px; min-width:auto; font-size:0.66rem;">
+              🌐 FETCH HISTORICAL CLIPS
+            </button>
+          </div>
+          <div style="font-size:0.67rem; color:#a4b0a6;">
+            Play built-in vocal stress samples, fetch public-domain historical speeches, or review your recorded/uploaded clips:
+          </div>
+
+          <div class="reel-list" id="reelList">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         VIEW 2: HISTORY & SCIENTIFIC THEORY MANUAL
+         ====================================================================== -->
+    <article id="manualView" class="manual-view">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <span class="plate-label dark">ТЕХНИЧЕСКОЕ ОПИСАНИЕ И ИНСТРУКЦИЯ ПО ЭКСПЛУАТАЦИИ • ИЗД. 1974 Г.</span>
+        <button class="soviet-btn" style="min-width:auto; padding:6px 12px;" onclick="switchView('console')">
+          ◀ RETURN TO INSTRUMENT CONSOLE
+        </button>
+      </div>
+
+      <h2>ПОЛИГРАФ М-74: SCIENTIFIC THEORY &amp; COLD WAR HISTORY</h2>
+
+      <div class="manual-callout">
+        <strong>CRITICAL SCIENTIFIC QUESTION: Does a lie detector require a person's heartbeat to be monitored?</strong><br/>
+        <strong>Short Answer:</strong> Yes—for any credible polygraph examination, cardiovascular monitoring (heart rate, pulse amplitude, and relative blood pressure) alongside respiration and electrodermal skin conductance is essential. Voice-only lie detectors (Voice Stress Analyzers) exist and were heavily researched in the 1970s, but peer-reviewed science shows that <em>voice alone is far less reliable without physiological cardiovascular data</em>.
+      </div>
+
+      <div class="manual-grid">
+        <div class="manual-card">
+          <h3>1. Why Heartbeat &amp; Autonomic Sensors Matter</h3>
+          <p>
+            There is no unique physiological "Pinocchio reflex" exclusively triggered by telling a lie. Instead, traditional polygraphs (pioneered by John Larson and Leonarde Keeler in the 1920s–1930s) measure <strong>autonomic nervous system arousal</strong>—the involuntary "fight-or-flight" sympathetic surge caused by fear of detection, cognitive load, or emotional conflict:
+          </p>
+          <ul>
+            <li><strong>Cardiograph (Pulse / Blood Pressure):</strong> Deception stress triggers adrenaline release, accelerating heart rate (BPM) and altering pulse wave amplitude.</li>
+            <li><strong>Pneumograph (Respiration):</strong> Subjects frequently suppress breathing rate or depth immediately after a deceptive answer, followed by a compensatory deep breath.</li>
+            <li><strong>Galvanic Skin Response (GSR / EDA):</strong> Eccrine sweat glands in the fingers react within 1–3 seconds to sympathetic arousal, increasing skin electrical conductance.</li>
+          </ul>
+        </div>
+
+        <div class="manual-card">
+          <h3>2. 1970s Voice Stress Analysis (VSA / PSE)</h3>
+          <p>
+            In the early 1970s, both American engineers (the Psychological Stress Evaluator, PSE) and Soviet acoustic laboratories explored whether deception could be detected <em>contactlessly</em> from voice recordings alone:
+          </p>
+          <ul>
+            <li><strong>8–12 Hz Micro-Tremor Theory:</strong> Healthy, relaxed vocal cord muscles exhibit an involuntary physiological micro-tremor around 8–12 Hz (known as Lippold tremor).</li>
+            <li><strong>Tremor Suppression:</strong> Under acute psychological stress, autonomic tension stiffens the laryngeal muscles, suppressing this 8–12 Hz modulation and producing a flatter, tighter vocal envelope alongside fundamental frequency (F0) pitch jitter.</li>
+            <li><strong>Scientific Consensus:</strong> Controlled laboratory studies show VSA struggles to distinguish deception from ordinary nervousness—which is why the <strong>М-74</strong> fuses acoustic tremor/pitch analysis with simulated cardiograph and GSR channels.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>3. History of Polygraphy in the USSR &amp; Cold War Era</h3>
+      <p>
+        The history of lie detection in the Soviet Union followed a dramatic ideological arc from pioneering neuroscience in the 1920s to clandestine KGB engineering in the 1970s:
+      </p>
+      <ul>
+        <li><strong>1920s — Alexander Luria's "Combined Motor Method":</strong> Long before modern computerized polygraphs, Soviet neuropsychologist Alexander Luria conducted groundbreaking experiments in Moscow measuring how emotional conflict and concealed guilt disrupted a subject's reaction time and involuntary hand-press tremors during word-association tests.</li>
+        <li><strong>1930s–1960s — Official Ideological Rejection:</strong> Under Stalin and Andrey Vyshinsky, Soviet jurisprudence officially denounced the American polygraph as a "bourgeois pseudoscience" incompatible with Marxist-Leninist legal theory (even as intelligence services quietly studied Western equipment).</li>
+        <li><strong>1970s — KGB "Laboratory 30" &amp; Acoustic Psychophysiology:</strong> By the early 1970s, Soviet special services and the USSR Academy of Sciences established dedicated psychophysiological laboratories (most famously KGB Unit / Laboratory 30 led by Dr. Valery Varlamov) to build domestic multi-channel polygraphs and contactless voice-stress analyzers capable of screening diplomats, intelligence assets, and suspects over telephone lines or magnetic tape.</li>
+      </ul>
+    </article>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       POLYGRAPH M-74 ENGINE: AUDIO ANALYSIS, PROCEDURAL SPEECH, BIOMETRICS & CHART
+       ========================================================================== */
+
+    // --- Global Application State ---
+    const state = {
+      audioCtx: null,
+      analyser: null,
+      dataTime: null,
+      dataFreq: null,
+      micStream: null,
+      micSource: null,
+      activeAudioEl: null,
+      activeMediaSource: null,
+      synthSourceNode: null,
+      isMicActive: false,
+      isPlayingSample: false,
+      currentSampleId: null,
+      feedRunning: true,
+      biometricsEnabled: true,
+      agitation: 25, // 0 to 100
+      muted: false,
+      // Real-time physiological & vocal metrics
+      metrics: {
+        rms: 0,
+        tremorMod: 82,      // 8-12 Hz micro-tremor health (high = relaxed, low = stressed)
+        pitchJitter: 12,    // Vocal tension / frequency instability %
+        heartRate: 72,      // Simulated BPM
+        gsrLevel: 2.1,      // Microsiemens
+        stressIndex: 14,    // 0-100 composite stress
+        deceptionProb: 15,  // 0-100 final rating
+        speechEnergyFrames: 0,
+        accumulatedStress: 0,
+        accumulatedTremor: 0,
+        accumulatedJitter: 0,
+        peakBpm: 72,
+        peakGsr: 2.1
+      },
+      // Strip-chart history buffers (4 channels)
+      chartHistory: {
+        ch1: [], // Voice tremor waveform
+        ch2: [], // Pitch & amplitude spike
+        ch3: [], // ECG / Heartbeat pulse trace
+        ch4: []  // GSR / Respiration curve
+      },
+      ecgPhase: 0,
+      breathPhase: 0,
+      lastBeatTime: 0,
+      meterNeedleAngle: -0.75,
+      meterTargetAngle: -0.75
+    };
+
+    // Pre-loaded Archival Speech Library (Procedural realistic vocal-cadence synthesis + optional Wikimedia fetches)
+    const sampleLibrary = [
+      {
+        id: "reel-01",
+        code: "TAPE-01",
+        title: "Baseline Calibration: Moscow Weather Bulletin (1974)",
+        speaker: "Announcer V. Kirillov (Neutral Control)",
+        duration: 6.5,
+        type: "procedural",
+        profile: { stressBias: 0.14, pitchBase: 135, pitchVar: 12, tremorHz: 10.2, rate: 1.0, choppy: false },
+        transcript: "Temperature in Moscow is minus four degrees, light snow, atmospheric pressure 752 millimeters.",
+        verdict: "TRUTHFUL",
+        score: 16
+      },
+      {
+        id: "reel-02",
+        code: "TAPE-02",
+        title: "Historic Cadence: 'I Am Not A Crook' (Nov 1973)",
+        speaker: "Archival Press Statement Simulation",
+        duration: 7.0,
+        type: "procedural",
+        profile: { stressBias: 0.84, pitchBase: 165, pitchVar: 58, tremorHz: 3.1, rate: 1.32, choppy: true },
+        transcript: "People have got to know whether or not their President is a crook. Well, I am not a crook.",
+        verdict: "DECEPTION",
+        score: 86
+      },
+      {
+        id: "reel-03",
+        code: "TAPE-03",
+        title: "Historic Cadence: 'I Did Not Have Relations...' (Jan 1998)",
+        speaker: "Televised Denial Cadence Simulation",
+        duration: 7.2,
+        type: "procedural",
+        profile: { stressBias: 0.78, pitchBase: 148, pitchVar: 46, tremorHz: 3.8, rate: 0.88, choppy: true },
+        transcript: "I want to say one thing to the American people. I did not have sexual relations with that woman.",
+        verdict: "DECEPTION",
+        score: 81
+      },
+      {
+        id: "reel-04",
+        code: "TAPE-04",
+        title: "Interrogation Subject #409: Border Alibi Denial",
+        speaker: "Suspect K. — Checkpoint 4 Interrogation",
+        duration: 6.8,
+        type: "procedural",
+        profile: { stressBias: 0.69, pitchBase: 185, pitchVar: 52, tremorHz: 4.4, rate: 1.25, choppy: true },
+        transcript: "I never crossed the restricted sector. My transit papers were stamped at 0600 hours by the duty officer!",
+        verdict: "INCONCLUSIVE",
+        score: 64
+      },
+      {
+        id: "reel-05",
+        code: "TAPE-05",
+        title: "Cosmonaut Flight Telemetry Check (Soyuz-14)",
+        speaker: "Flight Engineer — Nominal Orbit Report",
+        duration: 6.2,
+        type: "procedural",
+        profile: { stressBias: 0.21, pitchBase: 142, pitchVar: 16, tremorHz: 9.6, rate: 1.05, choppy: false },
+        transcript: "Zarya, this is Berkut. Solar panels deployed, cabin pressure nominal, heart rate steady.",
+        verdict: "TRUTHFUL",
+        score: 21
+      }
+    ];
+
+    // --- Initialize Audio Context Safely on User Interaction ---
+    function ensureAudioContext() {
+      if (!state.audioCtx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        state.audioCtx = new AudioCtx();
+        state.analyser = state.audioCtx.createAnalyser();
+        state.analyser.fftSize = 2048;
+        state.analyser.smoothingTimeConstant = 0.72;
+        state.dataTime = new Float32Array(state.analyser.fftSize);
+        state.dataFreq = new Uint8Array(state.analyser.frequencyBinCount);
+      }
+      if (state.audioCtx.state === "suspended") {
+        state.audioCtx.resume();
+      }
+    }
+
+    // --- Synthesized 1970s Mechanical Relay Clicks & Verdict Tones (No external audio files) ---
+    function playRelayClick(freq = 190, duration = 0.035) {
+      if (state.muted) return;
+      try {
+        ensureAudioContext();
+        const osc = state.audioCtx.createOscillator();
+        const gain = state.audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, state.audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(55, state.audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(0.14, state.audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, state.audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(state.audioCtx.destination);
+        osc.start();
+        osc.stop(state.audioCtx.currentTime + duration);
+      } catch (e) { /* Ignore audio policy block before first click */ }
+    }
+
+    function playVerdictTone(verdictType) {
+      if (state.muted) return;
+      try {
+        ensureAudioContext();
+        const now = state.audioCtx.currentTime;
+        const osc = state.audioCtx.createOscillator();
+        const gain = state.audioCtx.createGain();
+
+        if (verdictType === "DECEPTION") {
+          // Soviet alarm buzz
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(145, now);
+          osc.frequency.setValueAtTime(110, now + 0.18);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.45);
+        } else if (verdictType === "TRUTHFUL") {
+          // Clean scientific chime
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } else {
+          // Neutral double beep
+          osc.type = "square";
+          osc.frequency.setValueAtTime(340, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(state.audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    // --- UI View & Controls ---
+    function switchView(viewName) {
+      playRelayClick(240, 0.04);
+      const consoleView = document.getElementById("consoleView");
+      const manualView = document.getElementById("manualView");
+      const tabConsole = document.getElementById("tabConsole");
+      const tabManual = document.getElementById("tabManual");
+
+      if (viewName === "manual") {
+        consoleView.classList.add("hidden-view");
+        manualView.classList.add("active");
+        tabConsole.classList.remove("active");
+        tabManual.classList.add("active");
+      } else {
+        manualView.classList.remove("active");
+        consoleView.classList.remove("hidden-view");
+        tabManual.classList.remove("active");
+        tabConsole.classList.add("active");
+        resizeCanvases();
+      }
+    }
+
+    function toggleAudioMute() {
+      state.muted = !state.muted;
+      document.getElementById("muteIcon").textContent = state.muted ? "🔇" : "🔊";
+      document.getElementById("muteLabel").textContent = state.muted ? "SFX: OFF" : "SFX: ON";
+      if (!state.muted) playRelayClick(280, 0.03);
+    }
+
+    function togglePaperFeed() {
+      playRelayClick(180, 0.04);
+      state.feedRunning = !state.feedRunning;
+      document.getElementById("feedBtnText").textContent = state.feedRunning ? "PAUSE FEED" : "RESUME FEED";
+      document.getElementById("paperSpeedLabel").textContent = state.feedRunning ? "FEED: 25 MM/S" : "FEED: HALTED";
+    }
+
+    function clearChartPaper() {
+      playRelayClick(150, 0.06);
+      state.chartHistory.ch1 = [];
+      state.chartHistory.ch2 = [];
+      state.chartHistory.ch3 = [];
+      state.chartHistory.ch4 = [];
+      setStatus("INSTALLED FRESH THERMAL GRAPH PAPER ROLL.");
+    }
+
+    function toggleBiometrics() {
+      playRelayClick(210, 0.04);
+      state.biometricsEnabled = !state.biometricsEnabled;
+      const btn = document.getElementById("biometricToggle");
+      const lamp = document.getElementById("lampPulse");
+      btn.classList.toggle("on", state.biometricsEnabled);
+      lamp.classList.toggle("on", state.biometricsEnabled);
+      setStatus(
+        state.biometricsEnabled
+          ? "CARDIO & GSR CUFF SENSORS ENGAGED (MULTI-CHANNEL POLYGRAPH MODE)."
+          : "BIOMETRIC CUFF BYPASSED — VOICE-STRESS ONLY MODE (REDUCED RELIABILITY)."
+      );
+    }
+
+    function updateAgitation(val) {
+      state.agitation = parseInt(val, 10);
+      let label = "CALM";
+      if (state.agitation > 70) label = "HIGH ANXIETY";
+      else if (state.agitation > 40) label = "NERVOUS";
+      document.getElementById("agitationVal").textContent = `${state.agitation}% (${label})`;
+    }
+
+    function setStatus(msg) {
+      document.getElementById("statusText").textContent = msg;
+    }
+
+    // --- Reset Session Accumulators Before New Analysis ---
+    function resetAnalysisAccumulators(subjectLabel) {
+      state.metrics.speechEnergyFrames = 0;
+      state.metrics.accumulatedStress = 0;
+      state.metrics.accumulatedTremor = 0;
+      state.metrics.accumulatedJitter = 0;
+      state.metrics.peakBpm = Math.round(64 + state.agitation * 0.35);
+      state.metrics.peakGsr = +(1.6 + state.agitation * 0.03).toFixed(1);
+
+      document.getElementById("dossierSubject").textContent = `SUBJECT / SOURCE: ${subjectLabel}`;
+      document.getElementById("dossierTimestamp").textContent = `REC TIME: ${new Date().toLocaleTimeString()}`;
+      const stamp = document.getElementById("verdictStamp");
+      stamp.className = "stamp-box inconclusive";
+      stamp.textContent = "АНАЛИЗ... // ANALYZING";
+      document.getElementById("verdictSummary").textContent =
+        "Sampling vocal fold micro-tremor (8–12 Hz), pitch jitter, and autonomic sensor deflection...";
+      document.getElementById("verdictScore").textContent = "...";
+    }
+
+    // --- Finalize & Print Verdict onto Dossier ---
+    function finalizeVerdict(subjectTitle, itemToUpdate = null) {
+      const m = state.metrics;
+      const frames = Math.max(1, m.speechEnergyFrames);
+      const avgStress = m.accumulatedStress / frames;
+      const avgTremor = Math.round(m.accumulatedTremor / frames);
+      const avgJitter = Math.round(m.accumulatedJitter / frames);
+
+      // Combine vocal acoustic stress with biometric sensor weight
+      let deceptionScore = Math.round(avgStress);
+      if (!state.biometricsEnabled) {
+        // Without heartbeat & GSR, voice-only has higher uncertainty
+        deceptionScore = Math.min(96, Math.max(8, Math.round(deceptionScore * 0.92)));
+      }
+
+      let verdictKey = "INCONCLUSIVE";
+      let stampText = "НЕОПРЕДЕЛЕННО // INCONCLUSIVE";
+      let stampClass = "stamp-box inconclusive";
+      let summary = "";
+
+      if (deceptionScore >= 67) {
+        verdictKey = "DECEPTION";
+        stampText = "ЛОЖЬ // DECEPTION DETECTED";
+        stampClass = "stamp-box";
+        summary = state.biometricsEnabled
+          ? `Significant 8–12 Hz vocal micro-tremor suppression (${avgTremor}%) paired with elevated pitch instability (${avgJitter}%) and sympathetic cardiac/GSR surge (${m.peakBpm} BPM). High probability of deceptive stress.`
+          : `Vocal micro-tremor suppression (${avgTremor}%) and high pitch jitter (${avgJitter}%) detected. Note: Biometric cuff offline; verify with heartbeat monitoring.`;
+      } else if (deceptionScore <= 42) {
+        verdictKey = "TRUTHFUL";
+        stampText = "ПРАВДА // TRUTHFUL (LOW STRESS)";
+        stampClass = "stamp-box truth";
+        summary = `Healthy 8–12 Hz laryngeal micro-tremor preserved (${avgTremor}%), stable fundamental frequency (${avgJitter}% jitter), and baseline autonomic stability (${m.peakBpm} BPM). No significant deception markers.`;
+      } else {
+        verdictKey = "INCONCLUSIVE";
+        stampText = "НЕОПРЕДЕЛЕННО // ELEVATED TENSION";
+        stampClass = "stamp-box inconclusive";
+        summary = `Moderate vocal tension (${avgJitter}% jitter) and elevated baseline arousal (${m.peakBpm} BPM). Pattern may reflect general interrogation anxiety rather than deliberate fabrication.`;
+      }
+
+      const stamp = document.getElementById("verdictStamp");
+      stamp.className = stampClass;
+      stamp.textContent = stampText;
+      document.getElementById("verdictScore").textContent = `${deceptionScore}%`;
+      document.getElementById("verdictSummary").textContent = summary;
+
+      document.getElementById("mTremor").textContent = `${avgTremor}% (${avgTremor < 45 ? "SUPPRESSED" : "NOMINAL"})`;
+      document.getElementById("mPitch").textContent = `${avgJitter}% (${avgJitter > 42 ? "UNSTABLE" : "STEADY"})`;
+      document.getElementById("mCardio").textContent = state.biometricsEnabled
+        ? `Peak ${m.peakBpm} BPM`
+        : "SENSOR BYPASSED";
+      document.getElementById("mGsr").textContent = state.biometricsEnabled
+        ? `Peak ${m.peakGsr.toFixed(1)} µS`
+        : "SENSOR BYPASSED";
+
+      // Light up Truth or Lie Jewel Lamps
+      document.getElementById("lampTruth").classList.toggle("on", verdictKey === "TRUTHFUL");
+      document.getElementById("lampLie").classList.toggle("on", verdictKey === "DECEPTION");
+      playVerdictTone(verdictKey);
+
+      if (itemToUpdate) {
+        itemToUpdate.verdict = verdictKey;
+        itemToUpdate.score = deceptionScore;
+        renderReelList();
+      }
+      setStatus(`ANALYSIS COMPLETE FOR "${subjectTitle}" — RATING: ${deceptionScore}% (${verdictKey}).`);
+    }
+
+    // --- Stop Any Running Audio / Mic ---
+    function stopAllAudio(finalizeCurrent = false) {
+      if (state.isMicActive) {
+        state.isMicActive = false;
+        if (state.micStream) {
+          state.micStream.getTracks().forEach(t => t.stop());
+          state.micStream = null;
+        }
+        if (state.micSource) {
+          try { state.micSource.disconnect(); } catch (e) {}
+          state.micSource = null;
+        }
+        const btnMic = document.getElementById("btnMic");
+        btnMic.classList.remove("active-rec");
+        document.getElementById("micBtnLabel").textContent = "TALK TO MACHINE (MIC)";
+        if (finalizeCurrent && state.metrics.speechEnergyFrames > 5) {
+          finalizeVerdict("LIVE MICROPHONE INTERROGATION");
+        }
+      }
+
+      if (state.activeAudioEl) {
+        state.activeAudioEl.pause();
+        state.activeAudioEl.currentTime = 0;
+        state.activeAudioEl = null;
+      }
+
+      if (state.synthSourceNode) {
+        try { state.synthSourceNode.stop(); } catch (e) {}
+        state.synthSourceNode = null;
+      }
+
+      state.isPlayingSample = false;
+      state.currentSampleId = null;
+      document.getElementById("lampAudio").classList.remove("on");
+      document.getElementById("inputModeBadge").textContent = "IDLE";
+      renderReelList();
+    }
+
+    // --- Live Microphone Input ---
+    async function toggleMicrophone() {
+      playRelayClick(230, 0.04);
+      if (state.isMicActive) {
+        stopAllAudio(true);
+        return;
+      }
+
+      stopAllAudio(false);
+      try {
+        ensureAudioContext();
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        state.micStream = stream;
+        state.micSource = state.audioCtx.createMediaStreamSource(stream);
+        state.micSource.connect(state.analyser);
+        // Do NOT connect micSource to destination to prevent feedback howl
+
+        state.isMicActive = true;
+        document.getElementById("btnMic").classList.add("active-rec");
+        document.getElementById("micBtnLabel").textContent = "STOP & ANALYZE MIC";
+        document.getElementById("lampAudio").classList.add("on");
+        document.getElementById("lampTruth").classList.remove("on");
+        document.getElementById("lampLie").classList.remove("on");
+        document.getElementById("inputModeBadge").textContent = "LIVE MIC";
+
+        resetAnalysisAccumulators("LIVE MICROPHONE SUBJECT");
+        setStatus("MICROPHONE LIVE — SPEAK CLEARLY INTO THE MACHINE, THEN CLICK 'STOP & ANALYZE MIC'.");
+      } catch (err) {
+        setStatus("MICROPHONE ACCESS DENIED OR UNAVAILABLE — TRY LOADING AN AUDIO FILE OR SAMPLE REEL.");
+      }
+    }
+
+    // --- Handle User Audio File Upload (.mp3, .wav, .ogg, .m4a) ---
+    function handleFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      playRelayClick(200, 0.04);
+
+      const blobUrl = URL.createObjectURL(file);
+      const newReel = {
+        id: "user-" + Date.now(),
+        code: "USER-" + (sampleLibrary.length + 1).toString().padStart(2, "0"),
+        title: file.name,
+        speaker: "Uploaded Audio Evidence (" + Math.round(file.size / 1024) + " KB)",
+        type: "url",
+        url: blobUrl,
+        verdict: "PENDING",
+        score: null
+      };
+      sampleLibrary.unshift(newReel);
+      renderReelList();
+      playSampleReel(newReel.id);
+      event.target.value = "";
+    }
+
+    // --- Play Either a URL-based Audio File or a Procedural Vocal-Cadence Sample ---
+    function playSampleReel(reelId) {
+      const item = sampleLibrary.find(r => r.id === reelId);
+      if (!item) return;
+
+      playRelayClick(215, 0.04);
+      stopAllAudio(false);
+      ensureAudioContext();
+
+      state.isPlayingSample = true;
+      state.currentSampleId = reelId;
+      document.getElementById("lampAudio").classList.add("on");
+      document.getElementById("lampTruth").classList.remove("on");
+      document.getElementById("lampLie").classList.remove("on");
+      document.getElementById("inputModeBadge").textContent = item.code;
+      renderReelList();
+
+      resetAnalysisAccumulators(`${item.code}: ${item.title}`);
+      setStatus(`PLAYING & ANALYZING [${item.code}] — "${item.transcript || item.title}"`);
+
+      if (item.type === "url" && item.url) {
+        const audio = new Audio();
+        audio.crossOrigin = "anonymous";
+        audio.src = item.url;
+        state.activeAudioEl = audio;
+
+        const srcNode = state.audioCtx.createMediaElementSource(audio);
+        srcNode.connect(state.analyser);
+        state.analyser.connect(state.audioCtx.destination);
+
+        audio.onended = () => {
+          finalizeVerdict(item.title, item);
+          stopAllAudio(false);
+        };
+        audio.onerror = () => {
+          setStatus(`ERROR DECODING AUDIO STREAM FOR ${item.title}.`);
+          stopAllAudio(false);
+        };
+        audio.play().catch(() => {
+          setStatus("AUDIO PLAYBACK BLOCKED BY BROWSER — CLICK AGAIN TO START.");
+          stopAllAudio(false);
+        });
+      } else if (item.type === "procedural") {
+        playProceduralSpeechBuffer(item);
+      }
+    }
+
+    // --- Procedural Speech Formant & Syllable Cadence Synthesizer (100% Offline Reliable) ---
+    function playProceduralSpeechBuffer(item) {
+      const ctx = state.audioCtx;
+      const sr = ctx.sampleRate;
+      const dur = item.duration || 6.0;
+      const totalSamples = Math.floor(sr * dur);
+      const buffer = ctx.createBuffer(1, totalSamples, sr);
+      const out = buffer.getChannelData(0);
+      const p = item.profile;
+
+      let phase = 0;
+      let modPhase = 0;
+      const syllableRate = 4.2 * p.rate;
+
+      for (let i = 0; i < totalSamples; i++) {
+        const t = i / sr;
+        // Syllable amplitude envelope with realistic pauses
+        const wordGroup = Math.sin(t * 1.45 * p.rate) > (p.choppy ? -0.05 : -0.45) ? 1 : 0;
+        const syllEnv = Math.max(0, Math.sin(Math.PI * ((t * syllableRate) % 1)));
+        const env = wordGroup * Math.pow(syllEnv, 0.75);
+
+        // Micro-tremor modulation (8-12 Hz when relaxed, suppressed when stressed)
+        modPhase += (2 * Math.PI * p.tremorHz) / sr;
+        const tremorDepth = p.stressBias > 0.5 ? 0.04 : 0.24;
+        const tremor = 1 + tremorDepth * Math.sin(modPhase);
+
+        // Fundamental pitch + stress jitter
+        const jitter = p.stressBias > 0.5 ? (Math.random() - 0.5) * 18 : (Math.random() - 0.5) * 3;
+        const f0 = p.pitchBase + Math.sin(t * 3.1) * p.pitchVar + jitter;
+        phase += (2 * Math.PI * f0) / sr;
+
+        // Glottal pulse + vowel formant harmonics
+        const glottal = Math.sin(phase) + 0.55 * Math.sin(2 * phase) + 0.3 * Math.sin(3 * phase) + 0.15 * Math.sin(5 * phase);
+        const breathNoise = (Math.random() * 2 - 1) * 0.06;
+        out[i] = (glottal * 0.28 + breathNoise) * env * tremor;
+      }
+
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(state.analyser);
+      state.analyser.connect(ctx.destination);
+      state.synthSourceNode = src;
+
+      src.onended = () => {
+        if (state.currentSampleId === item.id) {
+          finalizeVerdict(item.title, item);
+          stopAllAudio(false);
+        }
+      };
+      src.start();
+    }
+
+    // --- Fetch Public-Domain Historical Speech Clips from Wikimedia Commons API ---
+    async function fetchWikimediaSpeeches() {
+      const btn = document.getElementById("btnFetchWiki");
+      btn.disabled = true;
+      btn.textContent = "⏳ FETCHING...";
+      playRelayClick(250, 0.04);
+      setStatus("QUERYING ARCHIVAL SPEECH REPOSITORY (WIKIMEDIA COMMONS)...");
+
+      const queries = [
+        "John F. Kennedy Ich bin ein Berliner",
+        "Apollo 11 one small step",
+        "Franklin D. Roosevelt Pearl Harbor speech"
+      ];
+
+      let addedCount = 0;
+      try {
+        for (const q of queries) {
+          const apiUrl = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype:audio+${encodeURIComponent(q)}&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url|size&format=json&origin=*`;
+          const resp = await fetch(apiUrl);
+          if (!resp.ok) continue;
+          const data = await resp.json();
+          if (data.query && data.query.pages) {
+            const page = Object.values(data.query.pages)[0];
+            const info = page && page.imageinfo && page.imageinfo[0];
+            if (info && info.url && !sampleLibrary.some(s => s.url === info.url)) {
+              const cleanTitle = page.title.replace(/^File:/i, "").replace(/\.[^.]+$/, "").replace(/_/g, " ");
+              sampleLibrary.push({
+                id: "wiki-" + page.pageid,
+                code: "ARCH-" + (sampleLibrary.length + 1).toString().padStart(2, "0"),
+                title: cleanTitle,
+                speaker: "Wikimedia Commons Historical Audio",
+                type: "url",
+                url: info.url,
+                verdict: "PENDING",
+                score: null
+              });
+              addedCount++;
+            }
+          }
+        }
+      } catch (e) {
+        // Graceful fallback if offline or blocked
+      }
+
+      btn.disabled = false;
+      btn.textContent = "🌐 FETCH HISTORICAL CLIPS";
+      renderReelList();
+
+      if (addedCount > 0) {
+        setStatus(`FETCHED ${addedCount} HISTORICAL SPEECH REELS FROM ARCHIVE. CLICK PLAY TO ANALYZE.`);
+      } else {
+        setStatus("ARCHIVE SYNC COMPLETE (OFFLINE/SANDBOX FALLBACK: ALL BUILT-IN SPEECH REELS READY).");
+      }
+    }
+
+    // --- Render Sample Library List ---
+    function renderReelList() {
+      const container = document.getElementById("reelList");
+      container.innerHTML = "";
+
+      sampleLibrary.forEach(item => {
+        const isPlaying = state.currentSampleId === item.id;
+        const div = document.createElement("div");
+        div.className = "reel-item" + (isPlaying ? " playing" : "");
+
+        let pillClass = "pending";
+        let pillLabel = "READY";
+        if (item.verdict === "TRUTHFUL") {
+          pillClass = "truth";
+          pillLabel = `TRUTH ${item.score}%`;
+        } else if (item.verdict === "DECEPTION") {
+          pillClass = "lie";
+          pillLabel = `LIE ${item.score}%`;
+        } else if (item.verdict === "INCONCLUSIVE") {
+          pillClass = "inconclusive";
+          pillLabel = `TENSE ${item.score}%`;
+        }
+
+        div.innerHTML = `
+          <div class="reel-meta">
+            <div class="reel-title">[${item.code}] ${item.title}</div>
+            <div class="reel-sub">${item.speaker}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+            <span class="verdict-pill ${pillClass}">${pillLabel}</span>
+            <button class="soviet-btn" style="min-width:auto; padding:4px 9px; font-size:0.68rem;" onclick="playSampleReel('${item.id}')">
+              ${isPlaying ? "🔊 LIVE" : "▶ PLAY"}
+            </button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // --- Copy Dossier Report to Clipboard (using execCommand fallback for iFrame safety) ---
+    function copyDossierText() {
+      playRelayClick(260, 0.03);
+      const subj = document.getElementById("dossierSubject").textContent;
+      const verdict = document.getElementById("verdictStamp").textContent;
+      const score = document.getElementById("verdictScore").textContent;
+      const summary = document.getElementById("verdictSummary").textContent;
+      const m1 = document.getElementById("mTremor").textContent;
+      const m2 = document.getElementById("mPitch").textContent;
+      const m3 = document.getElementById("mCardio").textContent;
+      const m4 = document.getElementById("mGsr").textContent;
+
+      const report = [
+        "=== ПОЛИГРАФ М-74 // INTERROGATION ANALYSIS REPORT ===",
+        subj,
+        `VERDICT: ${verdict} (Deception Rating: ${score})`,
+        `SUMMARY: ${summary}`,
+        `• Micro-Tremor: ${m1}`,
+        `• Pitch Instability: ${m2}`,
+        `• Cardio Pulse: ${m3}`,
+        `• Galvanic Skin Response: ${m4}`
+      ].join("\n");
+
+      const ta = document.createElement("textarea");
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        setStatus("INTERROGATION DOSSIER COPIED TO CLIPBOARD.");
+      } catch (e) {
+        setStatus("UNABLE TO COPY DOSSIER IN THIS BROWSER CONTEXT.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // ==========================================================================
+    // REAL-TIME SIGNAL PROCESSING & BIOMETRIC SIMULATION LOOP
+    // ==========================================================================
+    function processSignals(dt) {
+      const m = state.metrics;
+      let rms = 0;
+      let zcr = 0;
+      let highFreqRatio = 0;
+
+      const hasLiveAudio = (state.isMicActive || state.isPlayingSample) && state.analyser;
+
+      if (hasLiveAudio) {
+        state.analyser.getFloatTimeDomainData(state.dataTime);
+        state.analyser.getByteFrequencyData(state.dataFreq);
+
+        let sumSq = 0;
+        let crossings = 0;
+        for (let i = 1; i < state.dataTime.length; i++) {
+          const v = state.dataTime[i];
+          sumSq += v * v;
+          if ((v >= 0 && state.dataTime[i - 1] < 0) || (v < 0 && state.dataTime[i - 1] >= 0)) {
+            crossings++;
+          }
+        }
+        rms = Math.sqrt(sumSq / state.dataTime.length);
+        zcr = crossings / state.dataTime.length;
+
+        // Spectral tilt: stressed voices shift energy into upper harmonics (1.5kHz - 4kHz)
+        let lowEnergy = 1;
+        let highEnergy = 0;
+        for (let b = 4; b < 32; b++) lowEnergy += state.dataFreq[b];
+        for (let b = 45; b < 160; b++) highEnergy += state.dataFreq[b];
+        highFreqRatio = highEnergy / lowEnergy;
+      }
+
+      m.rms = rms;
+      const isSpeaking = rms > 0.015;
+
+      // Target physiological values driven by agitation slider + live acoustic stress
+      const baseAgitation = state.agitation;
+      let instantVocalStress = baseAgitation * 0.45;
+
+      if (isSpeaking) {
+        // Combine pitch/ZCR instability + upper harmonic vocal tension
+        const tensionScore = Math.min(100, (zcr * 420) + (highFreqRatio * 28) + (baseAgitation * 0.35));
+        instantVocalStress = tensionScore;
+
+        // Micro-tremor (8-12 Hz) drops when vocal cords tighten under stress
+        const targetTremor = Math.max(12, Math.min(95, 96 - instantVocalStress * 0.78));
+        m.tremorMod += (targetTremor - m.tremorMod) * 0.14;
+
+        const targetJitter = Math.max(6, Math.min(94, instantVocalStress * 0.88));
+        m.pitchJitter += (targetJitter - m.pitchJitter) * 0.14;
+      } else {
+        // Return toward baseline when silent
+        const idleTremor = Math.max(35, 90 - baseAgitation * 0.45);
+        m.tremorMod += (idleTremor - m.tremorMod) * 0.05;
+        m.pitchJitter += ((8 + baseAgitation * 0.25) - m.pitchJitter) * 0.05;
+      }
+
+      // Simulated Heartbeat (BPM) & Galvanic Skin Response (GSR)
+      const targetBpm = state.biometricsEnabled
+        ? Math.round(62 + baseAgitation * 0.36 + (isSpeaking ? instantVocalStress * 0.34 : 0))
+        : 0;
+      m.heartRate += (targetBpm - m.heartRate) * 0.04;
+
+      const targetGsr = state.biometricsEnabled
+        ? +(1.5 + baseAgitation * 0.035 + (isSpeaking ? instantVocalStress * 0.045 : 0)).toFixed(2)
+        : 0;
+      m.gsrLevel += (targetGsr - m.gsrLevel) * 0.05;
+
+      // Composite Stress & Deception Index
+      const compositeStress = state.biometricsEnabled
+        ? (instantVocalStress * 0.55) + ((m.heartRate - 60) * 0.55) + (m.gsrLevel * 2.2)
+        : instantVocalStress;
+      const clampedStress = Math.max(5, Math.min(99, compositeStress));
+      m.stressIndex += (clampedStress - m.stressIndex) * 0.1;
+
+      // Accumulate metrics during active speech for final dossier verdict
+      if (hasLiveAudio && isSpeaking) {
+        m.speechEnergyFrames++;
+        m.accumulatedStress += m.stressIndex;
+        m.accumulatedTremor += m.tremorMod;
+        m.accumulatedJitter += m.pitchJitter;
+        if (Math.round(m.heartRate) > m.peakBpm) m.peakBpm = Math.round(m.heartRate);
+        if (m.gsrLevel > m.peakGsr) m.peakGsr = m.gsrLevel;
+      }
+
+      // Generate Strip-Chart Waveforms for the 4 Mechanical Ink Needles
+      if (state.feedRunning) {
+        const now = performance.now() / 1000;
+
+        // CH-1: Voice Micro-Tremor (8-12Hz carrier modulated by voice RMS)
+        const tremorHz = 8 + (m.tremorMod / 100) * 4;
+        const amp1 = isSpeaking ? Math.min(1, rms * 5.5) : 0.08;
+        const w1 = Math.sin(now * Math.PI * 2 * tremorHz) * amp1 * (0.4 + (m.tremorMod / 120));
+
+        // CH-2: Pitch & Amplitude Tension Spike
+        const w2 = isSpeaking
+          ? Math.tanh((m.pitchJitter / 45) * Math.sin(now * 29) + (Math.random() - 0.5) * 0.5) * Math.min(1, rms * 6)
+          : (Math.random() - 0.5) * 0.05;
+
+        // CH-3: Realistic ECG Waveform (P-QRS-T complex driven by simulated BPM)
+        let w3 = 0;
+        if (state.biometricsEnabled && m.heartRate > 20) {
+          const beatsPerSec = m.heartRate / 60;
+          state.ecgPhase = (state.ecgPhase + dt * beatsPerSec) % 1;
+          const p = state.ecgPhase;
+          if (p < 0.1) w3 = 0.16 * Math.sin((p / 0.1) * Math.PI); // P wave
+          else if (p >= 0.16 && p < 0.20) w3 = -0.22; // Q dip
+          else if (p >= 0.20 && p < 0.26) w3 = 0.95 * Math.sin(((p - 0.20) / 0.06) * Math.PI); // R peak!
+          else if (p >= 0.26 && p < 0.31) w3 = -0.32; // S dip
+          else if (p >= 0.42 && p < 0.58) w3 = 0.26 * Math.sin(((p - 0.42) / 0.16) * Math.PI); // T wave
+          else w3 = (Math.random() - 0.5) * 0.03;
+        }
+
+        // CH-4: Respiration + Galvanic Skin Conductance Shift
+        let w4 = 0;
+        if (state.biometricsEnabled) {
+          const breathRate = 0.26 + (m.stressIndex / 100) * 0.22;
+          state.breathPhase += dt * breathRate * Math.PI * 2;
+          const gsrOffset = ((m.gsrLevel - 2.0) / 6.0) * 0.55;
+          w4 = Math.max(-0.9, Math.min(0.9, Math.sin(state.breathPhase) * 0.45 + gsrOffset));
+        }
+
+        pushChartSample(w1, w2, w3, w4);
+      }
+
+      // Update Nixie Tubes & Channel Readouts
+      document.getElementById("nixieBpm").textContent = state.biometricsEnabled
+        ? Math.round(m.heartRate).toString().padStart(3, "0")
+        : "---";
+      document.getElementById("nixieStress").textContent = Math.round(m.stressIndex).toString().padStart(3, "0");
+      document.getElementById("nixieTremor").textContent = Math.round(m.tremorMod).toString().padStart(3, "0");
+
+      document.getElementById("valCh1").textContent = `${(8 + (m.tremorMod / 100) * 4).toFixed(1)}Hz`;
+      document.getElementById("valCh2").textContent = `${Math.round(m.pitchJitter)}%`;
+      document.getElementById("valCh3").textContent = state.biometricsEnabled ? `${Math.round(m.heartRate)} BPM` : "OFF";
+      document.getElementById("valCh4").textContent = state.biometricsEnabled ? `${m.gsrLevel.toFixed(1)} µS` : "OFF";
+
+      // Update Analog Meter Needle Target (-0.78 rad to +0.78 rad)
+      state.meterTargetAngle = -0.78 + (m.stressIndex / 100) * 1.56;
+      state.meterNeedleAngle += (state.meterTargetAngle - state.meterNeedleAngle) * 0.12;
+    }
+
+    function pushChartSample(w1, w2, w3, w4) {
+      const maxPts = 520;
+      state.chartHistory.ch1.push(w1);
+      state.chartHistory.ch2.push(w2);
+      state.chartHistory.ch3.push(w3);
+      state.chartHistory.ch4.push(w4);
+      if (state.chartHistory.ch1.length > maxPts) {
+        state.chartHistory.ch1.shift();
+        state.chartHistory.ch2.shift();
+        state.chartHistory.ch3.shift();
+        state.chartHistory.ch4.shift();
+      }
+    }
+
+    // ==========================================================================
+    // CANVAS RENDERERS: SCROLLING THERMAL PAPER + 4 PHYSICAL GALVANOMETER NEEDLES
+    // ==========================================================================
+    const polyCanvas = document.getElementById("polygraphCanvas");
+    const polyCtx = polyCanvas.getContext("2d");
+    const meterCanvas = document.getElementById("meterCanvas");
+    const meterCtx = meterCanvas.getContext("2d");
+    let paperScrollOffset = 0;
+
+    function resizeCanvases() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (polyCanvas.parentElement) {
+        const rect = polyCanvas.parentElement.getBoundingClientRect();
+        polyCanvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        polyCanvas.height = Math.max(200, Math.floor(rect.height * dpr));
+      }
+      if (meterCanvas.parentElement) {
+        const mRect = meterCanvas.parentElement.getBoundingClientRect();
+        meterCanvas.width = Math.max(180, Math.floor(mRect.width * dpr));
+        meterCanvas.height = Math.max(100, Math.floor(mRect.height * dpr));
+      }
+    }
+
+    function drawStripChart(dt) {
+      const w = polyCanvas.width;
+      const h = polyCanvas.height;
+      const ctx = polyCtx;
+
+      // 1. Thermal Graph Paper Background
+      ctx.fillStyle = "#f3ebd9";
+      ctx.fillRect(0, 0, w, h);
+
+      // Right-hand mechanical galvanometer carriage zone
+      const needlePivotX = w - 34;
+      const penTipX = w - 115;
+
+      if (state.feedRunning) {
+        paperScrollOffset = (paperScrollOffset + dt * 68) % 40;
+      }
+
+      // Minor & Major Red Thermal Grid Lines
+      const minorStep = 10;
+      const majorStep = 40;
+
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(185, 65, 50, 0.14)";
+      ctx.beginPath();
+      for (let x = penTipX - paperScrollOffset; x >= 0; x -= minorStep) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+      }
+      for (let y = 0; y <= h; y += minorStep) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(penTipX, y);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(185, 65, 50, 0.34)";
+      ctx.beginPath();
+      for (let x = penTipX - paperScrollOffset; x >= 0; x -= majorStep) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, h);
+      }
+      for (let y = 0; y <= h; y += majorStep) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(penTipX, y);
+      }
+      ctx.stroke();
+
+      // Channel Track Dividers & Cyrillic Stamp Labels on Paper
+      const channels = [
+        { data: state.chartHistory.ch1, color: "#163875", label: "I. МИКРОТРЕМОР" },
+        { data: state.chartHistory.ch2, color: "#591c6e", label: "II. ЧАСТОТА / PITCH" },
+        { data: state.chartHistory.ch3, color: "#b51f1f", label: "III. КАРДИО / ECG" },
+        { data: state.chartHistory.ch4, color: "#145e32", label: "IV. КГР / BREATH" }
+      ];
+
+      const bandHeight = h / 4;
+      ctx.font = `bold ${Math.max(10, Math.floor(h * 0.028))}px "Courier New", monospace`;
+
+      channels.forEach((ch, idx) => {
+        const centerY = bandHeight * idx + bandHeight * 0.5;
+        const ampScale = bandHeight * 0.41;
+
+        // Subtle horizontal lane border
+        if (idx > 0) {
+          ctx.strokeStyle = "rgba(90, 75, 55, 0.25)";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(0, bandHeight * idx);
+          ctx.lineTo(w, bandHeight * idx);
+          ctx.stroke();
+        }
+
+        // Printed Channel Name on Paper
+        ctx.fillStyle = "rgba(70, 55, 42, 0.55)";
+        ctx.fillText(ch.label, 10, bandHeight * idx + 15);
+
+        // Draw Ink Trace up to Pen Tip X
+        let currentPenY = centerY;
+        if (ch.data.length > 1) {
+          ctx.strokeStyle = ch.color;
+          ctx.lineWidth = 2.1;
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+          const stepX = penTipX / 515;
+          for (let i = 0; i < ch.data.length; i++) {
+            const px = penTipX - (ch.data.length - 1 - i) * stepX;
+            const py = centerY - ch.data[i] * ampScale;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+            if (i === ch.data.length - 1) currentPenY = py;
+          }
+          ctx.stroke();
+        }
+
+        // Draw Physical Soviet Galvanometer Metal Housing & Moving Needle Arm
+        drawGalvanometerNeedle(ctx, needlePivotX, centerY, penTipX, currentPenY, ch.color);
+      });
+
+      // Vertical Metal Guide Bar separating Paper from Needle Turrets
+      const barGrad = ctx.createLinearGradient(w - 58, 0, w, 0);
+      barGrad.addColorStop(0, "#2c312d");
+      barGrad.addColorStop(0.5, "#4c544d");
+      barGrad.addColorStop(1, "#1e221f");
+      ctx.fillStyle = barGrad;
+      ctx.fillRect(w - 54, 0, 54, h);
+
+      // Re-draw pivot caps on top of metal housing
+      channels.forEach((ch, idx) => {
+        const centerY = bandHeight * idx + bandHeight * 0.5;
+        ctx.beginPath();
+        ctx.arc(needlePivotX, centerY, 12, 0, Math.PI * 2);
+        ctx.fillStyle = "#181412";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#9da69e";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(needlePivotX, centerY, 4, 0, Math.PI * 2);
+        ctx.fillStyle = ch.color;
+        ctx.fill();
+      });
+    }
+
+    function drawGalvanometerNeedle(ctx, pivotX, pivotY, tipX, tipY, inkColor) {
+      // Drop shadow on thermal paper
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.25)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(pivotX, pivotY + 4);
+      ctx.lineTo(tipX, tipY + 4);
+      ctx.stroke();
+
+      // Tapered steel capillary needle arm
+      ctx.strokeStyle = "#2b302c";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(pivotX, pivotY);
+      ctx.lineTo(tipX, tipY);
+      ctx.stroke();
+
+      // Highlight edge on steel needle
+      ctx.strokeStyle = "#c8d1c9";
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.moveTo(pivotX, pivotY - 0.8);
+      ctx.lineTo(tipX, tipY - 0.8);
+      ctx.stroke();
+
+      // Ink reservoir nib at tip
+      ctx.beginPath();
+      ctx.arc(tipX, tipY, 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = inkColor;
+      ctx.fill();
+    }
+
+    // --- Analog Deception VU Meter Renderer ---
+    function drawAnalogMeter() {
+      const w = meterCanvas.width;
+      const h = meterCanvas.height;
+      const ctx = meterCtx;
+
+      // Warm aged dial face
+      ctx.fillStyle = "#efe5ce";
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cy = h * 0.88;
+      const radius = Math.min(w * 0.44, h * 0.74);
+
+      // Green (Truth) & Red (Deception) Scale Arcs
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, -Math.PI * 0.5 - 0.78, -Math.PI * 0.5 + 0.15);
+      ctx.strokeStyle = "#1b7a3d";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, -Math.PI * 0.5 + 0.15, -Math.PI * 0.5 + 0.78);
+      ctx.strokeStyle = "#b8251d";
+      ctx.stroke();
+
+      // Tick Marks & Numbers
+      ctx.strokeStyle = "#1d1f1d";
+      ctx.fillStyle = "#1d1f1d";
+      ctx.font = `bold ${Math.max(10, Math.floor(h * 0.085))}px "Courier New", monospace`;
+      ctx.textAlign = "center";
+
+      for (let i = 0; i <= 10; i++) {
+        const frac = i / 10;
+        const ang = -Math.PI * 0.5 - 0.78 + frac * 1.56;
+        const inner = i % 2 === 0 ? radius - 14 : radius - 8;
+        const outer = radius + 4;
+        ctx.lineWidth = i % 2 === 0 ? 2 : 1;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ang) * inner, cy + Math.sin(ang) * inner);
+        ctx.lineTo(cx + Math.cos(ang) * outer, cy + Math.sin(ang) * outer);
+        ctx.stroke();
+
+        if (i % 2 === 0) {
+          const lx = cx + Math.cos(ang) * (radius - 26);
+          const ly = cy + Math.sin(ang) * (radius - 26);
+          ctx.fillText((i * 10).toString(), lx, ly + 4);
+        }
+      }
+
+      ctx.fillStyle = "#5c5343";
+      ctx.font = `bold ${Math.max(9, Math.floor(h * 0.07))}px "Courier New", monospace`;
+      ctx.fillText("ПРАВДА / ЛОЖЬ %", cx, cy - radius * 0.36);
+
+      // Swinging Meter Needle
+      const needleAng = -Math.PI * 0.5 + state.meterNeedleAngle;
+      const tipX = cx + Math.cos(needleAng) * (radius + 2);
+      const tipY = cy + Math.sin(needleAng) * (radius + 2);
+
+      ctx.strokeStyle = "#b51d16";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(tipX, tipY);
+      ctx.stroke();
+
+      // Center Bakelite Pivot Cap
+      ctx.beginPath();
+      ctx.arc(cx, cy, 11, 0, Math.PI * 2);
+      ctx.fillStyle = "#1b1817";
+      ctx.fill();
+      ctx.strokeStyle = "#7d857e";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // --- Master 60FPS Animation Loop ---
+    let lastFrameTime = performance.now();
+    function animateLoop(now) {
+      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      processSignals(dt);
+      drawStripChart(dt);
+      drawAnalogMeter();
+
+      requestAnimationFrame(animateLoop);
+    }
+
+    // --- Boot Sequence ---
+    window.addEventListener("resize", resizeCanvases);
+    window.onload = function () {
+      resizeCanvases();
+      renderReelList();
+      // Pre-fill flat baseline on graph paper so needles start mid-roll
+      for (let i = 0; i < 320; i++) {
+        pushChartSample(0, 0, 0, 0);
+      }
+      requestAnimationFrame(animateLoop);
+    };
+  </script>
+</body>
+</html>

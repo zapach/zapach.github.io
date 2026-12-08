@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Center - The Daily Chronicle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Classic Year-2000 Newspaper Portal Styling */
+    body {
+      background-color: #f4f1ea;
+      color: #1a1a1a;
+      font-family: Georgia, "Times New Roman", Times, serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-masthead {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      letter-spacing: -0.5px;
+    }
+
+    .font-ui {
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+    }
+
+    .font-mono-data {
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    /* Classic Y2K Beveled & Crisp Borders */
+    .y2k-box {
+      background-color: #ffffff;
+      border: 1px solid #999999;
+      box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.08);
+    }
+
+    .y2k-header-bar {
+      background: linear-gradient(to bottom, #004488 0%, #002b55 100%);
+      color: #ffffff;
+      font-family: Verdana, Arial, sans-serif;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid #000000;
+    }
+
+    .y2k-sub-bar {
+      background-color: #e6e2d6;
+      border-bottom: 1px solid #b5b0a1;
+      font-family: Verdana, Arial, sans-serif;
+    }
+
+    .y2k-btn {
+      background: linear-gradient(to bottom, #ffffff 0%, #e4e4e4 100%);
+      border: 1px solid #777777;
+      border-bottom-color: #333333;
+      border-right-color: #333333;
+      color: #111111;
+      font-family: Verdana, Arial, sans-serif;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .y2k-btn:hover {
+      background: linear-gradient(to bottom, #f5f8fc 0%, #d8e4f2 100%);
+    }
+
+    .y2k-btn:active, .y2k-btn.active {
+      background: #003366;
+      color: #ffffff;
+      border-color: #001a33;
+    }
+
+    /* Navigation Bar Tabs */
+    .nav-tab {
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      color: #ffffff;
+      text-decoration: none;
+      border-right: 1px solid #1a4d80;
+      display: inline-block;
+      transition: background-color 0.12s ease;
+    }
+
+    .nav-tab:hover {
+      background-color: #004c99;
+      text-decoration: underline;
+    }
+
+    .nav-tab.active-tab {
+      background-color: #f4f1ea;
+      color: #111111;
+      border-top: 3px solid #8b0000;
+      margin-top: -3px;
+      padding-top: 7px;
+      border-bottom: 2px solid #f4f1ea;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Custom Scrollbar for Hourly Strip */
+    .hourly-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .hourly-scroll::-webkit-scrollbar-track {
+      background: #e6e2d6;
+      border-top: 1px solid #bbb;
+    }
+    .hourly-scroll::-webkit-scrollbar-thumb {
+      background: #003366;
+      border: 1px solid #001a33;
+    }
+
+    /* Table Striping */
+    .chronicle-table th {
+      background-color: #ece8dc;
+      border-bottom: 2px solid #222222;
+      border-top: 1px solid #999999;
+      font-family: Verdana, Arial, sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 6px 8px;
+      text-align: left;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chronicle-table th:hover {
+      background-color: #dfd9c8;
+    }
+    .chronicle-table td {
+      border-bottom: 1px solid #dddddd;
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+    .chronicle-table tr:nth-child(even) {
+      background-color: #faf9f5;
+    }
+    .chronicle-table tr:hover {
+      background-color: #eef4fa;
+    }
+
+    /* Radar Canvas Cursor */
+    #weatherCanvas {
+      cursor: crosshair;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP UTILITY / EDITION BAR -->
+  <div class="bg-[#e8e3d5] border-b border-[#b5afa0] text-[11px] font-ui text-[#333333]">
+    <div class="max-w-7xl mx-auto px-3 py-1 flex flex-wrap justify-between items-center gap-2">
+      <div class="flex items-center space-x-3">
+        <span class="font-bold text-[#8b0000]">METEOROLOGICAL BUREAU EDITION</span>
+        <span>|</span>
+        <span>Wednesday, December 2, 2026</span>
+        <span class="hidden sm:inline">|</span>
+        <span class="hidden sm:inline">Toronto, ON: <strong>8°C</strong> (Partly Cloudy)</span>
+      </div>
+      <div class="flex items-center space-x-2">
+        <span class="font-bold">Temperature Scale:</span>
+        <button id="btnUnitC" onclick="setUnit('C')" class="y2k-btn active px-2 py-0.5 text-[11px] font-bold">°C (Metric)</button>
+        <button id="btnUnitF" onclick="setUnit('F')" class="y2k-btn px-2 py-0.5 text-[11px] font-bold">°F (Imperial)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLASSIC NEWSPAPER MASTHEAD -->
+  <header class="bg-[#f4f1ea] pt-3 pb-2 border-b border-[#888888]">
+    <div class="max-w-7xl mx-auto px-3">
+      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-2 pb-2">
+        <!-- Left Weather Ears -->
+        <div class="hidden md:block md:col-span-3 border border-[#999] bg-white p-2 text-xs">
+          <div class="font-ui font-bold text-[10px] uppercase text-[#003366] border-b border-[#ccc] pb-0.5 mb-1">
+            Greater Toronto Almanac
+          </div>
+          <div class="flex justify-between">
+            <span>Sunrise: <strong>7:34 AM</strong></span>
+            <span>Sunset: <strong>4:41 PM</strong></span>
+          </div>
+          <div class="flex justify-between mt-0.5 text-[11px] text-[#444]">
+            <span>Normal: 3°C / -3°C</span>
+            <span>Lake Temp: 6.5°C</span>
+          </div>
+        </div>
+
+        <!-- Center Masthead Title -->
+        <div class="md:col-span-6 text-center">
+          <div class="text-[10px] font-ui uppercase tracking-[0.2em] text-[#555555] mb-0.5">
+            "All the News &amp; Forecasts Fit to Print Since 1894"
+          </div>
+          <h1 class="font-masthead text-4xl sm:text-5xl md:text-6xl font-bold text-[#111111] tracking-tight leading-none">
+            THE DAILY CHRONICLE
+          </h1>
+          <div class="mt-1 flex justify-center items-center space-x-3 text-[11px] font-ui text-[#333333]">
+            <span>VOL. CXXXII ... No. 336</span>
+            <span>•</span>
+            <span class="font-bold text-[#8b0000]">NATIONAL &amp; GLOBAL WEATHER CENTER</span>
+            <span>•</span>
+            <span>PRICE: FREE WEB EDITION</span>
+          </div>
+        </div>
+
+        <!-- Right Bulletin Ear -->
+        <div class="hidden md:block md:col-span-3 border border-[#999] bg-white p-2 text-xs">
+          <div class="font-ui font-bold text-[10px] uppercase text-[#8b0000] border-b border-[#ccc] pb-0.5 mb-1">
+            Marine &amp; Commuter Advisory
+          </div>
+          <p class="text-[11px] leading-snug text-[#222]">
+            Light SSE winds 12–20 km/h on Lake Ontario. Mild Thursday high near <span class="temp-val" data-c="12">12°C</span> before Friday rain system arrives.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PRIMARY NAVIGATION BAR -->
+  <nav class="bg-[#003366] border-b-2 border-black shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 flex flex-wrap items-center">
+      <a href="index.html" class="nav-tab">Front Page</a>
+      <a href="business.html" class="nav-tab">Business</a>
+      <a href="sports.html" class="nav-tab">Sports</a>
+      <a href="entertainment.html" class="nav-tab">Entertainment</a>
+      <a href="comics.html" class="nav-tab">Comics</a>
+      <a href="puzzles.html" class="nav-tab">Puzzles</a>
+      <a href="weather.html" class="nav-tab active-tab">Weather</a>
+      <a href="tech.html" class="nav-tab">Tech</a>
+      <div class="ml-auto hidden lg:flex items-center text-[11px] font-ui text-[#cce0ff] pr-2">
+        <span>DOPPLER RADAR FEED: <strong class="text-[#66ff66]">ONLINE (LIVE)</strong></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-7xl mx-auto px-3 py-4 flex-grow w-full">
+
+    <!-- PAGE TITLE & QUICK TICKER -->
+    <div class="border-b-2 border-[#222222] pb-2 mb-4 flex flex-col md:flex-row md:items-end justify-between gap-2">
+      <div>
+        <div class="font-ui text-[11px] font-bold uppercase text-[#8b0000] tracking-wider">
+          Chronicle Meteorological Service • Interactive Satellite &amp; Surface Analysis
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#111111] leading-tight">
+          Global, National &amp; Greater Toronto Weather Center
+        </h2>
+      </div>
+      <div class="bg-white border border-[#999] px-3 py-1.5 text-xs font-ui flex flex-wrap items-center gap-3">
+        <span class="font-bold text-[#003366]">WORLD EXTREMES TODAY:</span>
+        <span>Hottest: <strong class="text-[#b30000]">Marble Bar, AU (<span class="temp-val" data-c="43.8">43.8°C</span>)</strong></span>
+        <span>|</span>
+        <span>Coldest: <strong class="text-[#004499]">Vostok Station, AQ (<span class="temp-val" data-c="-41.2">-41.2°C</span>)</strong></span>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         SECTION 1: GIANT INTERACTIVE RADAR & SATELLITE WEATHER MAP
+         ===================================================================== -->
+    <section class="y2k-box mb-6">
+      <!-- Map Header Bar -->
+      <div class="y2k-header-bar px-3 py-2 flex flex-wrap justify-between items-center gap-2">
+        <div class="flex items-center space-x-2">
+          <span class="inline-block w-2.5 h-2.5 bg-[#33ff33] border border-black"></span>
+          <span class="text-xs sm:text-sm">CHRONICLE DOPPLER RADAR &amp; SATELLITE COMMAND MAP</span>
+        </div>
+        <div class="text-[11px] font-normal text-[#dbe9f8]" id="mapCoordinateReadout">
+          Hover or click any city pin for surface telemetry • Region: LOCAL (GTA &amp; SOUTHERN ONTARIO)
+        </div>
+      </div>
+
+      <!-- Region Selector & Layer Filter Toolbar -->
+      <div class="y2k-sub-bar p-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        
+        <!-- Region Buttons -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold uppercase text-[#222] mr-1">1. Select Region:</span>
+          <button id="reg-local" onclick="setRegion('local')" class="y2k-btn active px-3 py-1.5 text-xs font-bold">
+            📍 Local (Toronto &amp; GTA)
+          </button>
+          <button id="reg-national" onclick="setRegion('national')" class="y2k-btn px-3 py-1.5 text-xs font-bold">
+            🍁 National (Canada)
+          </button>
+          <button id="reg-world" onclick="setRegion('world')" class="y2k-btn px-3 py-1.5 text-xs font-bold">
+            🌎 World (Global)
+          </button>
+        </div>
+
+        <!-- Meteorological Layer Filters -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[11px] font-bold uppercase text-[#222] mr-1">2. Map Layers:</span>
+          
+          <label class="y2k-btn px-2.5 py-1 text-xs flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="layer-clouds" checked onchange="toggleLayer('clouds')" class="accent-[#003366]">
+            <span>☁️ Clouds</span>
+          </label>
+
+          <label class="y2k-btn px-2.5 py-1 text-xs flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="layer-precip" checked onchange="toggleLayer('precip')" class="accent-[#003366]">
+            <span>🌧️ Rain / Snow</span>
+          </label>
+
+          <label class="y2k-btn px-2.5 py-1 text-xs flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="layer-wind" checked onchange="toggleLayer('wind')" class="accent-[#003366]">
+            <span>💨 Wind Streams</span>
+          </label>
+
+          <label class="y2k-btn px-2.5 py-1 text-xs flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="layer-thermal" onchange="toggleLayer('thermal')" class="accent-[#003366]">
+            <span>🌡️ Isobars &amp; Thermal</span>
+          </label>
+
+          <label class="y2k-btn px-2.5 py-1 text-xs flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="layer-cities" checked onchange="toggleLayer('cities')" class="accent-[#003366]">
+            <span>🏙️ City Stations</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Canvas Container + Selected Station Overlay Card -->
+      <div class="relative bg-[#0b192c] w-full h-[420px] sm:h-[490px] md:h-[540px] border-b border-[#999] overflow-hidden" id="canvasWrapper">
+        <canvas id="weatherCanvas"></canvas>
+
+        <!-- Top-Left Map Overlay Badge -->
+        <div class="absolute top-3 left-3 bg-white/95 border border-[#333] px-3 py-1.5 shadow text-xs font-ui pointer-events-none">
+          <div class="font-bold text-[#003366] uppercase text-[11px]" id="overlayRegionTitle">
+            TORONTO &amp; GOLDEN HORSESHOE RADAR
+          </div>
+          <div class="text-[11px] text-[#333]" id="overlayTimestamp">
+            Wed Dec 2, 2026 • 2:30 PM EST (LIVE)
+          </div>
+        </div>
+
+        <!-- Top-Right Interactive Zoom / Reset Controls -->
+        <div class="absolute top-3 right-3 flex flex-col gap-1">
+          <button onclick="zoomMap(1.25)" title="Zoom In" class="y2k-btn w-8 h-8 font-bold text-sm flex items-center justify-center shadow">+</button>
+          <button onclick="zoomMap(0.8)" title="Zoom Out" class="y2k-btn w-8 h-8 font-bold text-sm flex items-center justify-center shadow">−</button>
+          <button onclick="resetView()" title="Reset View" class="y2k-btn w-8 h-8 font-bold text-[10px] flex items-center justify-center shadow">RST</button>
+        </div>
+
+        <!-- Bottom-Left Selected City Telemetry Inspector Box -->
+        <div id="cityInspectorCard" class="absolute bottom-3 left-3 bg-[#f4f1ea]/95 border-2 border-[#003366] p-3 shadow-md max-w-xs w-[270px] text-xs font-ui">
+          <div class="flex justify-between items-start border-b border-[#999] pb-1 mb-1.5">
+            <div>
+              <span class="text-[10px] font-bold uppercase text-[#8b0000] block" id="inspRegionTag">SURFACE STATION</span>
+              <h4 class="font-bold text-sm text-[#111]" id="inspCityName">Toronto, ON</h4>
+            </div>
+            <span class="text-xl font-bold text-[#003366]" id="inspCityTemp">8°C</span>
+          </div>
+          <div class="grid grid-cols-2 gap-y-1 text-[11px] text-[#222]">
+            <div>Condition: <strong id="inspCond">Partly Cloudy</strong></div>
+            <div>Feels Like: <strong id="inspFeels">6°C</strong></div>
+            <div>Wind: <strong id="inspWind">SSE 16 km/h</strong></div>
+            <div>Precip Prob: <strong id="inspPop">15%</strong></div>
+            <div>Pressure: <strong id="inspPress">102.3 kPa</strong></div>
+            <div>Humidity: <strong id="inspHum">68%</strong></div>
+          </div>
+          <div class="mt-1.5 pt-1 border-t border-[#ccc] text-[10px] text-[#555]">
+            Tip: Drag map to pan, scroll/buttons to zoom, or click any city dot.
+          </div>
+        </div>
+
+        <!-- Bottom-Right Radar Legend -->
+        <div class="hidden sm:block absolute bottom-3 right-3 bg-white/95 border border-[#333] p-2 shadow text-[10px] font-ui">
+          <div class="font-bold uppercase text-[#222] mb-1">Radar &amp; Front Legend</div>
+          <div class="flex items-center gap-1 mb-1">
+            <span class="inline-block w-3 h-2.5 bg-[#2ecc71] border border-black/30"></span><span>Light Rain</span>
+            <span class="inline-block w-3 h-2.5 bg-[#f1c40f] border border-black/30 ml-1"></span><span>Mod. Rain</span>
+            <span class="inline-block w-3 h-2.5 bg-[#e74c3c] border border-black/30 ml-1"></span><span>Heavy</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="inline-block w-3 h-2.5 bg-[#74b9ff] border border-black/30"></span><span>Snow / Mix</span>
+            <span class="inline-block w-3 h-2.5 bg-[#ffffff] border border-black/40 ml-1"></span><span>Cloud Deck</span>
+            <span class="font-bold text-[#003366] ml-1">H</span>/<span class="font-bold text-[#8b0000]">L</span><span>Pressure</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Radar Animation Playback & Timeline Scrubber Bar -->
+      <div class="bg-[#ece8dc] p-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 font-ui text-xs">
+        <div class="flex items-center gap-2">
+          <button id="btnPlayPause" onclick="togglePlay()" class="y2k-btn active px-3 py-1 font-bold text-xs min-w-[92px]">
+            ❚❚ Pause Loop
+          </button>
+          <span class="text-[11px] font-bold text-[#333]">Forecast Timeline:</span>
+        </div>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto flex-grow max-w-xl">
+          <span class="text-[11px] font-mono-data font-bold text-[#444]">-3h</span>
+          <input type="range" id="timeSlider" min="0" max="9" value="3" step="1" oninput="scrubTime(this.value)" class="w-full accent-[#003366] cursor-pointer">
+          <span class="text-[11px] font-mono-data font-bold text-[#8b0000]">+6h</span>
+        </div>
+
+        <div class="text-[11px] font-bold text-[#003366] min-w-[165px] text-right" id="timelineLabel">
+          Frame: LIVE (2:30 PM EST)
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: IN-DEPTH LOCAL WEATHER DESK (TORONTO, ON)
+         ===================================================================== -->
+    <section class="mb-6">
+      <div class="border-b-2 border-[#003366] pb-1 mb-3 flex flex-wrap justify-between items-center">
+        <h3 class="text-xl font-bold text-[#111111]">
+          Local Weather Desk: Toronto &amp; Roncesvalles / Downtown Bureau
+        </h3>
+        <span class="font-ui text-xs text-[#444]">Station ID: CYYZ / YTZ • Updated 2:28 PM EST</span>
+      </div>
+
+      <!-- Top Row: Current Conditions Card + Almanac & Lake Ontario Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mb-4">
+        
+        <!-- Current Conditions Detailed Box (8 cols) -->
+        <div class="lg:col-span-8 y2k-box">
+          <div class="y2k-header-bar px-3 py-1.5 text-xs flex justify-between">
+            <span>CURRENT OBSERVATIONS — TORONTO, ONTARIO</span>
+            <span>SKY CONDITION: PARTLY CLOUDY</span>
+          </div>
+          <div class="p-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <!-- Big Temp & Icon -->
+            <div class="sm:col-span-5 flex items-center gap-3 border-b sm:border-b-0 sm:border-r border-[#ccc] pb-3 sm:pb-0 sm:pr-3">
+              <div class="text-5xl select-none" aria-hidden="true">⛅</div>
+              <div>
+                <div class="text-4xl font-bold text-[#111111] leading-none">
+                  <span class="temp-val" data-c="8">8°C</span>
+                </div>
+                <div class="font-ui text-xs font-bold text-[#003366] mt-1">Partly Cloudy</div>
+                <div class="font-ui text-xs text-[#444]">
+                  Feels like <strong class="temp-val" data-c="6">6°C</strong> • High today <strong class="temp-val" data-c="8">8°C</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6-Point Telemetry Grid -->
+            <div class="sm:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3 font-ui text-xs">
+              <div class="bg-[#f9f8f4] border border-[#ddd] p-2">
+                <div class="text-[10px] uppercase text-[#666]">Wind Speed</div>
+                <div class="font-bold text-[#111] mt-0.5">SSE 14 km/h</div>
+                <div class="text-[10px] text-[#555]">Gusts to 20 km/h</div>
+              </div>
+              <div class="bg-[#f9f8f4] border border-[#ddd] p-2">
+                <div class="text-[10px] uppercase text-[#666]">Barometer</div>
+                <div class="font-bold text-[#111] mt-0.5">102.3 kPa</div>
+                <div class="text-[10px] text-[#555]">Steady / High Ridge</div>
+              </div>
+              <div class="bg-[#f9f8f4] border border-[#ddd] p-2">
+                <div class="text-[10px] uppercase text-[#666]">Humidity &amp; Dew</div>
+                <div class="font-bold text-[#111] mt-0.5">68% RH</div>
+                <div class="text-[10px] text-[#555]">Dew Point <span class="temp-val" data-c="2">2°C</span></div>
+              </div>
+              <div class="bg-[#f9f8f4] border border-[#ddd] p-2">
+                <div class="text-[10px] uppercase text-[#666]">Visibility</div>
+                <div class="font-bold text-[#111] mt-0.5">24.0 km</div>
+                <div class="text-[10px] text-[#555]">Ceiling: 6,500 ft</div>
+              </div>
+              <div class="bg-[#f9f8f4] border border-[#ddd] p-2">
+                <div class="text-[10px] uppercase text-[#666]">Air Quality (AQHI)</div>
+                <div class="font-bold text-[#1b7a2b] mt-0.5">2 — Low Risk</div>
+                <div class="text-[10px] text-[#555]">Ideal outdoor air</div>
+              </div>
+              <div class="bg-[#f9f8f4] border border-[#ddd] p-2">
+                <div class="text-[10px] uppercase text-[#666]">UV &amp; Daylight</div>
+                <div class="font-bold text-[#111] mt-0.5">UV 1 (Low)</div>
+                <div class="text-[10px] text-[#555]">9h 07m daylight</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Almanac & Botanical/Marine Note (4 cols) -->
+        <div class="lg:col-span-4 y2k-box flex flex-col justify-between">
+          <div>
+            <div class="y2k-header-bar px-3 py-1.5 text-xs">
+              <span>ALMANAC &amp; REGIONAL BULLETIN</span>
+            </div>
+            <div class="p-3 text-xs space-y-2">
+              <div class="flex justify-between border-b border-[#e5e5e5] pb-1">
+                <span class="text-[#444]">Historical Avg High / Low:</span>
+                <strong><span class="temp-val" data-c="3">3°C</span> / <span class="temp-val" data-c="-3">-3°C</span></strong>
+              </div>
+              <div class="flex justify-between border-b border-[#e5e5e5] pb-1">
+                <span class="text-[#444]">Record High (Dec 2):</span>
+                <strong><span class="temp-val" data-c="16.1">16.1°C</span> (1982)</strong>
+              </div>
+              <div class="flex justify-between border-b border-[#e5e5e5] pb-1">
+                <span class="text-[#444]">Record Low (Dec 2):</span>
+                <strong><span class="temp-val" data-c="-19.4">-19.4°C</span> (1976)</strong>
+              </div>
+              <p class="text-[11px] leading-relaxed text-[#222] pt-1">
+                <strong>Chronicle Weather Note:</strong> Mild December air holds over the Golden Horseshoe tonight with lows only dipping to <span class="temp-val" data-c="5">5°C</span>—well above freezing. Southerly flow boosts Thursday temperatures to <span class="temp-val" data-c="12">12°C</span> ahead of Friday's steady rain.
+              </p>
+            </div>
+          </div>
+          <div class="bg-[#ece8dc] px-3 py-1.5 border-t border-[#ccc] text-[11px] font-ui flex justify-between">
+            <span>Moon Phase: <strong>Waning Crescent</strong></span>
+            <span>Lake Ontario: <strong>Waves 0.5m</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hourly Forecast Strip (Next 18 Hours) -->
+      <div class="y2k-box mb-4">
+        <div class="y2k-header-bar px-3 py-1.5 text-xs flex justify-between items-center">
+          <span>HOUR-BY-HOUR LOCAL FORECAST (NEXT 18 HOURS)</span>
+          <span class="text-[11px] font-normal">Scroll horizontally for overnight &amp; Thursday morning →</span>
+        </div>
+        <div class="hourly-scroll overflow-x-auto flex divide-x divide-[#dddddd] bg-white" id="hourlyContainer">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- 7-Day Extended Local Forecast -->
+      <div class="y2k-box">
+        <div class="y2k-header-bar px-3 py-1.5 text-xs flex justify-between items-center">
+          <span>7-DAY EXTENDED OUTLOOK — TORONTO &amp; GTA</span>
+          <span class="text-[11px] font-normal">Wednesday, Dec 2 – Tuesday, Dec 8, 2026</span>
+        </div>
+        <div class="divide-y divide-[#dddddd]" id="sevenDayContainer">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: WORLD TEMPERATURE EXTREMES (HIGHEST & LOWEST TODAY)
+         ===================================================================== -->
+    <section class="mb-6">
+      <div class="border-b-2 border-[#8b0000] pb-1 mb-3 flex flex-wrap justify-between items-center">
+        <h3 class="text-xl font-bold text-[#111111]">
+          Global Temperature Extremes — Hottest &amp; Coldest Places on Earth Today
+        </h3>
+        <span class="font-ui text-xs text-[#444]">WMO Global Surface Synoptic Network (24-Hr Readings)</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        
+        <!-- Highest Temperatures Table -->
+        <div class="y2k-box">
+          <div class="bg-[#8b0000] text-white font-ui font-bold text-xs uppercase px-3 py-2 border-b-2 border-black flex justify-between">
+            <span>🔥 Highest Temperatures Recorded Today</span>
+            <span>Max Temp</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full chronicle-table border-collapse">
+              <thead>
+                <tr>
+                  <th class="w-10">#</th>
+                  <th>Location / Station</th>
+                  <th>Country</th>
+                  <th>Condition</th>
+                  <th class="text-right">High</th>
+                </tr>
+              </thead>
+              <tbody id="hottestTableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Lowest Temperatures Table -->
+        <div class="y2k-box">
+          <div class="bg-[#003366] text-white font-ui font-bold text-xs uppercase px-3 py-2 border-b-2 border-black flex justify-between">
+            <span>❄️ Lowest Temperatures Recorded Today</span>
+            <span>Min Temp</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full chronicle-table border-collapse">
+              <thead>
+                <tr>
+                  <th class="w-10">#</th>
+                  <th>Location / Station</th>
+                  <th>Country</th>
+                  <th>Condition</th>
+                  <th class="text-right">Low</th>
+                </tr>
+              </thead>
+              <tbody id="coldestTableBody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: WORLD CAPITAL CITIES & CANADIAN NATIONAL WEATHER TABLES
+         ===================================================================== -->
+    <section class="mb-6">
+      <div class="border-b-2 border-[#003366] pb-1 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-xl font-bold text-[#111111]">
+            World Capital Cities &amp; National Meteorological Directory
+          </h3>
+          <p class="font-ui text-xs text-[#444]">Click any column header to sort • Filter by continent or search city</p>
+        </div>
+
+        <!-- Continent Filter Tabs & Search -->
+        <div class="flex flex-wrap items-center gap-1.5 font-ui">
+          <button onclick="filterCapitals('ALL')" id="cap-ALL" class="y2k-btn active px-2.5 py-1 text-[11px] font-bold">All Capitals (24)</button>
+          <button onclick="filterCapitals('Americas')" id="cap-Americas" class="y2k-btn px-2.5 py-1 text-[11px] font-bold">Americas</button>
+          <button onclick="filterCapitals('Europe')" id="cap-Europe" class="y2k-btn px-2.5 py-1 text-[11px] font-bold">Europe</button>
+          <button onclick="filterCapitals('Asia-Pacific')" id="cap-Asia-Pacific" class="y2k-btn px-2.5 py-1 text-[11px] font-bold">Asia-Pacific</button>
+          <button onclick="filterCapitals('MEA')" id="cap-MEA" class="y2k-btn px-2.5 py-1 text-[11px] font-bold">Middle East &amp; Africa</button>
+        </div>
+      </div>
+
+      <div class="y2k-box mb-5">
+        <div class="y2k-sub-bar px-3 py-2 flex flex-col sm:flex-row justify-between items-center gap-2">
+          <span class="text-xs font-bold text-[#003366] uppercase">International Capital Cities Weather Report</span>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <label for="capitalSearch" class="text-[11px] font-bold">Search:</label>
+            <input type="text" id="capitalSearch" onkeyup="renderCapitalsTable()" placeholder="Type city or country..." class="border border-[#777] bg-white px-2 py-1 text-xs w-full sm:w-56 focus:outline-none focus:border-[#003366]">
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full chronicle-table border-collapse">
+            <thead>
+              <tr>
+                <th onclick="sortCapitals('city')">Capital City ↕</th>
+                <th onclick="sortCapitals('country')">Country ↕</th>
+                <th onclick="sortCapitals('region')">Region ↕</th>
+                <th>Local Time</th>
+                <th>Current Sky</th>
+                <th onclick="sortCapitals('tempC')" class="text-right">Temp ↕</th>
+                <th onclick="sortCapitals('highC')" class="text-right">Hi / Lo ↕</th>
+                <th onclick="sortCapitals('humidity')" class="text-right">Humidity ↕</th>
+                <th>Wind</th>
+              </tr>
+            </thead>
+            <tbody id="capitalsTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Canadian Coast-to-Coast Snapshot -->
+      <div class="y2k-box">
+        <div class="y2k-header-bar px-3 py-1.5 text-xs flex justify-between items-center">
+          <span>🍁 ACROSS CANADA — NATIONAL CITIES WEATHER ROUNDUP</span>
+          <span class="text-[11px] font-normal">Environment &amp; Chronicle Wire Feed</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 divide-x divide-y divide-[#ddd] bg-white" id="canadaGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CLASSIC NEWSPAPER FOOTER -->
+  <footer class="bg-[#e8e3d5] border-t-2 border-[#222222] mt-8 py-5 text-xs font-ui text-[#333333]">
+    <div class="max-w-7xl mx-auto px-3">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-3 pb-3 border-b border-[#b5afa0]">
+        <div class="font-masthead text-lg font-bold text-[#111]">THE DAILY CHRONICLE</div>
+        <div class="flex flex-wrap justify-center gap-3 text-[11px] font-bold uppercase">
+          <a href="index.html" class="hover:underline text-[#003366]">Front Page</a>
+          <span>•</span>
+          <a href="business.html" class="hover:underline text-[#003366]">Business</a>
+          <span>•</span>
+          <a href="sports.html" class="hover:underline text-[#003366]">Sports</a>
+          <span>•</span>
+          <a href="entertainment.html" class="hover:underline text-[#003366]">Entertainment</a>
+          <span>•</span>
+          <a href="comics.html" class="hover:underline text-[#003366]">Comics</a>
+          <span>•</span>
+          <a href="puzzles.html" class="hover:underline text-[#003366]">Puzzles</a>
+          <span>•</span>
+          <a href="weather.html" class="hover:underline text-[#8b0000]">Weather</a>
+          <span>•</span>
+          <a href="tech.html" class="hover:underline text-[#003366]">Tech</a>
+        </div>
+      </div>
+      <div class="pt-3 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-[#555]">
+        <div>
+          © 2026 The Daily Chronicle Meteorological Bureau &amp; Wire Service. All surface observations simulated for web edition display.
+        </div>
+        <div>
+          Built &amp; designed in collaboration with <strong>Gemini</strong>.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT: METEOROLOGICAL DATA, UNIT ENGINE & INTERACTIVE RADAR CANVAS
+       ===================================================================== -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. GLOBAL STATE & UNIT CONVERSION SYSTEM (°C / °F)
+    // -------------------------------------------------------------------------
+    let currentUnit = 'C'; // 'C' or 'F'
+
+    function formatTemp(tempC, showUnit = true) {
+      if (currentUnit === 'C') {
+        const val = Number.isInteger(tempC) ? tempC : tempC.toFixed(1);
+        return showUnit ? `${val}°C` : `${val}°`;
+      } else {
+        const tempF = (tempC * 9) / 5 + 32;
+        const val = Number.isInteger(tempC) ? Math.round(tempF) : tempF.toFixed(1);
+        return showUnit ? `${val}°F` : `${val}°`;
+      }
+    }
+
+    function setUnit(unit) {
+      currentUnit = unit;
+      document.getElementById('btnUnitC').classList.toggle('active', unit === 'C');
+      document.getElementById('btnUnitF').classList.toggle('active', unit === 'F');
+
+      // Update static elements with .temp-val class
+      document.querySelectorAll('.temp-val').forEach(el => {
+        const c = parseFloat(el.getAttribute('data-c'));
+        if (!isNaN(c)) {
+          el.textContent = formatTemp(c, true);
+        }
+      });
+
+      // Re-render dynamic data sections
+      renderHourlyForecast();
+      renderSevenDayForecast();
+      renderExtremesTables();
+      renderCapitalsTable();
+      renderCanadaGrid();
+      updateInspectorCard(selectedStation);
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. LOCAL TORONTO WEATHER DATA (HOURLY & 7-DAY)
+    // -------------------------------------------------------------------------
+    const hourlyForecastData = [
+      { time: '3 PM', icon: '⛅', cond: 'Partly Cloudy', tempC: 8, feelsC: 6, pop: 10, wind: 'SSE 14' },
+      { time: '4 PM', icon: '⛅', cond: 'Partly Cloudy', tempC: 7, feelsC: 5, pop: 15, wind: 'SSE 15' },
+      { time: '5 PM', icon: '☁️', cond: 'Mostly Cloudy', tempC: 7, feelsC: 4, pop: 20, wind: 'SE 16' },
+      { time: '6 PM', icon: '☁️', cond: 'Overcast', tempC: 6, feelsC: 3, pop: 20, wind: 'SE 15' },
+      { time: '7 PM', icon: '☁️', cond: 'Cloudy', tempC: 6, feelsC: 3, pop: 15, wind: 'SE 14' },
+      { time: '8 PM', icon: '☁️', cond: 'Cloudy', tempC: 6, feelsC: 3, pop: 15, wind: 'SE 13' },
+      { time: '9 PM', icon: '🌥️', cond: 'Cloudy Breaks', tempC: 5, feelsC: 2, pop: 10, wind: 'SSE 12' },
+      { time: '10 PM', icon: '🌥️', cond: 'Partly Cloudy', tempC: 5, feelsC: 2, pop: 10, wind: 'S 12' },
+      { time: '11 PM', icon: '🌥️', cond: 'Partly Cloudy', tempC: 5, feelsC: 2, pop: 10, wind: 'S 11' },
+      { time: '12 AM', icon: '☁️', cond: 'Cloudy', tempC: 5, feelsC: 2, pop: 15, wind: 'S 12' },
+      { time: '1 AM', icon: '☁️', cond: 'Cloudy', tempC: 5, feelsC: 2, pop: 15, wind: 'S 13' },
+      { time: '2 AM', icon: '☁️', cond: 'Cloudy', tempC: 5, feelsC: 2, pop: 20, wind: 'SSW 14' },
+      { time: '3 AM', icon: '☁️', cond: 'Mostly Cloudy', tempC: 5, feelsC: 1, pop: 20, wind: 'SSW 15' },
+      { time: '4 AM', icon: '☁️', cond: 'Mostly Cloudy', tempC: 5, feelsC: 1, pop: 20, wind: 'SSW 15' },
+      { time: '5 AM', icon: '🌥️', cond: 'Cloudy', tempC: 6, feelsC: 2, pop: 20, wind: 'SW 16' },
+      { time: '6 AM', icon: '🌥️', cond: 'Cloudy', tempC: 6, feelsC: 3, pop: 25, wind: 'SW 17' },
+      { time: '7 AM', icon: '⛅', cond: 'Morning Break', tempC: 7, feelsC: 4, pop: 25, wind: 'SW 18' },
+      { time: '8 AM', icon: '⛅', cond: 'Mild & Breezy', tempC: 8, feelsC: 5, pop: 25, wind: 'SW 20' }
+    ];
+
+    const sevenDayData = [
+      { day: 'Wednesday', date: 'Dec 2', icon: '⛅', cond: 'Mix of sun and cloud', highC: 8, lowC: 5, pop: 20, wind: 'SSE 15 km/h', desc: 'Pleasant early December afternoon with light lake breeze.' },
+      { day: 'Thursday', date: 'Dec 3', icon: '☁️', cond: 'Mainly cloudy & mild', highC: 12, lowC: 3, pop: 30, wind: 'SW 22 km/h', desc: 'Unseasonably warm southerly surge; evening showers approach.' },
+      { day: 'Friday', date: 'Dec 4', icon: '🌧️', cond: 'Periods of rain', highC: 9, lowC: 6, pop: 85, wind: 'E 25 km/h', desc: 'Steady rainfall across the GTA (10–15 mm expected).' },
+      { day: 'Saturday', date: 'Dec 5', icon: '🌦️', cond: 'Chance of showers', highC: 9, lowC: 0, pop: 40, wind: 'NW 28 km/h', desc: 'Breezy with scattered morning showers; clearing and cooler late.' },
+      { day: 'Sunday', date: 'Dec 6', icon: '☀️', cond: 'Sunny & crisp', highC: 7, lowC: 2, pop: 10, wind: 'W 15 km/h', desc: 'Abundant sunshine and calm conditions across Southern Ontario.' },
+      { day: 'Monday', date: 'Dec 7', icon: '⛅', cond: 'Mix of sun and cloud', highC: 5, lowC: -1, pop: 20, wind: 'NW 18 km/h', desc: 'Seasonal temperatures return; sub-zero overnight low.' },
+      { day: 'Tuesday', date: 'Dec 8', icon: '⛅', cond: 'Sun and cloud', highC: 3, lowC: -3, pop: 20, wind: 'N 16 km/h', desc: 'Crisp winter air with bright afternoon sun.' }
+    ];
+
+    function renderHourlyForecast() {
+      const container = document.getElementById('hourlyContainer');
+      container.innerHTML = hourlyForecastData.map((h, idx) => `
+        <div class="min-w-[84px] p-2.5 text-center font-ui flex flex-col justify-between ${idx === 0 ? 'bg-[#eef5fc]' : ''}">
+          <div class="text-[11px] font-bold ${idx === 0 ? 'text-[#8b0000]' : 'text-[#333]'}">${idx === 0 ? 'NOW' : h.time}</div>
+          <div class="text-2xl my-1.5 select-none">${h.icon}</div>
+          <div class="text-sm font-bold text-[#111]">${formatTemp(h.tempC, false)}</div>
+          <div class="text-[10px] text-[#555] mb-1">Feels ${formatTemp(h.feelsC, false)}</div>
+          <div class="text-[10px] font-bold text-[#0055aa]">💧 ${h.pop}%</div>
+          <div class="text-[10px] text-[#666] mt-0.5">${h.wind}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderSevenDayForecast() {
+      const container = document.getElementById('sevenDayContainer');
+      // Calculate min/max bounds for visual temperature bars
+      const globalMin = -5;
+      const globalMax = 15;
+      const span = globalMax - globalMin;
+
+      container.innerHTML = sevenDayData.map((d, idx) => {
+        const leftPct = Math.max(0, ((d.lowC - globalMin) / span) * 100);
+        const widthPct = Math.max(8, ((d.highC - d.lowC) / span) * 100);
+
+        return `
+          <div class="p-3 grid grid-cols-1 md:grid-cols-12 items-center gap-2 ${idx % 2 === 1 ? 'bg-[#faf9f5]' : 'bg-white'} hover:bg-[#eef4fa]">
+            <!-- Day & Date -->
+            <div class="md:col-span-2 flex md:block justify-between items-center">
+              <div class="font-bold text-sm text-[#111]">${idx === 0 ? 'Today (Wed)' : d.day}</div>
+              <div class="font-ui text-[11px] text-[#555]">${d.date}, 2026</div>
+            </div>
+
+            <!-- Icon & Condition -->
+            <div class="md:col-span-3 flex items-center gap-2.5">
+              <span class="text-2xl select-none">${d.icon}</span>
+              <div>
+                <div class="font-ui text-xs font-bold text-[#003366]">${d.cond}</div>
+                <div class="font-ui text-[11px] text-[#555]">Precip: <strong>${d.pop}%</strong> • Wind: ${d.wind}</div>
+              </div>
+            </div>
+
+            <!-- Visual Temp Range Bar -->
+            <div class="md:col-span-4 flex items-center gap-2 font-ui text-xs">
+              <span class="w-11 text-right font-bold text-[#004499]">${formatTemp(d.lowC, false)}</span>
+              <div class="flex-grow h-3 bg-[#e6e2d6] border border-[#bbb] relative rounded-sm overflow-hidden">
+                <div style="left: ${leftPct}%; width: ${widthPct}%;" class="absolute top-0 bottom-0 bg-gradient-to-r from-[#3498db] via-[#f1c40f] to-[#e67e22]"></div>
+              </div>
+              <span class="w-11 font-bold text-[#b30000]">${formatTemp(d.highC, false)}</span>
+            </div>
+
+            <!-- Editorial Summary -->
+            <div class="md:col-span-3 text-xs text-[#333] italic">
+              ${d.desc}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. WORLD EXTREMES & CAPITAL CITIES TABLES DATA
+    // -------------------------------------------------------------------------
+    const hottestPlaces = [
+      { location: 'Marble Bar (Pilbara)', country: 'Australia', cond: '☀️ Blazing Sun', tempC: 43.8 },
+      { location: 'Death Valley (Furnace Creek)', country: 'United States', cond: '☀️ Clear & Dry', tempC: 41.4 },
+      { location: 'Upington (Northern Cape)', country: 'South Africa', cond: '☀️ Sunny', tempC: 40.6 },
+      { location: 'Birdsville (Queensland)', country: 'Australia', cond: '☀️ Hot Winds', tempC: 40.2 },
+      { location: 'Jeddah (Makkah Region)', country: 'Saudi Arabia', cond: '☀️ Clear', tempC: 38.9 },
+      { location: 'Karratha Aero', country: 'Australia', cond: '☀️ Sunny', tempC: 38.5 },
+      { location: 'Sokoto', country: 'Nigeria', cond: '🌤️ Hazy Sun', tempC: 38.1 },
+      { location: 'Cuiabá (Mato Grosso)', country: 'Brazil', cond: '⛅ Humid Sun', tempC: 37.6 }
+    ];
+
+    const coldestPlaces = [
+      { location: 'Vostok Station', country: 'Antarctica', cond: '❄️ Ice Crystals', tempC: -41.2 },
+      { location: 'Oymyakon (Sakha Republic)', country: 'Russia', cond: '❄️ Severe Frost', tempC: -39.6 },
+      { location: 'Verkhoyansk', country: 'Russia', cond: '❄️ Clear & Frigid', tempC: -38.4 },
+      { location: 'Eureka (Ellesmere Island)', country: 'Canada (NU)', cond: '❄️ Light Snow', tempC: -34.8 },
+      { location: 'Summit Camp', country: 'Greenland', cond: '🌬️ Blowing Snow', tempC: -33.5 },
+      { location: 'Yakutsk', country: 'Russia', cond: '🌫️ Ice Fog', tempC: -32.1 },
+      { location: 'Alert (Nunavut)', country: 'Canada (NU)', cond: '❄️ Clear', tempC: -30.9 },
+      { location: 'Snag (Yukon)', country: 'Canada (YT)', cond: '❄️ Crisp & Still', tempC: -28.4 }
+    ];
+
+    function renderExtremesTables() {
+      document.getElementById('hottestTableBody').innerHTML = hottestPlaces.map((p, i) => `
+        <tr>
+          <td class="font-ui font-bold text-[#8b0000]">${i + 1}</td>
+          <td class="font-bold">${p.location}</td>
+          <td>${p.country}</td>
+          <td class="font-ui text-xs">${p.cond}</td>
+          <td class="text-right font-ui font-bold text-[#b30000]">${formatTemp(p.tempC)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('coldestTableBody').innerHTML = coldestPlaces.map((p, i) => `
+        <tr>
+          <td class="font-ui font-bold text-[#003366]">${i + 1}</td>
+          <td class="font-bold">${p.location}</td>
+          <td>${p.country}</td>
+          <td class="font-ui text-xs">${p.cond}</td>
+          <td class="text-right font-ui font-bold text-[#004499]">${formatTemp(p.tempC)}</td>
+        </tr>
+      `).join('');
+    }
+
+    const worldCapitals = [
+      { city: 'Ottawa', country: 'Canada', region: 'Americas', time: '2:30 PM', cond: '⛅ Partly Cloudy', tempC: 5, highC: 6, lowC: -1, humidity: 70, wind: 'SE 14 km/h' },
+      { city: 'Washington, D.C.', country: 'United States', region: 'Americas', time: '2:30 PM', cond: '☀️ Sunny', tempC: 11, highC: 12, lowC: 3, humidity: 54, wind: 'S 12 km/h' },
+      { city: 'Mexico City', country: 'Mexico', region: 'Americas', time: '1:30 PM', cond: '⛅ Mild & Bright', tempC: 21, highC: 22, lowC: 9, humidity: 42, wind: 'NE 10 km/h' },
+      { city: 'Brasília', country: 'Brazil', region: 'Americas', time: '4:30 PM', cond: '⛈️ Scattered Storms', tempC: 26, highC: 28, lowC: 19, humidity: 78, wind: 'NW 16 km/h' },
+      { city: 'Buenos Aires', country: 'Argentina', region: 'Americas', time: '4:30 PM', cond: '☀️ Warm & Sunny', tempC: 27, highC: 29, lowC: 18, humidity: 51, wind: 'E 18 km/h' },
+      { city: 'London', country: 'United Kingdom', region: 'Europe', time: '7:30 PM', cond: '🌧️ Light Drizzle', tempC: 8, highC: 9, lowC: 5, humidity: 86, wind: 'SW 21 km/h' },
+      { city: 'Paris', country: 'France', region: 'Europe', time: '8:30 PM', cond: '☁️ Overcast', tempC: 7, highC: 9, lowC: 4, humidity: 81, wind: 'W 15 km/h' },
+      { city: 'Berlin', country: 'Germany', region: 'Europe', time: '8:30 PM', cond: '🌫️ Mist & Cloud', tempC: 4, highC: 5, lowC: 1, humidity: 88, wind: 'NW 12 km/h' },
+      { city: 'Madrid', country: 'Spain', region: 'Europe', time: '8:30 PM', cond: '☀️ Clear Night', tempC: 9, highC: 13, lowC: 3, humidity: 60, wind: 'NE 9 km/h' },
+      { city: 'Rome', country: 'Italy', region: 'Europe', time: '8:30 PM', cond: '⛅ Partly Clear', tempC: 13, highC: 15, lowC: 7, humidity: 67, wind: 'N 11 km/h' },
+      { city: 'Stockholm', country: 'Sweden', region: 'Europe', time: '8:30 PM', cond: '❄️ Light Flurries', tempC: -1, highC: 1, lowC: -4, humidity: 85, wind: 'N 19 km/h' },
+      { city: 'Reykjavik', country: 'Iceland', region: 'Europe', time: '7:30 PM', cond: '🌬️ Brisk & Clear', tempC: -2, highC: 0, lowC: -5, humidity: 72, wind: 'NE 26 km/h' },
+      { city: 'Tokyo', country: 'Japan', region: 'Asia-Pacific', time: '4:30 AM (+1)', cond: '☀️ Crisp & Clear', tempC: 9, highC: 14, lowC: 6, humidity: 52, wind: 'NW 14 km/h' },
+      { city: 'Beijing', country: 'China', region: 'Asia-Pacific', time: '3:30 AM (+1)', cond: '☀️ Clear & Cold', tempC: -2, highC: 5, lowC: -5, humidity: 38, wind: 'N 16 km/h' },
+      { city: 'Seoul', country: 'South Korea', region: 'Asia-Pacific', time: '4:30 AM (+1)', cond: '☀️ Clear', tempC: 1, highC: 6, lowC: -3, humidity: 48, wind: 'NW 13 km/h' },
+      { city: 'New Delhi', country: 'India', region: 'Asia-Pacific', time: '1:00 AM (+1)', cond: '🌫️ Morning Haze', tempC: 16, highC: 25, lowC: 12, humidity: 64, wind: 'W 8 km/h' },
+      { city: 'Singapore', country: 'Singapore', region: 'Asia-Pacific', time: '3:30 AM (+1)', cond: '🌦️ Passing Shower', tempC: 28, highC: 31, lowC: 25, humidity: 84, wind: 'NE 14 km/h' },
+      { city: 'Canberra', country: 'Australia', region: 'Asia-Pacific', time: '6:30 AM (+1)', cond: '☀️ Sunny', tempC: 22, highC: 29, lowC: 13, humidity: 49, wind: 'E 15 km/h' },
+      { city: 'Wellington', country: 'New Zealand', region: 'Asia-Pacific', time: '8:30 AM (+1)', cond: '⛅ Breezy & Bright', tempC: 18, highC: 20, lowC: 13, humidity: 66, wind: 'NW 29 km/h' },
+      { city: 'Cairo', country: 'Egypt', region: 'MEA', time: '9:30 PM', cond: '☀️ Clear Evening', tempC: 19, highC: 23, lowC: 14, humidity: 55, wind: 'N 14 km/h' },
+      { city: 'Riyadh', country: 'Saudi Arabia', region: 'MEA', time: '10:30 PM', cond: '☀️ Clear', tempC: 21, highC: 26, lowC: 13, humidity: 31, wind: 'NE 11 km/h' },
+      { city: 'Nairobi', country: 'Kenya', region: 'MEA', time: '10:30 PM', cond: '⛅ Mild Clouds', tempC: 19, highC: 24, lowC: 15, humidity: 71, wind: 'E 15 km/h' },
+      { city: 'Pretoria', country: 'South Africa', region: 'MEA', time: '9:30 PM', cond: '⛈️ Evening Thunder', tempC: 23, highC: 29, lowC: 17, humidity: 69, wind: 'NE 16 km/h' },
+      { city: 'Lagos', country: 'Nigeria', region: 'MEA', time: '8:30 PM', cond: '⛅ Warm & Humid', tempC: 29, highC: 32, lowC: 25, humidity: 80, wind: 'SW 13 km/h' }
+    ];
+
+    let activeCapitalFilter = 'ALL';
+    let capitalSortKey = 'city';
+    let capitalSortAsc = true;
+
+    function filterCapitals(region) {
+      activeCapitalFilter = region;
+      ['ALL', 'Americas', 'Europe', 'Asia-Pacific', 'MEA'].forEach(r => {
+        document.getElementById(`cap-${r}`).classList.toggle('active', r === region);
+      });
+      renderCapitalsTable();
+    }
+
+    function sortCapitals(key) {
+      if (capitalSortKey === key) {
+        capitalSortAsc = !capitalSortAsc;
+      } else {
+        capitalSortKey = key;
+        capitalSortAsc = true;
+      }
+      renderCapitalsTable();
+    }
+
+    function renderCapitalsTable() {
+      const query = document.getElementById('capitalSearch').value.toLowerCase().trim();
+      let filtered = worldCapitals.filter(item => {
+        const matchesRegion = activeCapitalFilter === 'ALL' || item.region === activeCapitalFilter;
+        const matchesQuery = !query || item.city.toLowerCase().includes(query) || item.country.toLowerCase().includes(query);
+        return matchesRegion && matchesQuery;
+      });
+
+      filtered.sort((a, b) => {
+        let valA = a[capitalSortKey];
+        let valB = b[capitalSortKey];
+        if (typeof valA === 'string') {
+          return capitalSortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return capitalSortAsc ? valA - valB : valB - valA;
+      });
+
+      const tbody = document.getElementById('capitalsTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="text-center py-4 font-ui text-xs text-[#666]">No capital cities match your filter criteria.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => `
+        <tr>
+          <td class="font-bold text-[#003366]">${c.city}</td>
+          <td>${c.country}</td>
+          <td class="font-ui text-[11px] text-[#555]">${c.region}</td>
+          <td class="font-mono-data text-xs">${c.time}</td>
+          <td class="font-ui text-xs">${c.cond}</td>
+          <td class="text-right font-ui font-bold text-sm">${formatTemp(c.tempC)}</td>
+          <td class="text-right font-ui text-xs text-[#444]">${formatTemp(c.highC, false)} / ${formatTemp(c.lowC, false)}</td>
+          <td class="text-right font-ui text-xs">${c.humidity}%</td>
+          <td class="font-ui text-xs text-[#333]">${c.wind}</td>
+        </tr>
+      `).join('');
+    }
+
+    const canadianCities = [
+      { city: 'Vancouver, BC', icon: '🌧️', cond: 'Light Rain', tempC: 9, highC: 10 },
+      { city: 'Calgary, AB', icon: '☀️', cond: 'Chinook Sun', tempC: 6, highC: 7 },
+      { city: 'Edmonton, AB', icon: '⛅', cond: 'Partly Cloudy', tempC: 1, highC: 2 },
+      { city: 'Winnipeg, MB', icon: '❄️', cond: 'Crisp & Clear', tempC: -9, highC: -7 },
+      { city: 'Toronto, ON', icon: '⛅', cond: 'Partly Cloudy', tempC: 8, highC: 8 },
+      { city: 'Ottawa, ON', icon: '⛅', cond: 'Sun & Cloud', tempC: 5, highC: 6 },
+      { city: 'Montréal, QC', icon: '☁️', cond: 'Mostly Cloudy', tempC: 4, highC: 5 },
+      { city: 'Halifax, NS', icon: '☀️', cond: 'Sunny & Brisk', tempC: 3, highC: 4 },
+      { city: "St. John's, NL", icon: '🌬️', cond: 'Windy & Flurries', tempC: -1, highC: 0 },
+      { city: 'Yellowknife, NT', icon: '❄️', cond: 'Clear & Cold', tempC: -22, highC: -19 }
+    ];
+
+    function renderCanadaGrid() {
+      document.getElementById('canadaGrid').innerHTML = canadianCities.map(c => `
+        <div class="p-2.5 hover:bg-[#eef4fa] transition-colors">
+          <div class="font-ui font-bold text-xs text-[#003366]">${c.city}</div>
+          <div class="flex items-center justify-between my-1">
+            <span class="text-xl">${c.icon}</span>
+            <span class="font-ui font-bold text-base text-[#111]">${formatTemp(c.tempC)}</span>
+          </div>
+          <div class="font-ui text-[11px] text-[#444] flex justify-between">
+            <span>${c.cond}</span>
+            <span>Hi ${formatTemp(c.highC, false)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. GIANT INTERACTIVE HTML5 CANVAS WEATHER RADAR & SATELLITE MAP ENGINE
+    // -------------------------------------------------------------------------
+    const canvas = document.getElementById('weatherCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let mapRegion = 'local'; // 'local', 'national', 'world'
+    let layers = {
+      clouds: true,
+      precip: true,
+      wind: true,
+      thermal: false,
+      cities: true
+    };
+
+    let isPlaying = true;
+    let timeOffset = 3; // 0 to 9 (3 = LIVE)
+    let animTick = 0;
+
+    // Pan & Zoom state
+    let zoomLevel = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    // Region Station Datasets (Normalized coordinates 0.0 to 1.0)
+    const regionStations = {
+      local: [
+        { name: 'Toronto (Downtown)', x: 0.52, y: 0.54, tempC: 8, feelsC: 6, cond: 'Partly Cloudy', wind: 'SSE 16 km/h', pop: '15%', press: '102.3 kPa', hum: '68%', type: 'sun' },
+        { name: 'Mississauga / Pearson', x: 0.44, y: 0.57, tempC: 8, feelsC: 5, cond: 'Partly Cloudy', wind: 'SSE 18 km/h', pop: '15%', press: '102.2 kPa', hum: '69%', type: 'sun' },
+        { name: 'Hamilton / Burlington', x: 0.36, y: 0.68, tempC: 9, feelsC: 7, cond: 'Mild & Breezy', wind: 'S 19 km/h', pop: '20%', press: '102.1 kPa', hum: '66%', type: 'sun' },
+        { name: 'Niagara Falls', x: 0.48, y: 0.77, tempC: 9, feelsC: 7, cond: 'Mix Sun/Cloud', wind: 'S 17 km/h', pop: '20%', press: '102.2 kPa', hum: '67%', type: 'sun' },
+        { name: 'Oshawa / Durham', x: 0.65, y: 0.48, tempC: 7, feelsC: 5, cond: 'Partly Cloudy', wind: 'SE 15 km/h', pop: '10%', press: '102.4 kPa', hum: '71%', type: 'sun' },
+        { name: 'Barrie / Lake Simcoe', x: 0.47, y: 0.27, tempC: 6, feelsC: 3, cond: 'Cloudy Breaks', wind: 'SSE 16 km/h', pop: '25%', press: '102.2 kPa', hum: '74%', type: 'cloud' },
+        { name: 'Kitchener-Waterloo', x: 0.26, y: 0.56, tempC: 7, feelsC: 4, cond: 'Mostly Cloudy', wind: 'S 20 km/h', pop: '30%', press: '102.0 kPa', hum: '75%', type: 'cloud' },
+        { name: 'London, ON', x: 0.14, y: 0.69, tempC: 8, feelsC: 5, cond: 'Light Showers', wind: 'SSW 22 km/h', pop: '60%', press: '101.8 kPa', hum: '82%', type: 'rain' },
+        { name: 'Peterborough', x: 0.72, y: 0.34, tempC: 6, feelsC: 4, cond: 'Partly Cloudy', wind: 'SE 14 km/h', pop: '10%', press: '102.5 kPa', hum: '70%', type: 'sun' },
+        { name: 'Kingston', x: 0.89, y: 0.36, tempC: 6, feelsC: 3, cond: 'Bright & Crisp', wind: 'E 13 km/h', pop: '10%', press: '102.6 kPa', hum: '68%', type: 'sun' }
+      ],
+      national: [
+        { name: 'Vancouver, BC', x: 0.14, y: 0.68, tempC: 9, feelsC: 7, cond: 'Pacific Rain', wind: 'SE 24 km/h', pop: '85%', press: '100.8 kPa', hum: '89%', type: 'rain' },
+        { name: 'Calgary, AB', x: 0.27, y: 0.64, tempC: 6, feelsC: 3, cond: 'Chinook Sun', wind: 'W 26 km/h', pop: '5%', press: '101.5 kPa', hum: '44%', type: 'sun' },
+        { name: 'Edmonton, AB', x: 0.28, y: 0.55, tempC: 1, feelsC: -3, cond: 'Partly Cloudy', wind: 'NW 15 km/h', pop: '10%', press: '101.8 kPa', hum: '61%', type: 'sun' },
+        { name: 'Yellowknife, NT', x: 0.31, y: 0.32, tempC: -22, feelsC: -29, cond: 'Frigid & Clear', wind: 'N 14 km/h', pop: '5%', press: '103.1 kPa', hum: '72%', type: 'snow' },
+        { name: 'Winnipeg, MB', x: 0.48, y: 0.68, tempC: -9, feelsC: -15, cond: 'Crisp & Sunny', wind: 'NW 18 km/h', pop: '10%', press: '102.7 kPa', hum: '68%', type: 'snow' },
+        { name: 'Toronto, ON', x: 0.67, y: 0.79, tempC: 8, feelsC: 6, cond: 'Partly Cloudy', wind: 'SSE 16 km/h', pop: '15%', press: '102.3 kPa', hum: '68%', type: 'sun' },
+        { name: 'Ottawa, ON', x: 0.72, y: 0.74, tempC: 5, feelsC: 2, cond: 'Sun & Cloud', wind: 'SE 14 km/h', pop: '15%', press: '102.5 kPa', hum: '70%', type: 'sun' },
+        { name: 'Montréal, QC', x: 0.76, y: 0.72, tempC: 4, feelsC: 1, cond: 'Mostly Cloudy', wind: 'E 15 km/h', pop: '20%', press: '102.6 kPa', hum: '73%', type: 'cloud' },
+        { name: 'Halifax, NS', x: 0.88, y: 0.73, tempC: 3, feelsC: -1, cond: 'Sunny & Brisk', wind: 'NW 20 km/h', pop: '10%', press: '102.4 kPa', hum: '63%', type: 'sun' },
+        { name: "St. John's, NL", x: 0.95, y: 0.62, tempC: -1, feelsC: -7, cond: 'Passing Flurries', wind: 'N 32 km/h', pop: '55%', press: '100.9 kPa', hum: '84%', type: 'snow' }
+      ],
+      world: [
+        { name: 'Toronto', x: 0.25, y: 0.36, tempC: 8, feelsC: 6, cond: 'Partly Cloudy', wind: 'SSE 16 km/h', pop: '15%', press: '102.3 kPa', hum: '68%', type: 'sun' },
+        { name: 'New York', x: 0.27, y: 0.39, tempC: 10, feelsC: 8, cond: 'Sunny & Mild', wind: 'S 14 km/h', pop: '10%', press: '102.4 kPa', hum: '58%', type: 'sun' },
+        { name: 'Brasília', x: 0.34, y: 0.66, tempC: 26, feelsC: 28, cond: 'Tropical Storms', wind: 'NW 16 km/h', pop: '80%', press: '101.1 kPa', hum: '78%', type: 'rain' },
+        { name: 'London', x: 0.47, y: 0.31, tempC: 8, feelsC: 5, cond: 'Atlantic Drizzle', wind: 'SW 21 km/h', pop: '70%', press: '100.6 kPa', hum: '86%', type: 'rain' },
+        { name: 'Rome', x: 0.52, y: 0.37, tempC: 13, feelsC: 12, cond: 'Partly Clear', wind: 'N 11 km/h', pop: '15%', press: '101.9 kPa', hum: '67%', type: 'sun' },
+        { name: 'Cairo', x: 0.57, y: 0.44, tempC: 19, feelsC: 19, cond: 'Clear Skies', wind: 'N 14 km/h', pop: '0%', press: '101.8 kPa', hum: '55%', type: 'sun' },
+        { name: 'Pretoria', x: 0.56, y: 0.72, tempC: 23, feelsC: 24, cond: 'Evening Thunder', wind: 'NE 16 km/h', pop: '65%', press: '101.3 kPa', hum: '69%', type: 'rain' },
+        { name: 'New Delhi', x: 0.70, y: 0.45, tempC: 16, feelsC: 16, cond: 'Morning Haze', wind: 'W 8 km/h', pop: '5%', press: '101.7 kPa', hum: '64%', type: 'cloud' },
+        { name: 'Beijing', x: 0.80, y: 0.38, tempC: -2, feelsC: -6, cond: 'Clear & Cold', wind: 'N 16 km/h', pop: '0%', press: '102.9 kPa', hum: '38%', type: 'snow' },
+        { name: 'Tokyo', x: 0.87, y: 0.40, tempC: 9, feelsC: 7, cond: 'Crisp & Clear', wind: 'NW 14 km/h', pop: '5%', press: '102.2 kPa', hum: '52%', type: 'sun' },
+        { name: 'Singapore', x: 0.77, y: 0.58, tempC: 28, feelsC: 32, cond: 'Equatorial Shower', wind: 'NE 14 km/h', pop: '75%', press: '100.9 kPa', hum: '84%', type: 'rain' },
+        { name: 'Sydney / Canberra', x: 0.89, y: 0.75, tempC: 24, feelsC: 24, cond: 'Summer Sun', wind: 'E 17 km/h', pop: '10%', press: '101.7 kPa', hum: '51%', type: 'sun' }
+      ]
+    };
+
+    let selectedStation = regionStations.local[0];
+    let hoveredStation = null;
+
+    // Wind streamlines particles
+    const windParticles = Array.from({ length: 130 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      speed: 0.0012 + Math.random() * 0.0018,
+      len: 14 + Math.random() * 18,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    function resizeCanvas() {
+      const wrapper = document.getElementById('canvasWrapper');
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = wrapper.clientWidth * dpr;
+      canvas.height = wrapper.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function setRegion(region) {
+      mapRegion = region;
+      ['local', 'national', 'world'].forEach(r => {
+        document.getElementById(`reg-${r}`).classList.toggle('active', r === region);
+      });
+
+      const titles = {
+        local: 'TORONTO & GOLDEN HORSESHOE RADAR',
+        national: 'CANADA NATIONAL COMPOSITE SATELLITE & RADAR',
+        world: 'GLOBAL METEOROLOGICAL SYNOPTIC & JET STREAM MAP'
+      };
+      const coordLabels = {
+        local: 'Region: LOCAL (GTA & SOUTHERN ONTARIO • 43.65°N, 79.38°W)',
+        national: 'Region: NATIONAL (CANADA COAST-TO-COAST • 42°N–75°N)',
+        world: 'Region: WORLD (GLOBAL MERCATOR PROJECTION • WMO FEED)'
+      };
+
+      document.getElementById('overlayRegionTitle').textContent = titles[region];
+      document.getElementById('mapCoordinateReadout').textContent = `Hover or click any city pin for surface telemetry • ${coordLabels[region]}`;
+
+      selectedStation = regionStations[region][0];
+      updateInspectorCard(selectedStation);
+      resetView();
+    }
+
+    function toggleLayer(layerName) {
+      layers[layerName] = document.getElementById(`layer-${layerName}`).checked;
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById('btnPlayPause');
+      btn.textContent = isPlaying ? '❚❚ Pause Loop' : '▶ Play Loop';
+      btn.classList.toggle('active', isPlaying);
+    }
+
+    function scrubTime(val) {
+      timeOffset = parseInt(val, 10);
+      const labels = [
+        '-3h (11:30 AM EST)',
+        '-2h (12:30 PM EST)',
+        '-1h (1:30 PM EST)',
+        'LIVE (2:30 PM EST)',
+        '+1h (3:30 PM Forecast)',
+        '+2h (4:30 PM Forecast)',
+        '+3h (5:30 PM Forecast)',
+        '+4h (6:30 PM Forecast)',
+        '+5h (7:30 PM Forecast)',
+        '+6h (8:30 PM Forecast)'
+      ];
+      document.getElementById('timelineLabel').textContent = `Frame: ${labels[timeOffset]}`;
+      document.getElementById('overlayTimestamp').textContent = `Wed Dec 2, 2026 • ${labels[timeOffset]}`;
+    }
+
+    function zoomMap(factor) {
+      zoomLevel = Math.min(3.0, Math.max(0.85, zoomLevel * factor));
+    }
+
+    function resetView() {
+      zoomLevel = 1;
+      panX = 0;
+      panY = 0;
+    }
+
+    function updateInspectorCard(st) {
+      if (!st) return;
+      document.getElementById('inspCityName').textContent = st.name;
+      document.getElementById('inspCityTemp').textContent = formatTemp(st.tempC);
+      document.getElementById('inspCond').textContent = st.cond;
+      document.getElementById('inspFeels').textContent = formatTemp(st.feelsC);
+      document.getElementById('inspWind').textContent = st.wind;
+      document.getElementById('inspPop').textContent = st.pop;
+      document.getElementById('inspPress').textContent = st.press;
+      document.getElementById('inspHum').textContent = st.hum;
+    }
+
+    // Draw Stylized Vector Geography for Each Region (100% Offline & Crisp)
+    function drawGeography(w, h) {
+      // Ocean / Water Base
+      const waterGrad = ctx.createLinearGradient(0, 0, 0, h);
+      waterGrad.addColorStop(0, '#0d233a');
+      waterGrad.addColorStop(1, '#143659');
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle Lat/Lon Graticule Grid
+      ctx.strokeStyle = 'rgba(130, 175, 220, 0.14)';
+      ctx.lineWidth = 1;
+      const gridSteps = 10;
+      for (let i = 1; i < gridSteps; i++) {
+        ctx.beginPath();
+        ctx.moveTo((w / gridSteps) * i, 0);
+        ctx.lineTo((w / gridSteps) * i, h);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, (h / gridSteps) * i);
+        ctx.lineTo(w, (h / gridSteps) * i);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = '#24382c';
+      ctx.strokeStyle = '#6d8c78';
+      ctx.lineWidth = 1.6;
+
+      if (mapRegion === 'local') {
+        // Southern Ontario Landmass
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(w, 0);
+        ctx.lineTo(w, h * 0.34);
+        ctx.quadraticCurveTo(w * 0.72, h * 0.45, w * 0.52, h * 0.56);
+        ctx.quadraticCurveTo(w * 0.38, h * 0.66, w * 0.37, h * 0.71);
+        ctx.lineTo(w * 0.53, h * 0.74);
+        ctx.lineTo(w * 0.52, h * 0.85);
+        ctx.lineTo(w * 0.25, h * 0.88);
+        ctx.lineTo(0, h * 0.94);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // New York State (South Shore of Lake Ontario)
+        ctx.beginPath();
+        ctx.moveTo(w * 0.52, h * 0.74);
+        ctx.quadraticCurveTo(w * 0.75, h * 0.72, w, h * 0.64);
+        ctx.lineTo(w, h);
+        ctx.lineTo(w * 0.50, h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Lake Simcoe
+        ctx.fillStyle = '#123354';
+        ctx.beginPath();
+        ctx.ellipse(w * 0.51, h * 0.25, w * 0.035, h * 0.045, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Highway 401 / QEW subtle road lines
+        ctx.strokeStyle = 'rgba(220, 195, 130, 0.28)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.08, h * 0.72);
+        ctx.quadraticCurveTo(w * 0.35, h * 0.58, w * 0.52, h * 0.53);
+        ctx.lineTo(w * 0.92, h * 0.34);
+        ctx.stroke();
+
+        // Water Labels
+        ctx.fillStyle = 'rgba(165, 205, 245, 0.55)';
+        ctx.font = 'bold 13px Verdana, sans-serif';
+        ctx.fillText('LAKE ONTARIO', w * 0.62, h * 0.61);
+        ctx.font = '11px Verdana, sans-serif';
+        ctx.fillText('LAKE ERIE', w * 0.14, h * 0.92);
+
+      } else if (mapRegion === 'national') {
+        // Stylized Canadian Provinces / Landmass
+        ctx.beginPath();
+        ctx.moveTo(w * 0.10, h * 0.35); // Yukon/AK border
+        ctx.lineTo(w * 0.35, h * 0.26); // Arctic coast
+        ctx.lineTo(w * 0.52, h * 0.32);
+        ctx.lineTo(w * 0.51, h * 0.52); // Hudson Bay West
+        ctx.lineTo(w * 0.63, h * 0.56); // James Bay
+        ctx.lineTo(w * 0.67, h * 0.36); // Hudson Bay East / Ungava
+        ctx.lineTo(w * 0.84, h * 0.46); // Labrador
+        ctx.lineTo(w * 0.92, h * 0.68); // Maritimes
+        ctx.lineTo(w * 0.85, h * 0.76);
+        ctx.lineTo(w * 0.74, h * 0.76); // St Lawrence
+        ctx.lineTo(w * 0.66, h * 0.83); // Southern Ontario
+        ctx.lineTo(w * 0.55, h * 0.76); // Lake Superior
+        ctx.lineTo(w * 0.14, h * 0.73); // 49th Parallel
+        ctx.lineTo(w * 0.11, h * 0.58); // BC Coast
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Arctic Archipelago islands
+        ctx.beginPath();
+        ctx.ellipse(w * 0.46, h * 0.18, w * 0.08, h * 0.05, -0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.ellipse(w * 0.63, h * 0.22, w * 0.07, h * 0.06, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Newfoundland
+        ctx.beginPath();
+        ctx.ellipse(w * 0.93, h * 0.61, w * 0.03, h * 0.04, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Provincial Meridian Dividers
+        ctx.strokeStyle = 'rgba(150, 180, 160, 0.25)';
+        ctx.setLineDash([4, 4]);
+        [0.23, 0.33, 0.42, 0.51, 0.73].forEach(px => {
+          ctx.beginPath();
+          ctx.moveTo(w * px, h * 0.38);
+          ctx.lineTo(w * px, h * 0.74);
+          ctx.stroke();
+        });
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = 'rgba(165, 205, 245, 0.45)';
+        ctx.font = 'bold 12px Verdana, sans-serif';
+        ctx.fillText('HUDSON BAY', w * 0.53, h * 0.44);
+
+      } else {
+        // World Continents (Stylized Polygons)
+        const continents = [
+          // North America
+          [[0.08,0.22],[0.26,0.18],[0.33,0.32],[0.27,0.44],[0.21,0.52],[0.15,0.43],[0.11,0.31]],
+          // Greenland
+          [[0.34,0.12],[0.42,0.11],[0.40,0.22],[0.35,0.21]],
+          // South America
+          [[0.27,0.55],[0.36,0.58],[0.39,0.68],[0.33,0.86],[0.29,0.85],[0.26,0.66]],
+          // Europe
+          [[0.45,0.22],[0.57,0.20],[0.59,0.36],[0.46,0.39],[0.45,0.31]],
+          // Africa
+          [[0.45,0.42],[0.58,0.42],[0.62,0.55],[0.56,0.76],[0.51,0.75],[0.47,0.57],[0.43,0.51]],
+          // Asia
+          [[0.59,0.20],[0.88,0.22],[0.91,0.37],[0.83,0.52],[0.73,0.55],[0.66,0.48],[0.59,0.38]],
+          // Australia
+          [[0.80,0.66],[0.91,0.66],[0.92,0.78],[0.82,0.79]]
+        ];
+
+        continents.forEach(poly => {
+          ctx.beginPath();
+          poly.forEach((pt, idx) => {
+            if (idx === 0) ctx.moveTo(w * pt[0], h * pt[1]);
+            else ctx.lineTo(w * pt[0], h * pt[1]);
+          });
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        });
+      }
+    }
+
+    // Draw Thermal Heatmap & High/Low Pressure Isobars
+    function drawThermalAndIsobars(w, h) {
+      if (!layers.thermal) return;
+
+      // North-to-South thermal gradient overlay
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      if (mapRegion === 'world') {
+        grad.addColorStop(0.0, 'rgba(0, 110, 255, 0.28)');
+        grad.addColorStop(0.32, 'rgba(46, 204, 113, 0.22)');
+        grad.addColorStop(0.52, 'rgba(241, 196, 15, 0.28)');
+        grad.addColorStop(0.75, 'rgba(230, 126, 34, 0.25)');
+        grad.addColorStop(1.0, 'rgba(52, 152, 219, 0.25)');
+      } else {
+        grad.addColorStop(0.0, 'rgba(30, 130, 255, 0.28)');
+        grad.addColorStop(0.55, 'rgba(46, 204, 113, 0.22)');
+        grad.addColorStop(1.0, 'rgba(243, 156, 18, 0.28)');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Isobar Contours
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.lineWidth = 1.2;
+      [0.25, 0.5, 0.75].forEach((cy, idx) => {
+        ctx.beginPath();
+        ctx.ellipse(w * (0.3 + idx * 0.22), h * cy, w * 0.16, h * 0.11, 0.2, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // High (H) & Low (L) Pressure Centers
+      ctx.font = 'bold 22px Georgia, serif';
+      ctx.fillStyle = '#66b3ff';
+      ctx.fillText('H', w * 0.62, h * 0.42);
+      ctx.font = 'bold 10px Verdana, sans-serif';
+      ctx.fillText('102.6 kPa', w * 0.60, h * 0.45);
+
+      ctx.font = 'bold 22px Georgia, serif';
+      ctx.fillStyle = '#ff6b6b';
+      ctx.fillText('L', w * 0.22, h * 0.64);
+      ctx.font = 'bold 10px Verdana, sans-serif';
+      ctx.fillText('100.4 kPa', w * 0.20, h * 0.67);
+    }
+
+    // Draw Animated Precipitation Radar Cells (Rain & Snow)
+    function drawPrecipitation(w, h, shift) {
+      if (!layers.precip) return;
+
+      const cells = mapRegion === 'local'
+        ? [
+            { x: 0.16 + shift * 0.025, y: 0.66 - shift * 0.01, rx: 95, ry: 55, type: 'rain' },
+            { x: 0.28 + shift * 0.022, y: 0.44 - shift * 0.008, rx: 75, ry: 42, type: 'rain' }
+          ]
+        : mapRegion === 'national'
+        ? [
+            { x: 0.14 + shift * 0.015, y: 0.65, rx: 75, ry: 55, type: 'rain' },
+            { x: 0.35 + shift * 0.018, y: 0.34, rx: 95, ry: 45, type: 'snow' },
+            { x: 0.92 + shift * 0.012, y: 0.62, rx: 65, ry: 48, type: 'snow' }
+          ]
+        : [
+            { x: 0.47 + shift * 0.01, y: 0.31, rx: 55, ry: 35, type: 'rain' },
+            { x: 0.34 + shift * 0.008, y: 0.66, rx: 65, ry: 48, type: 'rain' },
+            { x: 0.77 + shift * 0.008, y: 0.58, rx: 70, ry: 42, type: 'rain' },
+            { x: 0.55 + shift * 0.01, y: 0.22, rx: 85, ry: 35, type: 'snow' }
+          ];
+
+      cells.forEach(c => {
+        const cx = w * c.x;
+        const cy = h * c.y;
+
+        if (c.type === 'rain') {
+          // Outer Green Radar Echo
+          const g1 = ctx.createRadialGradient(cx, cy, 5, cx, cy, c.rx);
+          g1.addColorStop(0, 'rgba(231, 76, 60, 0.78)');   // Heavy core
+          g1.addColorStop(0.45, 'rgba(241, 196, 15, 0.72)'); // Moderate yellow
+          g1.addColorStop(0.8, 'rgba(46, 204, 113, 0.58)');  // Light green
+          g1.addColorStop(1, 'rgba(46, 204, 113, 0)');
+          ctx.fillStyle = g1;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, c.rx, c.ry, -0.25, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Snow / Wintry Blue-White Echo
+          const g2 = ctx.createRadialGradient(cx, cy, 5, cx, cy, c.rx);
+          g2.addColorStop(0, 'rgba(255, 255, 255, 0.85)');
+          g2.addColorStop(0.55, 'rgba(116, 185, 255, 0.65)');
+          g2.addColorStop(1, 'rgba(116, 185, 255, 0)');
+          ctx.fillStyle = g2;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, c.rx, c.ry, 0.15, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+    }
+
+    // Draw Animated Satellite Cloud Cover
+    function drawClouds(w, h, shift) {
+      if (!layers.clouds) return;
+
+      const cloudBands = [
+        { x: 0.25 + shift * 0.02, y: 0.42, rx: 140, ry: 55 },
+        { x: 0.54 + shift * 0.015, y: 0.30, rx: 165, ry: 50 },
+        { x: 0.76 + shift * 0.018, y: 0.55, rx: 135, ry: 48 },
+        { x: 0.38 + shift * 0.022, y: 0.70, rx: 150, ry: 45 }
+      ];
+
+      cloudBands.forEach(cb => {
+        const cx = ((cb.x % 1.2) + 1.2) % 1.2 * w;
+        const cy = cb.y * h;
+        const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, cb.rx);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+        grad.addColorStop(0.6, 'rgba(235, 242, 250, 0.24)');
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, cb.rx, cb.ry, -0.15, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // Draw Animated Wind Stream Vectors
+    function drawWindStreams(w, h) {
+      if (!layers.wind) return;
+
+      ctx.strokeStyle = 'rgba(180, 235, 255, 0.55)';
+      ctx.lineWidth = 1.4;
+
+      windParticles.forEach(p => {
+        if (isPlaying) {
+          p.x += p.speed;
+          p.y -= p.speed * 0.35 + Math.sin(animTick * 0.02 + p.phase) * 0.0004;
+          if (p.x > 1.05) p.x = -0.05;
+          if (p.y < -0.05) p.y = 1.05;
+        }
+
+        const sx = p.x * w;
+        const sy = p.y * h;
+        const ex = sx + p.len;
+        const ey = sy - p.len * 0.35;
+
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(ex, ey);
+        ctx.stroke();
+
+        // Tiny arrowhead
+        ctx.beginPath();
+        ctx.moveTo(ex, ey);
+        ctx.lineTo(ex - 4, ey);
+        ctx.lineTo(ex - 2, ey + 3.5);
+        ctx.stroke();
+      });
+    }
+
+    // Draw City Station Pins & Temperature Callout Badges
+    function drawCityStations(w, h) {
+      if (!layers.cities) return;
+
+      const stations = regionStations[mapRegion];
+      stations.forEach(st => {
+        const px = st.x * w;
+        const py = st.y * h;
+        const isSelected = selectedStation && selectedStation.name === st.name;
+        const isHovered = hoveredStation && hoveredStation.name === st.name;
+
+        // Pin Ring
+        ctx.beginPath();
+        ctx.arc(px, py, isSelected || isHovered ? 7 : 5, 0, Math.PI * 2);
+        ctx.fillStyle = isSelected ? '#ffcc00' : '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = isSelected ? '#8b0000' : '#003366';
+        ctx.stroke();
+
+        // Crisp Y2K Data Tag next to pin
+        const label = `${st.name.split(' ')[0]} ${formatTemp(st.tempC, false)}`;
+        ctx.font = 'bold 11px Verdana, sans-serif';
+        const textWidth = ctx.measureText(label).width;
+        const boxW = textWidth + 10;
+        const boxH = 18;
+        const bx = px + 9;
+        const by = py - 9;
+
+        ctx.fillStyle = isSelected ? '#003366' : 'rgba(255, 255, 255, 0.92)';
+        ctx.fillRect(bx, by, boxW, boxH);
+        ctx.strokeStyle = isSelected ? '#ffcc00' : '#333333';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(bx, by, boxW, boxH);
+
+        ctx.fillStyle = isSelected ? '#ffffff' : '#111111';
+        ctx.fillText(label, bx + 5, by + 13);
+      });
+    }
+
+    // Main Render Loop
+    function renderMapLoop() {
+      const wrapper = document.getElementById('canvasWrapper');
+      const w = wrapper.clientWidth;
+      const h = wrapper.clientHeight;
+
+      if (isPlaying) {
+        animTick += 1;
+      }
+
+      // Compute combined time shift from timeline slider + subtle animation drift
+      const sliderShift = (timeOffset - 3) * 0.85;
+      const loopDrift = Math.sin(animTick * 0.015) * 0.25;
+      const totalShift = sliderShift + loopDrift;
+
+      ctx.save();
+      ctx.clearRect(0, 0, w, h);
+
+      // Apply Pan & Zoom transform centered on canvas
+      ctx.translate(w / 2 + panX, h / 2 + panY);
+      ctx.scale(zoomLevel, zoomLevel);
+      ctx.translate(-w / 2, -h / 2);
+
+      drawGeography(w, h);
+      drawThermalAndIsobars(w, h);
+      drawPrecipitation(w, h, totalShift);
+      drawClouds(w, h, totalShift);
+      drawWindStreams(w, h);
+      drawCityStations(w, h);
+
+      ctx.restore();
+      requestAnimationFrame(renderMapLoop);
+    }
+
+    // Canvas Mouse & Touch Interaction (Click Stations + Pan)
+    function getCanvasLogicalPos(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const rawX = clientX - rect.left;
+      const rawY = clientY - rect.top;
+      const w = rect.width;
+      const h = rect.height;
+
+      // Invert zoom & pan
+      const lx = (rawX - (w / 2 + panX)) / zoomLevel + w / 2;
+      const ly = (rawY - (h / 2 + panY)) / zoomLevel + h / 2;
+      return { lx, ly, w, h, rawX, rawY };
+    }
+
+    function findStationAt(lx, ly, w, h) {
+      if (!layers.cities) return null;
+      const stations = regionStations[mapRegion];
+      for (let st of stations) {
+        const sx = st.x * w;
+        const sy = st.y * h;
+        const dist = Math.hypot(lx - sx, ly - sy);
+        if (dist <= 22) return st;
+      }
+      return null;
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      const { lx, ly, w, h, rawX, rawY } = getCanvasLogicalPos(e.clientX, e.clientY);
+      const hit = findStationAt(lx, ly, w, h);
+      if (hit) {
+        selectedStation = hit;
+        updateInspectorCard(hit);
+        return;
+      }
+      isDragging = true;
+      dragStartX = rawX - panX;
+      dragStartY = rawY - panY;
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      const { lx, ly, w, h, rawX, rawY } = getCanvasLogicalPos(e.clientX, e.clientY);
+      if (isDragging) {
+        panX = rawX - dragStartX;
+        panY = rawY - dragStartY;
+        return;
+      }
+      const hit = findStationAt(lx, ly, w, h);
+      hoveredStation = hit;
+      canvas.style.cursor = hit ? 'pointer' : 'grab';
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    // Touch support for mobile map panning & station tapping
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        const t = e.touches[0];
+        const { lx, ly, w, h, rawX, rawY } = getCanvasLogicalPos(t.clientX, t.clientY);
+        const hit = findStationAt(lx, ly, w, h);
+        if (hit) {
+          selectedStation = hit;
+          updateInspectorCard(hit);
+          return;
+        }
+        isDragging = true;
+        dragStartX = rawX - panX;
+        dragStartY = rawY - panY;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (isDragging && e.touches.length === 1) {
+        const t = e.touches[0];
+        const rect = canvas.getBoundingClientRect();
+        panX = (t.clientX - rect.left) - dragStartX;
+        panY = (t.clientY - rect.top) - dragStartY;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', () => {
+      isDragging = false;
+    });
+
+    // -------------------------------------------------------------------------
+    // 5. INITIALIZE ALL COMPONENTS ON LOAD
+    // -------------------------------------------------------------------------
+    window.onload = function () {
+      resizeCanvas();
+      renderHourlyForecast();
+      renderSevenDayForecast();
+      renderExtremesTables();
+      renderCapitalsTable();
+      renderCanadaGrid();
+      updateInspectorCard(selectedStation);
+      renderMapLoop();
+    };
+  </script>
+</body>
+</html>

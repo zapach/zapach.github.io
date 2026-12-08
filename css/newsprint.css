@@ -1,0 +1,399 @@
+/* =========================================================
+   THE DAILY CHRONICLE — Year 2000 Web Edition Stylesheet
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 10px 40px 10px;
+  background-color: #dcd8cf; /* Classic Y2K desk backdrop */
+  color: #111111;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-size: 14px;
+  line-height: 1.48;
+}
+
+a {
+  color: #003366;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #8b0000;
+  text-decoration: underline;
+}
+
+/* Main Centered Broadsheet Wrapper */
+.paper-wrapper {
+  max-width: 920px;
+  margin: 0 auto;
+  background-color: #faf8f2; /* Warm newsprint stock */
+  border: 1px solid #88847a;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  padding: 18px 24px 28px 24px;
+}
+
+/* =========================================================
+   MASTHEAD & DATELINE BAR
+   ========================================================= */
+.top-utility-bar {
+  display: flex;
+  justify-content: space-between;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  color: #444444;
+  border-bottom: 1px solid #bbb6aa;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: 165px 1fr 165px;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.ear-box {
+  border: 1px solid #222222;
+  background-color: #f2efe6;
+  padding: 6px 8px;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.ear-box strong {
+  display: block;
+  font-size: 11px;
+  color: #8b0000;
+  border-bottom: 1px solid #ccc7bb;
+  margin-bottom: 3px;
+  padding-bottom: 2px;
+}
+
+.title-block {
+  text-align: center;
+}
+
+.paper-title {
+  margin: 0;
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: 46px;
+  font-weight: bold;
+  letter-spacing: -0.5px;
+  line-height: 1.05;
+  color: #111111;
+}
+
+.paper-motto {
+  margin-top: 4px;
+  font-style: italic;
+  font-size: 12px;
+  color: #444444;
+}
+
+/* Classic Double-Rule Dateline */
+.dateline-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 3px double #111111;
+  border-bottom: 2px solid #111111;
+  padding: 5px 4px;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  background-color: #f4f1e8;
+}
+
+/* =========================================================
+   SECTION NAVIGATION TABS (Y2K Web Portal Style)
+   ========================================================= */
+.section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: #003366;
+  border-bottom: 2px solid #111111;
+  margin-bottom: 16px;
+}
+
+.section-nav a {
+  color: #ffffff;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 7px 13px;
+  border-right: 1px solid #2b547e;
+  letter-spacing: 0.4px;
+}
+
+.section-nav a:hover {
+  background-color: #8b0000;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.section-nav a.active {
+  background-color: #faf8f2;
+  color: #111111;
+  border-top: 2px solid #8b0000;
+}
+
+/* =========================================================
+   FRONT PAGE MULTI-COLUMN NEWSPAPER GRID
+   ========================================================= */
+.front-grid {
+  display: grid;
+  grid-template-columns: 185px 1fr 220px;
+  gap: 18px;
+}
+
+.col-left {
+  border-right: 1px solid #c5c0b4;
+  padding-right: 14px;
+}
+
+.col-center {
+  border-right: 1px solid #c5c0b4;
+  padding-right: 16px;
+}
+
+/* Typography & Article Elements */
+.kicker {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #8b0000;
+  letter-spacing: 0.6px;
+  margin-bottom: 3px;
+}
+
+.lead-headline {
+  margin: 0 0 6px 0;
+  font-size: 30px;
+  line-height: 1.12;
+  font-weight: bold;
+}
+
+.sub-headline {
+  margin: 0 0 6px 0;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: bold;
+}
+
+.byline {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  color: #555555;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  border-bottom: 1px dotted #bbb6aa;
+  padding-bottom: 4px;
+}
+
+/* Classic Newspaper Drop-Cap */
+.drop-cap::first-letter {
+  float: left;
+  font-size: 46px;
+  line-height: 0.85;
+  padding-top: 3px;
+  padding-right: 7px;
+  padding-bottom: 2px;
+  font-weight: bold;
+  color: #111111;
+}
+
+.article-divider {
+  border: 0;
+  border-top: 1px solid #111111;
+  margin: 16px 0;
+}
+
+.sub-stories-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.sub-story-left {
+  border-right: 1px solid #c5c0b4;
+  padding-right: 12px;
+}
+
+/* Boxed Sidebars, App Callouts & Indexes */
+.news-box {
+  border: 1px solid #222222;
+  background-color: #f3f0e6;
+  margin-bottom: 16px;
+}
+
+.news-box-header {
+  background-color: #003366;
+  color: #ffffff;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  letter-spacing: 0.5px;
+}
+
+.news-box-header.burgundy {
+  background-color: #8b0000;
+}
+
+.news-box-body {
+  padding: 9px 10px;
+  font-size: 13px;
+}
+
+.index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.index-list li {
+  border-bottom: 1px dotted #b8b3a6;
+  padding: 6px 0;
+  font-size: 12px;
+}
+
+.index-list li:last-child {
+  border-bottom: none;
+}
+
+.index-list strong {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #8b0000;
+  display: block;
+}
+
+/* Interactive App Launch Button (Y2K Web Portal Badge) */
+.app-launch-card {
+  border: 1px solid #333333;
+  background-color: #ffffff;
+  padding: 8px 10px;
+  margin: 10px 0;
+}
+
+.app-launch-card h4 {
+  margin: 0 0 4px 0;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #003366;
+}
+
+.app-btn {
+  display: inline-block;
+  margin-top: 6px;
+  background-color: #003366;
+  color: #ffffff !important;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border: 1px solid #001a33;
+}
+
+.app-btn:hover {
+  background-color: #8b0000;
+  text-decoration: none;
+}
+
+/* Footer */
+.paper-footer {
+  margin-top: 22px;
+  padding-top: 10px;
+  border-top: 3px double #111111;
+  text-align: center;
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  color: #555555;
+}
+
+/* Responsive fallback for smaller screens */
+@media (max-width: 780px) {
+  .masthead,
+  .front-grid,
+  .sub-stories-row {
+    grid-template-columns: 1fr;
+  }
+  .col-left,
+  .col-center,
+  .sub-story-left {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid #c5c0b4;
+    padding-bottom: 14px;
+  }
+}
+
+/* =========================================================
+   NEWSPAPER PHOTO FRAMES & CAPTIONS
+   ========================================================= */
+.news-photo-box {
+  border: 1px solid #222222;
+  background-color: #f2efe6;
+  padding: 5px;
+  margin: 8px 0 12px 0;
+}
+
+.news-photo-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #88847a;
+}
+
+.news-photo-caption {
+  font-family: Verdana, Arial, Helvetica, sans-serif;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #333333;
+  margin-top: 5px;
+}
+
+.news-photo-credit {
+  color: #666666;
+  font-style: italic;
+}
+
+/* Updated 2-Column Editorial Front Page Grid (Left/Center Lead + Right Regional Column) */
+.editorial-front-grid {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 20px;
+}
+
+.editorial-main {
+  border-right: 1px solid #c5c0b4;
+  padding-right: 18px;
+}
+
+@media (max-width: 780px) {
+  .editorial-front-grid {
+    grid-template-columns: 1fr;
+  }
+  .editorial-main {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid #c5c0b4;
+    padding-bottom: 16px;
+  }
+}
